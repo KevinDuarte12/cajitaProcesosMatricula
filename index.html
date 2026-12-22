@@ -5,22 +5,22 @@
 <title>La cajita del estudiante UNAD</title>
 <meta name="description" content="Los trámites del estudiante de pregrado de la UNAD en un solo lugar: matrícula, pagos, novedades, laboratorios, habilitaciones, certificados, opciones de grado y grados, con pasos, enlaces y videos.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath fill='%23f58634' d='M1 5h26v6H1z'/%3E%3Cpath fill='%23fdb913' d='M3 11h22v14H3z'/%3E%3Cpath fill='%23fff' d='M9 15h10v5H9z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
 <style>
 /* ═══ COLORES: todos salen de aquí. El primer valor es el modo claro y el segundo el modo oscuro ═══ */
 :root{color-scheme:light dark;
-  --muro:light-dark(#1f5c4d,#0f2e27);--sobremuro:#fff;--muro2:light-dark(#184a3e,#0a211c);--tabla:light-dark(#fbf3e4,#4b6f63);--canto:light-dark(#d9c9a8,#2f4e45);
-  --tinta:#12332b;--papel:light-dark(#fffdf8,#f6f2e8);--hoja:light-dark(#fffdf8,#163a31);--texto:light-dark(#1b3a32,#eaf3ee);--suave:light-dark(#52695f,#b3cbc1);--linea:light-dark(#d8dfd6,#345a4e);
-  --boton:light-dark(#1f5c4d,#f7a08c);--sobreboton:light-dark(#fff,#12332b);--foco:#ffb3a1;
-  --franja:light-dark(#f7d9cf,#21493e);--sobrefranja:light-dark(#12332b,#eaf3ee);--pie:#0f2b24;--noche:#0a1f1a;--nota:light-dark(#eaf2ea,#214b40);--marca1:#f58e7a;--marca2:#f0dcb4}
+  --muro:light-dark(#004669,#00293e);--sobremuro:#fff;--muro2:light-dark(#003753,#001a29);--tabla:light-dark(#fff,#3b708c);--canto:light-dark(#b5cfdc,#22506a);
+  --tinta:#002b42;--papel:light-dark(#fff,#f3f8fb);--hoja:light-dark(#fff,#06304a);--texto:light-dark(#123243,#e6f1f7);--suave:light-dark(#4a6677,#a9c7d6);--linea:light-dark(#cfdfe8,#24536d);
+  --boton:light-dark(#004669,#fdb913);--sobreboton:light-dark(#fff,#002b42);--foco:#fdb913;
+  --franja:light-dark(#fdb913,#003a57);--sobrefranja:light-dark(#002b42,#fff);--pie:#00202f;--noche:#001723;--nota:light-dark(#fff3d3,#0d4260);--marca1:#f58634;--marca2:#fdb913}
 /* Cada estante: c = caja, s = lado en sombra, a = acento del dibujo, p = papel del dibujo */
-.base,.cambiar{--c:#f2dfb8;--s:#d3ba86;--a:#ef6b57;--p:#fff}
-.entrar,.estudiar{--c:#f58e7a;--s:#d96a53;--a:#fff0c9;--p:#fff}
-.armar,.apoyos{--c:#9bdcb9;--s:#6fbb93;--a:#ef6b57;--p:#fff}
-.pagar,.grado{--c:#c9b4ef;--s:#a58bd8;--a:#ffcf87;--p:#fff}
-.cursos{--c:#eef3ec;--s:#c6d4c7;--a:#ef6b57;--p:#bfe5d0}
+.base,.cursos,.grado{--c:#fdb913;--s:#dd9600;--a:#ef6a1f;--p:#fff}
+.entrar,.cambiar{--c:#8fd3ec;--s:#5fb2d1;--a:#f58634;--p:#fff}
+.armar,.estudiar{--c:#f58634;--s:#d4661a;--a:#ffe08a;--p:#fff}
+.pagar,.apoyos{--c:#eef6fa;--s:#c0d6e1;--a:#f58634;--p:#b4dcee}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -29,6 +29,7 @@ body{margin:0;background:var(--muro);color:var(--sobremuro);font:16px/1.5 Archiv
 h1,h2,h3,p,ol,ul{margin:0}h1,h2{font-stretch:112%;font-weight:800;line-height:1.05;text-wrap:balance}
 a{color:inherit;text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--foco);outline-offset:3px}
+dialog,.correos{--foco:var(--boton)}.frente,.etiqueta,.nada{--foco:var(--tinta)}
 .ancho{max-width:1240px;margin-inline:auto;padding-inline:max(24px,3vw)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -1244,18 +1245,26 @@ const TRAMITES = [
   {
     id: 'ver-notas', estante: 'estudiar', dibujo: 'notas',
     titulo: 'Ver tus notas',
-    detalle: 'Las de un curso y tu registro completo',
+    detalle: 'Las de un curso y tu historial completo',
     videos: [
       { titulo: 'Notas de un curso', video: 'https://youtu.be/FcY3XwUMiic' },
       { titulo: 'Descargar tu registro de notas', video: 'https://youtu.be/qa1AIpUOI-w' }
     ],
     pasos: {
-      '': [
-        'En el Campus entra a <b>Mis cursos virtuales</b>.'
+      'Las notas de un curso': [
+        'En el Campus entra a <b>Mis cursos virtuales</b> y abre el curso.',
+        'Entra a <b>Calificaciones</b>: ahí está la nota de cada actividad.'
+      ],
+      'Tu historial completo': [
+        'En <b>Mis cursos virtuales</b> toca <b>Historial de Calificaciones</b>. Se descarga en PDF.'
+      ],
+      'El Registro Académico Individual (RAI)': [
+        'En el Campus entra a <b>Registro y Control Académico</b> y luego a <b>Servicios a estudiantes</b>.',
+        'En <b>Registro académico informativo</b> descarga el <b>Registro Académico Individual</b>.'
       ]
     },
-    ojo: ['El Registro Académico Individual (RAI) sirve para consultar. Si te piden un documento oficial, pide un <a href="#certificados">certificado de notas</a>.'],
-    enlaces: [['Entrar al Campus', IR.campus], ['Calcular mi nota', 'http://datateca.unad.edu.co/preguntasfrecuentes/notas.html']],
+    ojo: ['El historial y el RAI sirven para consultar. Si te piden un documento oficial, pide un <a href="#certificados">certificado de notas</a>.'],
+    enlaces: [['Entrar al Campus', IR.campus], ['Calcular mi nota', 'http://datateca.unad.edu.co/preguntasfrecuentes/notas.html'], ['Ayuda del Campus', 'https://campus0a.unad.edu.co/campus/faq.php']],
     buscar: 'calificaciones promedio historial academico rai registro academico individual cuanto saque nota definitiva calcular'
   },
   {
