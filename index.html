@@ -2,148 +2,173 @@
 <html lang="es-CO">
 <head>
 <meta charset="utf-8">
-<title>Cajitas de matrícula UNAD</title>
-<meta name="description" content="Trámites de matrícula de la UNAD explicados en video: enlace de preinscripción, plan de estudios, créditos adicionales con gratuidad, recibos, descuentos y novedades.">
+<title>La cajita del estudiante UNAD</title>
+<meta name="description" content="Los trámites del estudiante de pregrado de la UNAD en un solo lugar: matrícula, pagos, novedades, laboratorios, habilitaciones, certificados, opciones de grado y grados, con pasos, enlaces y videos.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
 <style>
+/* ═══ COLORES: todos salen de aquí. El primer valor es el modo claro y el segundo el modo oscuro ═══ */
 :root{color-scheme:light dark;
-  --muro:light-dark(#0b50a8,#081c3d);--muro2:light-dark(#093f88,#050f23);--tabla:light-dark(#f4f8ff,#3a5a90);--canto:light-dark(#aec6ec,#223c68);
-  --tinta:#08214d;--papel:light-dark(#fff,#f3f6fc);--hoja:light-dark(#fff,#0f2347);--texto:light-dark(#14264a,#e7eefa);--suave:light-dark(#4b5d80,#adbddb);--linea:light-dark(#d3deef,#2b4472);
-  --boton:light-dark(#0b50a8,#ffd23f);--sobreboton:light-dark(#fff,#08214d);--foco:light-dark(#ff8f2e,#ffd23f)}
+  --muro:light-dark(#1f5c4d,#0f2e27);--sobremuro:#fff;--muro2:light-dark(#184a3e,#0a211c);--tabla:light-dark(#fbf3e4,#4b6f63);--canto:light-dark(#d9c9a8,#2f4e45);
+  --tinta:#12332b;--papel:light-dark(#fffdf8,#f6f2e8);--hoja:light-dark(#fffdf8,#163a31);--texto:light-dark(#1b3a32,#eaf3ee);--suave:light-dark(#52695f,#b3cbc1);--linea:light-dark(#d8dfd6,#345a4e);
+  --boton:light-dark(#1f5c4d,#f7a08c);--sobreboton:light-dark(#fff,#12332b);--foco:#ffb3a1;
+  --franja:light-dark(#f7d9cf,#21493e);--sobrefranja:light-dark(#12332b,#eaf3ee);--pie:#0f2b24;--noche:#0a1f1a;--nota:light-dark(#eaf2ea,#214b40);--marca1:#f58e7a;--marca2:#f0dcb4}
+/* Cada estante: c = caja, s = lado en sombra, a = acento del dibujo, p = papel del dibujo */
+.base,.cambiar{--c:#f2dfb8;--s:#d3ba86;--a:#ef6b57;--p:#fff}
+.entrar,.estudiar{--c:#f58e7a;--s:#d96a53;--a:#fff0c9;--p:#fff}
+.armar,.apoyos{--c:#9bdcb9;--s:#6fbb93;--a:#ef6b57;--p:#fff}
+.pagar,.grado{--c:#c9b4ef;--s:#a58bd8;--a:#ffcf87;--p:#fff}
+.cursos{--c:#eef3ec;--s:#c6d4c7;--a:#ef6b57;--p:#bfe5d0}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:20px}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
 html:has(dialog[open]){overflow:hidden}
-body{margin:0;background:var(--muro);color:#fff;font:16px/1.5 Archivo,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--muro);color:var(--sobremuro);font:16px/1.5 Archivo,"Segoe UI",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ol,ul{margin:0}h1,h2{font-stretch:112%;font-weight:800;line-height:1.05;text-wrap:balance}
 a{color:inherit;text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--foco);outline-offset:3px}
 .ancho{max-width:1240px;margin-inline:auto;padding-inline:max(24px,3vw)}
-/* Colores de cada estante: c = caja, s = lado en sombra, a = acento del dibujo, p = papel del dibujo */
-.entrar{--c:#8fd2f5;--s:#64b1da;--a:#f26a1b;--p:#fff}
-.armar{--c:#ff9638;--s:#dd721b;--a:#ffe27a;--p:#fff}
-.pagar{--c:#ffd23f;--s:#dcab17;--a:#e4551c;--p:#fff}
-.cambiar{--c:#eef3fb;--s:#c3d1e8;--a:#f26a1b;--p:#b9dcf6}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <style>
-.arriba{display:flex;align-items:center;justify-content:space-between;gap:12px 28px;padding-block:18px;flex-wrap:wrap}
-.arriba strong{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700}
-.arriba svg{width:28px;height:28px;flex:none}
-.arriba nav{display:flex;gap:4px 22px;flex-wrap:wrap}
-.arriba nav a{padding-block:10px;text-decoration:none;font-weight:600}
-.arriba nav a:hover{text-decoration:underline}
-.saludo{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px 56px;align-items:center;padding-block:22px 40px}
+.marca{display:flex;align-items:center;gap:10px;padding-block:18px;font-size:17px;font-weight:700}
+.marca svg{width:28px;height:28px;flex:none}
+.saludo{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px 56px;align-items:center;padding-block:22px 34px}
 h1{font-size:clamp(32px,4.4vw,52px)}
-.saludo>div>p{margin-top:14px;font-size:18px;max-width:66ch;text-wrap:balance}
+.saludo>div>p{margin-top:14px;font-size:18px;max-width:62ch;text-wrap:pretty}
 .buscar{display:block;margin-top:24px;max-width:560px;font-weight:600}
-.buscar input{display:block;width:100%;height:54px;margin-top:8px;padding:0 18px;border:0;border-radius:4px;background:#fff;color:#08214d;font:500 17px Archivo,"Segoe UI",Arial,sans-serif;color-scheme:light}
-.buscar input::placeholder{color:#5a6b8c}
+.buscar input{display:block;width:100%;height:54px;margin-top:8px;padding:0 18px;border:0;border-radius:4px;background:#fff;color:var(--tinta);font:500 17px Archivo,"Segoe UI",Arial,sans-serif;color-scheme:light}
+.buscar input::placeholder{color:color-mix(in srgb,var(--tinta) 66%,#fff)}
+.saludo .cuantas{min-height:24px;margin-top:8px;font-size:16px}
 .etiqueta{position:relative;background:var(--papel);color:var(--tinta);padding:20px 22px 18px 58px;clip-path:polygon(28px 0,100% 0,100% 100%,28px 100%,0 calc(100% - 34px),0 34px)}
 .etiqueta::before{content:"";position:absolute;left:20px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:var(--muro)}
 .etiqueta b{display:block;font-size:25px;line-height:1.12;font-weight:800;font-stretch:104%;margin-block:3px 6px}
 .etiqueta a{font-weight:700;display:inline-block;padding-block:8px 2px}
-@media(max-width:820px){.saludo{grid-template-columns:minmax(0,1fr);padding-block:10px 32px}.arriba{padding-bottom:6px}.buscar{max-width:none}}
+.indice{position:sticky;top:0;z-index:4;background:var(--muro)}
+.indice>div{display:flex;justify-content:space-between;gap:0 20px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+.indice>div::-webkit-scrollbar{display:none}
+.indice a{flex:none;padding-block:13px 12px;border-bottom:4px solid transparent;font-weight:650;text-decoration:none;white-space:nowrap}
+.indice a:hover{text-decoration:underline}
+.indice a[aria-current]{border-color:currentColor}
+.indice a:focus-visible{outline-offset:-3px}
+@media(max-width:820px){.saludo{grid-template-columns:minmax(0,1fr);padding-block:10px 22px}.marca{padding-bottom:6px}.buscar{max-width:none}}
 @media(min-width:601px) and (max-width:820px){.etiqueta a{position:absolute;right:26px;top:50%;transform:translateY(-50%)}.etiqueta br{display:none}}
-@media(max-width:600px){.arriba{padding-top:14px}.arriba nav{width:100%;justify-content:space-between;gap:0 8px;font-size:15px}.saludo{gap:22px;padding-bottom:20px}.saludo>div>p{font-size:17px;margin-top:10px}.buscar{margin-top:16px}.etiqueta{padding:13px 16px 9px 50px}.etiqueta::before{left:17px}.etiqueta b{font-size:23px;margin-block:1px 3px}}
+@media(max-width:600px){.marca{padding-top:14px}.saludo{gap:14px;padding-bottom:14px}.saludo>div>p{font-size:17px;margin-top:10px}.buscar{margin-top:16px}.etiqueta{padding:13px 16px 9px 50px}.etiqueta::before{left:17px}.etiqueta b{font-size:23px;margin-block:1px 3px}.buscando .etiqueta{display:none}}
 </style>
 <header class="ancho">
-  <div class="arriba">
-    <strong><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="#ffd23f" d="M1 5h26v6H1z"/><path fill="#ff9638" d="M3 11h22v14H3z"/><path fill="#fff" d="M9 15h10v5H9z"/></svg>Cajitas de matrícula UNAD</strong>
-    <nav aria-label="Secciones"><a href="#entrar">Inscribirte</a><a href="#armar">Armar</a><a href="#pagar">Pagar</a><a href="#cambiar">Cambiar</a><a href="#correos">Correos</a></nav>
-  </div>
+  <div class="marca"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="var(--marca1)" d="M1 5h26v6H1z"/><path fill="var(--marca2)" d="M3 11h22v14H3z"/><path fill="#fff" d="M9 15h10v5H9z"/></svg>La cajita del estudiante UNAD</div>
   <div class="saludo">
     <div>
-      <h1>¿Qué trámite de matrícula necesitas?</h1>
-      <p>Abre la cajita. Adentro están el video, los pasos y el enlace para hacerlo.</p>
-      <label class="buscar" for="q">Busca tu trámite<input id="q" type="search" placeholder="créditos, recibo, malla, reingreso…" autocomplete="off"></label>
+      <h1>¿Qué trámite necesitas?</h1>
+      <p>Abre la cajita: adentro están los pasos, el enlace para hacerlo y, cuando lo hay, el video. Sirve a estudiantes de pregrado y a docentes que los orientan.</p>
+      <label class="buscar" for="q"><span id="q-t">Busca el trámite</span><input id="q" type="search" placeholder="habilitar, recibo, laboratorio, grados…" autocomplete="off" enterkeyhint="search"></label>
+      <p class="cuantas" id="cuantas" role="status"></p>
     </div>
     <div class="etiqueta" id="periodo"></div>
   </div>
 </header>
+<nav class="indice" aria-label="Secciones"><div class="ancho" id="indice"></div></nav>
 
 <style>
-.estante{padding-block:14px 30px}
+.estante{padding-block:26px 30px}
 .estante h2{font-size:clamp(24px,2.6vw,30px);margin-bottom:26px}
 .fila{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:58px 28px;padding-bottom:42px}
 .caja{position:relative;display:flex;flex-direction:column;color:var(--tinta);text-decoration:none}
 .caja::before{content:"";position:absolute;left:100%;top:22px;bottom:0;width:13px;background:var(--muro2);clip-path:polygon(0 0,100% 14px,100% 100%,0 100%)}
-.caja::after{content:"";position:absolute;left:-14px;right:-14px;top:100%;height:25px;background:linear-gradient(var(--tabla) 0 11px,var(--canto) 0 17px,var(--muro2) 0)}
+.hueco{position:relative}
+.caja::after,.hueco::after{content:"";position:absolute;left:-14px;right:-14px;top:100%;height:25px;background:linear-gradient(var(--tabla) 0 11px,var(--canto) 0 17px,var(--muro2) 0)}
 .tapa{position:relative;z-index:1;height:20px;margin-inline:-6px;border-radius:3px 3px 0 0;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 70%,#fff) 0 calc(100% - 20px),var(--s) 0);transition:transform .2s;transform-origin:0 100%}
-.cuerpo{flex:1;display:flex;flex-direction:column;padding:20px 28px 16px 14px;background:linear-gradient(color-mix(in srgb,var(--s) 72%,#08214d) 0 7px,transparent 0),linear-gradient(90deg,var(--c) 0 calc(100% - 14px),var(--s) 0)}
+.cuerpo{flex:1;display:flex;flex-direction:column;padding:20px 28px 16px 14px;background:linear-gradient(color-mix(in srgb,var(--s) 72%,var(--tinta)) 0 7px,transparent 0),linear-gradient(90deg,var(--c) 0 calc(100% - 14px),var(--s) 0)}
 .cuerpo>svg{display:block;width:100%;max-width:212px;margin:2px auto 0}
 .dura{align-self:flex-end;display:flex;align-items:center;gap:7px;margin:4px -4px -13px 0;padding:6px 12px 6px 11px;border-radius:99px;background:var(--tinta);color:#fff;font-weight:700;font-size:15px;line-height:20px;position:relative;font-variant-numeric:tabular-nums}
 .dura svg{width:12px;height:13px;fill:#fff}
-.rotulo{flex:1;background:var(--papel);padding:16px 12px 11px;box-shadow:0 0 0 2px color-mix(in srgb,var(--s) 80%,#08214d 20%)}
+.dura.quieta{background:var(--papel);color:var(--tinta);box-shadow:0 0 0 2px var(--tinta)}
+.rotulo{flex:1;background:var(--papel);padding:16px 12px 11px;box-shadow:0 0 0 2px color-mix(in srgb,var(--s) 80%,var(--tinta))}
 .rotulo h3{font-size:18px;line-height:1.15;font-weight:750;font-stretch:100%}
-.rotulo p{font-size:14.5px;line-height:1.35;margin-top:4px;color:#3d4f73}
+.rotulo p{font-size:14.5px;line-height:1.35;margin-top:4px;color:color-mix(in srgb,var(--tinta) 78%,#fff)}
 .caja:hover .tapa,.caja:focus-visible .tapa{transform:translateY(-10px) rotate(-2.4deg)}
-.caja:hover .dura{background:#0b50a8}
 .p{fill:var(--p)}.i{fill:var(--tinta)}.a{fill:var(--a)}
 .r,.ra,.rp{fill:none;stroke:var(--tinta);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.ra{stroke:var(--a);stroke-width:6}.rp{stroke:var(--p)}
+.c{fill:none;stroke:var(--tinta);stroke-width:2.5;stroke-linejoin:round}.ac{fill:var(--a);stroke:var(--tinta);stroke-width:3}
 .cuerpo text{font-weight:800;fill:var(--tinta);text-anchor:middle}
-.nada{padding:26px 28px;background:var(--papel);color:var(--tinta);max-width:640px;margin-block:10px 60px;font-size:17px}
+.nada{padding:26px 28px;background:var(--papel);color:var(--tinta);max-width:640px;margin-block:20px 60px;font-size:17px}
 .nada b{display:block;font-size:22px;line-height:1.2;margin-bottom:6px}
-.nada button{margin-top:14px}
 button{font:700 16px Archivo,"Segoe UI",Arial,sans-serif;min-height:44px;padding:8px 18px;border:0;border-radius:4px;background:var(--boton);color:var(--sobreboton);cursor:pointer}
-.nada button{background:#0b50a8;color:#fff}
+.nada button{margin-top:14px;background:var(--tinta);color:#fff}
 [hidden]{display:none!important}
-@media(max-width:1000px){.fila{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.ancho{padding-inline:20px}.fila{gap:48px 22px}.caja::after{left:-11px;right:-11px}.cuerpo{padding:16px 19px 11px 9px}.tapa{height:16px;margin-inline:-4px}.rotulo{padding:14px 9px 10px}.rotulo h3{font-size:16px}.rotulo p{display:none}.dura{font-size:14px;padding:4px 10px}.caja::before{width:9px}}
+@media(max-width:1000px){.fila{grid-template-columns:repeat(2,minmax(0,1fr))}.hueco.ancha{display:none}}
+@media(max-width:520px){.ancho{padding-inline:20px}.fila{gap:48px 22px}.caja::after,.hueco::after{left:-11px;right:-11px}.cuerpo{padding:16px 19px 11px 9px}.tapa{height:16px;margin-inline:-4px}.rotulo{padding:18px 9px 10px}.rotulo h3{font-size:16px;hyphens:auto;hyphenate-limit-chars:11 4 4}.rotulo p{display:none}.dura{font-size:14px;padding:4px 10px}.caja::before{width:9px}}
 </style>
 <main class="ancho" id="estanteria"></main>
-<div class="ancho"><div class="nada" id="nada" hidden aria-live="polite"><b>No hay una cajita con esas palabras</b>Prueba con otra, como “recibo” o “créditos”, o escríbele a la UNAD por WhatsApp al <a href="https://wa.me/573232641617">323 264 1617</a>.<br><button id="borrar" type="button">Ver todas las cajitas</button></div></div>
+<div class="ancho"><div class="nada" id="nada" hidden><b>No hay una cajita con esas palabras</b>Prueba con otra, como “recibo” o “créditos”, o escríbele a la UNAD por WhatsApp al <a href="https://wa.me/573232641617">323 264 1617</a>.<br><button id="borrar" type="button">Ver todas las cajitas</button></div></div>
 <noscript><p class="ancho" style="padding-block:20px 60px;font-size:18px">Activa JavaScript para ver las cajitas, o entra a la <a href="https://www.youtube.com/playlist?list=PLnYwAuuEvka-6iYTdhhv4nPZTv-oTU_qt">lista de videos de trámites de la UNAD</a>.</p></noscript>
 
 <style>
-.correos{background:#ffd23f;color:#08214d;padding-block:clamp(36px,4.5vw,60px)}
-.correos>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:32px 64px}
+.correos{background:var(--franja);color:var(--sobrefranja);padding-block:clamp(36px,4.5vw,60px)}
 .correos h2{font-size:clamp(26px,3vw,36px)}
-.correos p{margin-top:12px;max-width:44ch}
-.correos .wa{display:inline-block;margin-top:14px;font-size:30px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
-.correos ul{list-style:none;padding:0;columns:2;column-gap:36px}
-.correos li{break-inside:avoid;padding-block:9px;border-top:2px solid #08214d}
-.correos li span{display:block;font-weight:700}
-.correos li a{overflow-wrap:anywhere}
-.pie{background:light-dark(#08214d,#040c1c);color:#fff;padding-block:34px 44px;font-size:15px}
-.pie p{max-width:86ch}.pie p+p{margin-top:10px}
-@media(max-width:860px){.correos>div{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.correos ul{columns:1}}
+.correos h3{font-size:20px;line-height:1.2;font-weight:750}
+.correos p{max-width:64ch}
+.correos h2+p{margin-top:12px}
+.correos a{overflow-wrap:anywhere}
+.correos table{width:100%;margin-top:28px;border-collapse:collapse;text-align:start}
+.correos th,.correos td{padding:10px 24px 10px 0;border-top:2px solid var(--sobrefranja);text-align:start;vertical-align:top;font-weight:400}
+.correos thead th{border:0;font-size:20px;font-weight:750;padding-bottom:12px}
+.correos tbody th{font-weight:700;width:26%}
+.grupos{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:36px 56px;margin-top:44px}
+.grupos p{margin-top:6px}
+.grupos ul{list-style:none;padding:0;margin-top:14px}
+.grupos .doble{columns:2;column-gap:40px}
+.grupos li{break-inside:avoid}
+.grupos ul+h3{margin-top:36px}
+.grupos li{padding-block:9px;border-top:2px solid var(--sobrefranja)}
+.grupos li b{display:block;font-weight:700}
+.grupos li span{display:block}
+.correos .wa{display:inline-block;margin-top:10px;font-size:30px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.pie{background:var(--pie);color:#fff;padding-block:34px 44px;font-size:15px}
+.pie p{max-width:92ch}.pie p+p{margin-top:10px}
+@media(max-width:820px){.grupos{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:680px){.grupos .doble{columns:1}.correos td:empty{display:none!important}.correos table,.correos tbody,.correos tr,.correos th,.correos td{display:block;width:auto}.correos thead{display:none}.correos tr{padding-block:10px;border-top:2px solid var(--sobrefranja)}.correos tbody th,.correos td{border:0;padding:1px 0;width:auto}.correos td::before{content:attr(data-de) ": "}}
 </style>
 <section class="correos" id="correos"><div class="ancho">
-  <div>
-    <h2>¿A qué correo de Registro y Control escribo?</h2>
-    <p>Usa el de tu zona. Si prefieres el de tu centro, búscalo en el <a href="https://directorio.unad.edu.co/registro-y-control">directorio de la UNAD</a>. Escribe siempre tu nombre completo, documento, programa y centro.</p>
-    <a class="wa" href="https://wa.me/573232641617">323 264 1617</a>
-    <p style="margin-top:4px">WhatsApp y teléfono de atención de la UNAD. Lunes a viernes de 7:00 a. m. a 7:00 p. m. y sábados de 8:00 a. m. a 2:00 p. m.</p>
+  <h2>¿A quién le escribo?</h2>
+  <p>Busca tu zona. Si prefieres el correo de tu centro, está en el <a href="https://directorio.unad.edu.co/registro-y-control">directorio de la UNAD</a>. Escribe desde tu correo institucional y pon siempre nombre completo, documento, programa y centro.</p>
+  <table>
+    <thead><tr><th scope="col">Zona</th><th scope="col">Registro y Control</th><th scope="col">Consejería académica</th></tr></thead>
+    <tbody id="zonas"></tbody>
+  </table>
+  <div class="grupos">
+    <div><h3>Líderes de escuela en Amazonía y Orinoquía</h3><p>Reingreso, cambio de programa, créditos mínimos y opción de grado.</p><ul class="doble" id="lideres"></ul></div>
+    <div><h3>Soporte y otros correos</h3><p>Adjunta siempre una captura de pantalla del error.</p><ul id="soporte"></ul>
+      <h3>WhatsApp y teléfono</h3><a class="wa" href="https://wa.me/573232641617">323 264 1617</a><p>Lunes a viernes de 7:00 a. m. a 7:00 p. m. y sábados de 8:00 a. m. a 2:00 p. m.</p></div>
   </div>
-  <ul id="zonas"></ul>
 </div></section>
 <footer class="pie"><div class="ancho">
   <p>Guía de consulta. No es la página oficial de la UNAD: los trámites se hacen en <a href="https://www.unad.edu.co">unad.edu.co</a> y en el Campus Virtual, y las fechas, costos y formatos vigentes son los que publique la universidad.</p>
-  <p>Los pasos salen de los videos de la lista <a href="https://www.youtube.com/playlist?list=PLnYwAuuEvka-6iYTdhhv4nPZTv-oTU_qt">UNAD Te Orienta: Trámites y Servicios</a>, de las <a href="https://sai.unad.edu.co/preguntas-frecuentes/procesos-academicos">preguntas frecuentes del SAI</a> y del procedimiento <a href="https://sig.unad.edu.co/documentos/sgc/procedimientos/P-7-2.pdf">P-7-2 Inscripción y matrícula</a>. Revisado el 22 de diciembre de 2026.</p>
+  <p>Los pasos salen de los videos de la lista <a href="https://www.youtube.com/playlist?list=PLnYwAuuEvka-6iYTdhhv4nPZTv-oTU_qt">UNAD Te Orienta: Trámites y Servicios</a>, de los mensajes de la Monitoría de Acompañamiento Estudiantil 2026, de las <a href="https://sai.unad.edu.co/preguntas-frecuentes/procesos-academicos">preguntas frecuentes del SAI</a> y de los procedimientos <a href="https://sig.unad.edu.co/documentos/sgc/procedimientos/P-7-2.pdf">P-7-2 Inscripción y matrícula</a>, <a href="https://sig.unad.edu.co/documentos/sgc/procedimientos/P-7-3.pdf">P-7-3 Homologaciones</a>, <a href="https://sig.unad.edu.co/documentos/sgc/procedimientos/P-7-5.pdf">P-7-5 Suficiencia</a> y <a href="https://sig.unad.edu.co/documentos/sgc/procedimientos/P-7-9.pdf">P-7-9 Opciones de grado</a>. Revisado el 22 de diciembre de 2026.</p>
 </div></footer>
 
 <style>
-dialog{width:min(1140px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);padding:0;border:0;background:var(--hoja);color:var(--texto);overflow:auto;overscroll-behavior:contain}
-dialog::backdrop{background:rgb(3 12 30/.74)}
+dialog{width:min(1140px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);padding:0;border:0;background:var(--hoja);color:var(--texto);overflow:auto;overflow-wrap:break-word;overscroll-behavior:contain}
+dialog::backdrop{background:rgb(from var(--noche) r g b/.76)}
 .frente{display:flex;align-items:center;gap:16px;padding:20px 16px 16px 28px;color:var(--tinta);background:linear-gradient(var(--s) 0 9px,var(--c) 0)}
-.frente div{flex:1}
+.frente div{flex:1}.frente h2:focus{outline:none}
 .frente h2{font-size:clamp(23px,2.7vw,32px)}
 .frente p{margin-top:4px;font-size:16px}
 .frente button{flex:none;width:48px;height:48px;padding:0;background:var(--tinta);color:#fff;display:grid;place-items:center}
 .adentro{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);grid-template-areas:"video pasos" "ojo pasos";grid-template-rows:auto 1fr;gap:20px 36px;padding:24px 28px 32px}
 .zv{grid-area:video}.zp{grid-area:pasos}.zo{grid-area:ojo}
-.pantalla{aspect-ratio:16/9;background:#04101f;color:#fff;display:grid}
-.pantalla iframe,.pantalla video{width:100%;height:100%;border:0;display:block;background:#04101f}
+.sinvideo .adentro{grid-template-areas:"pasos ojo";grid-template-rows:auto}.sinvideo .zv{display:none}
+.pantalla{aspect-ratio:16/9;background:var(--noche);color:#fff;display:grid}
+.pantalla iframe,.pantalla video{width:100%;height:100%;border:0;display:block;background:var(--noche)}
+.pantalla:has(img){aspect-ratio:auto;background:none;border:2px solid var(--linea)}
+.pantalla img{display:block;width:100%;height:auto}
 .aviso{place-self:center;text-align:center;padding:16px 22px;max-width:46ch}
-.aviso a{display:inline-flex;align-items:center;min-height:46px;margin-top:14px;padding:8px 20px;border-radius:4px;background:#ffd23f;color:#08214d;font-weight:750;text-decoration:none}
+.aviso a{display:inline-flex;align-items:center;min-height:46px;margin-top:14px;padding:8px 20px;border-radius:4px;background:#fff;color:var(--tinta);font-weight:750;text-decoration:none}
 .cintas{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .cintas:empty{display:none}
 .cintas button{background:none;color:var(--texto);box-shadow:inset 0 0 0 2px var(--linea);text-align:start;line-height:1.25}
@@ -152,27 +177,37 @@ dialog::backdrop{background:rgb(3 12 30/.74)}
 .zp h3{font-size:19px;line-height:1.2;font-weight:750;margin-bottom:12px}
 .zp ol+h3{margin-top:24px}
 .zp ol{list-style:none;padding:0;counter-reset:n;display:grid;gap:12px}
-.zp li{counter-increment:n;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px}
-.zp li::before{content:counter(n);height:30px;display:grid;place-items:center;background:var(--c);color:var(--tinta);font-weight:800;font-size:16px;line-height:1}
-.zp li>div{padding-top:3px}
+.zp ol>li{counter-increment:n;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px}
+.zp ol>li::before{content:counter(n);height:30px;display:grid;place-items:center;background:var(--c);color:var(--tinta);font-weight:800;font-size:16px;line-height:1}
+.zp ol>li>div{padding-top:3px}
 .colores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin-top:8px;font-size:15px;line-height:1.3}
 .colores span{display:flex;gap:8px}.colores i{flex:none;width:18px;height:18px;margin-top:1px;background:var(--k)}
-.datos{display:grid;gap:12px;margin-top:22px;padding-top:18px;border-top:2px solid var(--linea)}
+.fichas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:14px}
+.fichas section{padding:14px 16px 16px;box-shadow:inset 0 0 0 2px var(--linea);border-top:6px solid var(--c)}
+.fichas h3{margin-bottom:8px}
+.fichas dl{display:grid;gap:7px;margin:0}
+.fichas dl div{display:flex;flex-wrap:wrap;gap:0 8px;line-height:1.4}.fichas dt{font-weight:750}.fichas dd{margin:0}
+.datos{display:grid;gap:12px;margin:22px 0 0;padding-top:18px;border-top:2px solid var(--linea)}
 .datos dt{font-weight:750}.datos dd{margin:0}
+.datos ul{padding-left:20px}
+.datos table{width:100%;margin-top:6px;border-collapse:collapse;font-size:15px;line-height:1.3;font-variant-numeric:tabular-nums}
+.datos th,.datos td{padding:7px 10px 7px 0;border-top:2px solid var(--linea);text-align:start;vertical-align:top;font-weight:400}
+.datos thead th{border:0;padding-top:0;font-weight:700}.datos tbody th{font-weight:700}
 .enlaces{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.enlaces a{display:inline-flex;align-items:center;min-height:46px;padding:8px 18px;border-radius:4px;font-weight:700;line-height:1.2;text-decoration:none;box-shadow:inset 0 0 0 2px var(--boton);color:light-dark(#0b50a8,#ffd23f)}
+.enlaces a{display:inline-flex;align-items:center;min-height:46px;padding:8px 18px;border-radius:4px;font-weight:700;line-height:1.2;text-decoration:none;box-shadow:inset 0 0 0 2px var(--boton);color:var(--boton)}
 .enlaces a:first-child{background:var(--boton);color:var(--sobreboton)}
 .enlaces a:hover{text-decoration:underline}
 .zo h3{font-size:17px;font-weight:750;margin-bottom:8px}
 .zo ul{padding:0;list-style:none;display:grid;gap:10px}
-.zo li{padding:12px 14px;background:light-dark(#fff3cf,#1a3362)}
-.copiar{margin-top:16px;background:none;color:var(--texto);box-shadow:inset 0 0 0 2px var(--linea)}
-@media(max-width:880px){.adentro{grid-template-columns:minmax(0,1fr);grid-template-areas:"video" "pasos" "ojo";grid-template-rows:none}}
-@media(max-width:600px){dialog{width:100vw;max-height:100dvh;height:100dvh;margin:0}.frente{position:sticky;top:0;z-index:3;height:66px;padding:9px 9px 0 18px;gap:10px}.frente h2{font-size:20px;font-stretch:104%}.frente p{display:none}.adentro{padding:0 18px 32px;gap:0;grid-template-areas:"video" "cintas" "credito" "pasos" "ojo"}.zv{display:contents}.pantalla{grid-area:video;position:sticky;top:66px;z-index:2;margin-inline:-18px}.cintas{grid-area:cintas}.credito{grid-area:credito}.zp,.zo{margin-top:24px}}
+.zo li{padding:12px 14px;background:var(--nota)}
+.copiar{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.copiar button{background:none;color:var(--texto);box-shadow:inset 0 0 0 2px var(--linea)}
+@media(max-width:880px){.adentro{grid-template-columns:minmax(0,1fr);grid-template-areas:"video" "pasos" "ojo";grid-template-rows:none}.sinvideo .adentro{grid-template-areas:"pasos" "ojo"}}
+@media(max-width:600px){dialog{width:100vw;max-height:100dvh;height:100dvh;margin:0}.frente{position:sticky;top:0;z-index:3;height:66px;padding:9px 9px 0 18px;gap:10px}.frente h2{font-size:20px;font-stretch:104%}.frente p{display:none}.adentro{padding:0 18px 32px;gap:0;grid-template-areas:"video" "cintas" "credito" "pasos" "ojo"}.zv{display:contents}.pantalla{grid-area:video;position:sticky;top:66px;z-index:2;margin-inline:-18px}.pantalla:has(img){position:static;margin:18px 0 0}.cintas{grid-area:cintas}.credito{grid-area:credito}.zp,.zo{margin-top:24px}}
 @media(max-width:600px) and (max-height:560px){.pantalla,.frente{position:static}}
 </style>
 <dialog id="dlg" aria-labelledby="dlg-t">
-  <div class="frente"><div><h2 id="dlg-t"></h2><p id="dlg-d"></p></div><button id="cerrar" type="button" aria-label="Cerrar la cajita"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></div>
+  <div class="frente"><div><h2 id="dlg-t" tabindex="-1"></h2><p id="dlg-d"></p></div><button id="cerrar" type="button" aria-label="Cerrar la cajita"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></div>
   <div class="adentro">
     <div class="zv"><div class="pantalla" id="pantalla"></div><div class="cintas" id="cintas"></div><p class="credito" id="credito"></p></div>
     <div class="zp" id="pasos"></div>
@@ -190,12 +225,44 @@ dialog::backdrop{background:rgb(3 12 30/.74)}
    · Agregar una cajita: copia un bloque completo { ... }, pégalo y cámbialo.
      El "id" va sin tildes ni espacios: es el enlace directo de la cajita,
      por ejemplo  index.html#credito-adicional
-   · Cada semestre: cambia el PERIODO.
+   · ¿Un trámite no tiene video? No escribas "videos" y la cajita sale
+     con la marca "Paso a paso". Cuando lo consigas, agrégalo.
+   · Cada año: cambia los PERIODOS y los COSTOS.
    ═══════════════════════════════════════════════════════════════════ */
-const PERIODO = {
-  nombre: '16-01 de 2027',
-  cierre: '2027-01-20T15:00:00-05:00',   // año-mes-día T hora:minuto, hora de Colombia
-  calendario: 'https://estudios.unad.edu.co/images/2026/calendario-2027.pdf'
+
+/* La etiqueta de arriba muestra sola el primer periodo que no haya cerrado matrícula.
+   "cierre" es año-mes-día T hora:minuto, hora de Colombia. */
+const PERIODOS = [
+  { nombre: '16-01 de 2027', abre: '2026-09-29T00:00:00-05:00', cierre: '2027-01-20T15:00:00-05:00', fechas: [
+    ['Matrícula', '29 de septiembre de 2026 al 20 de enero de 2027, 3:00 p. m.'],
+    ['Aplazar o cancelar', '21 de enero al 4 de febrero de 2027'],
+    ['Clases', '4 de febrero al 9 de junio de 2027'],
+    ['Habilitaciones', '2 al 4 de junio de 2027'] ] },
+  { nombre: '16-02 de 2027', abre: '2027-01-21T00:00:00-05:00', cierre: '2027-03-13T15:00:00-05:00', fechas: [
+    ['Matrícula', '21 de enero al 13 de marzo de 2027'],
+    ['Clases', '5 de abril al 8 de agosto de 2027'] ] },
+  { nombre: '8-03 de 2027', abre: '2027-03-15T00:00:00-05:00', cierre: '2027-05-26T15:00:00-05:00', fechas: [
+    ['Matrícula', '15 de marzo al 26 de mayo de 2027'],
+    ['Clases', '10 de junio al 18 de agosto de 2027'] ] },
+  { nombre: '16-05 de 2027', abre: '2027-08-04T00:00:00-05:00', cierre: '2027-09-28T15:00:00-05:00', fechas: [
+    ['Matrícula', '4 de agosto al 28 de septiembre de 2027'],
+    ['Clases', 'Desde el 13 de octubre de 2027'] ] }
+];
+
+/* Valores de 2026 (Circular 107-051). Suben cada enero con el salario mínimo:
+   cuando salga la circular nueva, corrige los valores y el año. */
+const COSTOS = {
+  anio: 2026,
+  habilitacion: '$294.000 por curso',
+  supletorio: '$245.000 por curso',
+  suficiencia: '$245.000 por cada crédito del curso',
+  estudioHomologacion: '$245.000',
+  creditoHomologado: '$53.000',
+  certificado: '$35.000',
+  carne: '$70.000',
+  cambioPrograma: '$175.000',
+  gradoOrdinario: '$977.000',
+  gradoExtra: '$1.750.000'
 };
 
 /* Enlaces de la UNAD que se repiten. Si la universidad cambia uno, se corrige solo aquí. */
@@ -204,38 +271,215 @@ const IR = {
   servicios: 'https://rca-beta.unad.edu.co/moodle/servicios/inicio.php',
   acta: 'https://rca-beta.unad.edu.co/moodle/generar_acta2/',
   clave: 'https://rca-beta.unad.edu.co/moodle/getPasswd/getPasswd.php',
+  recuperar: 'https://campus0d.unad.edu.co/campus/recuperar.php',
   campus: 'https://campus0a.unad.edu.co/campus/index.php',
+  sai: 'https://sai.unad.edu.co/',
   fus: 'https://sig.unad.edu.co/documentos/sgc/formatos/F-7-2-1.docx',
   gratuidad: 'https://estudios.unad.edu.co/politica-de-gratuidad-unad',
   programas: 'https://estudios.unad.edu.co/carreras',
   descuentos: 'https://estudios.unad.edu.co/descuentos-por-convenios-institucionales',
-  financiacion: 'https://estudios.unad.edu.co/financiacion'
+  financiacion: 'https://estudios.unad.edu.co/financiacion',
+  costos: 'https://estudios.unad.edu.co/costos',
+  calendario: 'https://estudios.unad.edu.co/images/2026/calendario-2027.pdf',
+  agendaGrados: 'https://agenda.unad.edu.co/index.php/calendarios/calendario-grados',
+  reglamento: 'https://academia.unad.edu.co/images/reglamento%20academico/reglamento%20general%20estudiantil.pdf'
 };
 
+/* Zona, correo de Registro y Control, correo de consejería */
 const ZONAS = [
-  ['Amazonía y Orinoquía', 'ryc.zamazonia@unad.edu.co'],
-  ['Caribe', 'ryc.zcaribe@unad.edu.co'],
-  ['Centro Bogotá y Cundinamarca', 'ryc.zbogota@unad.edu.co'],
-  ['Centro Boyacá', 'ryc.zboyaca@unad.edu.co'],
-  ['Centro Oriente', 'ryc.zoriente@unad.edu.co'],
-  ['Centro Sur', 'ryc.zcentrosur@unad.edu.co'],
-  ['Occidente', 'ryc.zoccidente@unad.edu.co'],
-  ['Sur', 'ryc.zsur@unad.edu.co'],
-  ['Sede Nacional', 'registro.control@unad.edu.co']
+  ['Amazonía y Orinoquía', 'ryc.zamazonia@unad.edu.co', 'consejeria.zao@unad.edu.co'],
+  ['Centro de Yopal', 'ryc.yopal@unad.edu.co', 'consejeria.zao@unad.edu.co'],
+  ['Caribe', 'ryc.zcaribe@unad.edu.co', 'consejeria.zcar@unad.edu.co'],
+  ['Centro Bogotá y Cundinamarca', 'ryc.zbogota@unad.edu.co', 'consejeria.zcbc@unad.edu.co'],
+  ['Centro Boyacá', 'ryc.zboyaca@unad.edu.co', 'consejeria.zcboyc@unad.edu.co'],
+  ['Centro Oriente', 'ryc.zoriente@unad.edu.co', 'consejeria.zcori@unad.edu.co'],
+  ['Centro Sur', 'ryc.zcentrosur@unad.edu.co', 'consejeria.zcsur@unad.edu.co'],
+  ['Occidente', 'ryc.zoccidente@unad.edu.co', 'consejeria.zocc@unad.edu.co'],
+  ['Sur', 'ryc.zsur@unad.edu.co', 'consejeria.zsur@unad.edu.co'],
+  ['Sede Nacional', 'registro.control@unad.edu.co', '']
 ];
 
+/* Escuela, nombre del líder, correo */
+const LIDERES = [
+  ['ECACEN, administración y negocios', 'María Grisalia Gallo Araque', 'ecacen.zao@unad.edu.co'],
+  ['ECAPMA, agrícolas, pecuarias y ambiente', 'Ángela Patricia Álvarez Rodríguez', 'ecapma.zao@unad.edu.co'],
+  ['ECBTI, tecnología e ingeniería', 'Juan Alejandro Chica García', 'ecbti.zao@unad.edu.co'],
+  ['ECEDU, educación', 'Elkin Eccehomo Delgado', 'ecedu.zao@unad.edu.co'],
+  ['ECISA, salud', 'Marisol Villalobos Hernández', 'ecisa.zao@unad.edu.co'],
+  ['ECJP, jurídicas y políticas', 'Saúl Eduardo Rojas Gutiérrez', 'ecjp.zao@unad.edu.co'],
+  ['ECSAH, sociales, artes y humanidades', 'Norma Constanza Molina Bernal', 'ecsah.zao@unad.edu.co']
+];
+
+const SOPORTE = [
+  ['Campus Virtual', '', 'soporte.campus@unad.edu.co'],
+  ['Correo institucional y Teams', '', 'soporte.correo@unad.edu.co'],
+  ['Correo y Teams en Amazonía y Orinoquía', '', 'soporte.zao@unad.edu.co'],
+  ['Devoluciones de dinero', '', 'devoluciones@unad.edu.co'],
+  ['Título electrónico', '', 'titulo.electronico@unad.edu.co']
+];
+
+/* id, título del estante, nombre corto para el menú */
 const ESTANTES = [
-  ['entrar', 'Inscribirte y entrar'],
-  ['armar', 'Armar tu matrícula'],
-  ['pagar', 'Pagar y legalizar'],
-  ['cambiar', 'Cambiar algo de tu matrícula']
+  ['base', 'Lo que vas a usar siempre', 'Lo básico'],
+  ['entrar', 'Inscribirte', 'Inscribirte'],
+  ['armar', 'Armar tu matrícula', 'Matrícula'],
+  ['pagar', 'Pagar y legalizar', 'Pagar'],
+  ['cursos', 'Novedades de tus cursos', 'Novedades'],
+  ['cambiar', 'Corregir tu inscripción', 'Corregir'],
+  ['estudiar', 'Mientras estudias', 'Estudiar'],
+  ['apoyos', 'Apoyos para ti', 'Apoyos'],
+  ['grado', 'Certificados y grado', 'Grado']
 ];
 
+/* Frases que se repiten */
 const SAI = 'En el <b>Campus Virtual</b> entra a Sistema de Atención Integral (SAI) → Formulario de atención virtual.';
+const GESTION = 'En el <b>Campus Virtual</b> entra a Sistema de Atención Integral (SAI) → Gestión académica.';
 const RADICAR = 'Dale <b>Guardar borrador</b> y luego <b>Radicar</b>. Si no la radicas, la solicitud no arranca.';
+const FUS_LISTO = 'Fírmalo y escanea en PDF solo la primera página. <a href="#fus">Mira cómo se llena</a>.';
+const VIGENTES = `<br>Son valores de ${COSTOS.anio}: <a href="${IR.costos}" target="_blank" rel="noopener">confirma los vigentes</a>.`;
 
 const TRAMITES = [
-  /* ───────────── Inscribirte y entrar ───────────── */
+  /* ───────────── Lo que vas a usar siempre ───────────── */
+  {
+    id: 'usuario-campus', estante: 'base', dibujo: 'llave',
+    titulo: 'Usuario y contraseña del campus',
+    detalle: 'Para entrar por primera vez o recuperar la clave',
+    videos: [
+      { titulo: 'Obtener usuario y clave', video: 'https://youtu.be/6rjXsr5PKbg', dura: '1:39', de: 'Canal de la UNAD, diciembre de 2026' },
+      { titulo: 'Recuperar la contraseña', video: 'https://youtu.be/ajX94zkd1CM', dura: '1:41', de: 'Canal de la UNAD, junio de 2026' }
+    ],
+    pasos: {
+      'Si es tu primera vez': [
+        'Entra a Servicios de consultas en línea y busca <b>Acceda al campus virtual</b>.',
+        'Abre la opción para obtener tu nombre de usuario y primera contraseña.',
+        'Escribe tu documento y el número de referencia, que está arriba a la derecha en tu recibo de pago.',
+        'Busca los datos en el correo que registraste al matricularte. Si no aparecen, mira en correo no deseado.',
+        'En el campus elige tu tipo de documento y escribe el número sin puntos ni comas. Ese número es tu usuario.'
+      ],
+      'Si olvidaste la contraseña': [
+        'Abre <b>Recuperar la contraseña</b> y sigue las instrucciones.',
+        'Si no te funciona, pide ayuda a soporte: abre <a href="#campus-falla">El campus no funciona</a>.'
+      ]
+    },
+    lleva: 'Tu documento y el recibo de pago de la matrícula.',
+    ojo: ['En el mismo correo te llegan los datos de tu <a href="#correo-institucional">correo institucional</a>. Guárdalos: muchos trámites solo se piden desde ahí.'],
+    enlaces: [['Obtener usuario y clave', IR.clave], ['Recuperar la contraseña', IR.recuperar], ['Entrar al Campus', IR.campus]],
+    buscar: 'clave password ingresar entrar acceso recuperar olvide cambiar contrasena credenciales numero de referencia primera vez no puedo entrar'
+  },
+  {
+    id: 'sai', estante: 'base', dibujo: 'bandeja',
+    titulo: 'Radicar una solicitud en el SAI',
+    detalle: 'Por aquí se piden casi todos los trámites',
+    videos: [
+      { titulo: 'Si eres estudiante o egresado', video: 'https://youtu.be/6pjqOg7D1ho' },
+      { titulo: 'Si eres aspirante', video: 'https://youtu.be/l-8GD0Z_z8s' }
+    ],
+    pasos: {
+      '': [
+        'Entra al <b>Campus Virtual</b>. En el menú, al lado de Mis cursos virtuales, elige <b>SAI – Sistema de Atención Integral</b>.',
+        'Abre <b>Formulario de atención virtual</b> y completa lo que falte: zona, departamento, ciudad y centro.',
+        'En <b>Tema</b> elige tu trámite y después el periodo académico.',
+        'En <b>Detalle de la solicitud</b> escribe qué necesitas, de qué periodo y por qué.',
+        'Dale <b>Guardar borrador</b>. Si llevas soportes, súbelos con <b>Anexar</b>.',
+        'Dale <b>Radicar</b>. Si no la radicas, la solicitud no arranca.',
+        'Vuelve a los pocos días y mira la decisión en el botón <b>Respuesta</b>.'
+      ]
+    },
+    tarda: 'La mayoría de los temas, de 3 a 5 días hábiles.',
+    tituloOjo: 'Qué opción usar',
+    ojo: [
+      '<b>Formulario de atención virtual:</b> recibos, descuentos, anulaciones, certificados, cambio de programa y reenvío del enlace de matrícula.',
+      '<b>Gestión académica:</b> aplazar o cancelar cursos y periodos.',
+      '<b>Actualización de datos:</b> documento, nombre o estrato.',
+      '<b>Cambio de centro:</b> traslado a otra sede.',
+      'Si eres aspirante, primero crea tu usuario en el SAI.'
+    ],
+    enlaces: [['Entrar al Campus', IR.campus], ['Página del SAI', IR.sai]],
+    buscar: 'sistema de atencion integral fav formulario de atencion virtual radicar tema borrador anexar adjuntar respuesta solicitud tramite'
+  },
+  {
+    id: 'fus', estante: 'base', dibujo: 'formato', marca: 'Con ejemplo',
+    titulo: 'Llenar el FUS',
+    detalle: 'El Formato Único de Solicitudes, con un ejemplo',
+    imagen: { src: 'img/fus-ejemplo.jpg', ancho: 619, alto: 800, alt: 'Formato Único de Solicitudes de ejemplo. Están resaltadas en rojo tres partes: los datos del estudiante, el tipo de solicitud con su justificación y la firma del estudiante.', pie: 'Ejemplo de la Monitoría de Acompañamiento Estudiantil 2026: las partes en rojo son las que se llenan siempre.' },
+    pasos: {
+      '': [
+        'Descarga el formato e imprímelo.',
+        'Llena la fecha, el centro y tus datos (casillas 1 a 9): documento, nacimiento, nombres, programa, los dos correos y celular.',
+        'En <b>Tipo de solicitud</b> marca con una X lo que vas a pedir.',
+        'En <b>Justificación</b> explica qué pides y por qué, en dos o tres líneas.',
+        'Si pides algo de tus cursos, llena la tabla con nombre, código, créditos y novedad: matricular, cambio o adición.',
+        'Firma en <b>Firma del estudiante</b> y escanea en PDF solo la primera página.',
+        'Envíalo desde tu <b>correo institucional</b> a quien te diga la cajita de tu trámite.'
+      ]
+    },
+    ojo: [
+      'Llénalo solo a mano y con letra clara.',
+      'En el ejemplo, alguien con gratuidad pide matricular 15 créditos: marca <b>Autorización máx. o mín. créditos</b>, explica que paga con recibo el crédito de más y firma.',
+      'Las casillas 24 y 25 son firmas de la universidad: déjalas en blanco.'
+    ],
+    enlaces: [['Descargar el FUS', IR.fus]],
+    buscar: 'formato unico de solicitudes f-7-2-1 diligenciar ejemplo carta firmar justificacion a mano escanear'
+  },
+  {
+    id: 'correo-institucional', estante: 'base', dibujo: 'arroba',
+    titulo: 'Correo institucional y Teams',
+    detalle: 'Entrar, recuperar la clave o pedir soporte',
+    videos: [
+      { titulo: 'Activar y entrar al correo', video: 'https://youtu.be/QahTs16J0sE' },
+      { titulo: 'Recuperar la contraseña', video: 'https://youtu.be/dx6W22PQFbQ' },
+      { titulo: 'Entrar a reuniones de Teams', video: 'https://youtu.be/0BPxtk6sN3A' }
+    ],
+    pasos: {
+      'Para entrar': [
+        'Busca tus datos en el mensaje donde te llegó el <a href="#usuario-campus">usuario del campus</a>. Tu correo termina en <b>@unadvirtual.edu.co</b>.',
+        'Entra con ellos a Outlook, en office.com. Con la misma cuenta entras a Microsoft Teams.'
+      ],
+      'Si no te deja entrar': [
+        'Escribe a <b>soporte.correo@unad.edu.co</b>. Si eres de Amazonía y Orinoquía, escribe a <b>soporte.zao@unad.edu.co</b> con copia al anterior.',
+        'Pon tu nombre completo, documento, teléfono, correo institucional, correo personal y programa.',
+        'Cuenta qué te pasa y adjunta capturas de pantalla del error.'
+      ]
+    },
+    ojo: ['El reingreso, el cambio de programa y el cambio de centro se piden desde este correo. Recupéralo antes de necesitarlo.'],
+    enlaces: [['Entrar al correo', 'https://www.office.com/'], ['Escribir a soporte', 'mailto:soporte.correo@unad.edu.co']],
+    buscar: 'email outlook microsoft office 365 unadvirtual teams reunion clave contrasena no puedo entrar bloqueada'
+  },
+  {
+    id: 'campus-falla', estante: 'base', dibujo: 'falla',
+    titulo: 'El campus no funciona',
+    detalle: 'A quién escribir y qué contarle',
+    pasos: {
+      '': [
+        'Toma una captura de pantalla donde se vea el error.',
+        'Escribe a <b>soporte.campus@unad.edu.co</b>.',
+        'Pon tu nombre completo, documento, teléfono, correo institucional, correo personal y programa.',
+        'Explica qué estabas haciendo y qué salió mal, y adjunta las capturas.'
+      ]
+    },
+    tarda: 'De 48 a 72 horas.',
+    ojo: [
+      '¿No ves tus cursos? Revisa primero que ya hayas generado el <a href="#acta-matricula">acta de matrícula</a>.',
+      '¿Lo que falla es la clave? Abre <a href="#usuario-campus">Usuario y contraseña del campus</a>.'
+    ],
+    enlaces: [['Escribir a soporte', 'mailto:soporte.campus@unad.edu.co'], ['Entrar al Campus', IR.campus]],
+    buscar: 'soporte error problema caido no carga no abre no puedo entrar no veo mis cursos plataforma ayuda tecnica'
+  },
+  {
+    id: 'calendario', estante: 'base', dibujo: 'calendario', marca: '2027',
+    titulo: 'Fechas de cada periodo',
+    detalle: 'Matrícula, novedades, clases y habilitaciones',
+    fichas: PERIODOS.map(p => [p.nombre, p.fechas]),
+    ojo: [
+      'Los periodos de 16 semanas son los regulares. El 8-03 dura 8 semanas y sirve para adelantar cursos.',
+      'La UNAD puede mover fechas: antes de un trámite, confírmalas en el calendario oficial.',
+      '¿Buscas las fechas de ceremonia? Están en <a href="#postular-grado">Postularte a grado</a>.'
+    ],
+    enlaces: [['Calendario oficial 2027', IR.calendario]],
+    buscar: 'fechas periodos academicos cronograma cuando empieza inicio clases cierre semestre 16-01 16-02 8-03 16-04 16-05 intersemestral novedades habilitaciones supletorios'
+  },
+
+  /* ───────────── Inscribirte ───────────── */
   {
     id: 'enlace-preinscripcion', estante: 'entrar', dibujo: 'sobre',
     titulo: 'Enlace de preinscripción',
@@ -260,7 +504,7 @@ const TRAMITES = [
     tarda: 'El reenvío, 3 días hábiles.',
     ojo: [
       'Mira primero en correo no deseado: el enlace llega al correo que escribiste en el formulario.',
-      'También puedes ir en persona: lleva lleno el Formato Único de Solicitudes (FUS) a Registro y Control del centro más cercano y te generan el enlace de inmediato.'
+      'También puedes ir en persona: lleva lleno el <a href="#fus">FUS</a> a Registro y Control del centro más cercano y te generan el enlace de inmediato.'
     ],
     enlaces: [['Ir a matrículas', IR.matriculas], ['Entrar al Campus', IR.campus], ['Descargar el FUS', IR.fus]],
     buscar: 'link liquidacion inscripcion inscribirme aspirante nuevo primera vez reenviar correo no llego preinscribirse'
@@ -286,28 +530,41 @@ const TRAMITES = [
       '¿Ya estudiaste con gratuidad? El beneficio sigue activo y no te postulas otra vez. Abre <a href="#matricula-gratuidad">Matrícula con gratuidad</a>.'
     ],
     enlaces: [['Micrositio de gratuidad', IR.gratuidad]],
-    buscar: 'puedo estudiar gratis matricula cero beneficio gobierno convocatoria sisben estrato plantilla'
+    buscar: 'puedo estudiar gratis matricula cero beneficio gobierno convocatoria sisben estrato plantilla politica de gratuidad'
   },
   {
-    id: 'usuario-campus', estante: 'entrar', dibujo: 'llave',
-    titulo: 'Usuario y contraseña del campus',
-    detalle: 'Para entrar por primera vez o recuperar la clave',
+    id: 'homologacion', estante: 'entrar', dibujo: 'homologar',
+    titulo: 'Homologar estudios',
+    detalle: 'Para que te reconozcan cursos que ya aprobaste',
     videos: [
-      { titulo: 'Obtener usuario y clave', video: 'https://youtu.be/6rjXsr5PKbg', dura: '1:39', de: 'Canal de la UNAD, diciembre de 2026' },
-      { titulo: 'Recuperar la contraseña', video: 'https://youtu.be/ajX94zkd1CM', dura: '1:41', de: 'Canal de la UNAD, junio de 2026' }
+      { titulo: 'Proceso de homologación', video: 'https://youtu.be/xlzbumWcsvQ' },
+      { titulo: 'Si vienes del SENA', video: 'https://youtu.be/rVXs57Ay_iU' }
     ],
     pasos: {
       '': [
-        'Entra a Servicios de consultas en línea y busca <b>Acceda al campus virtual</b>.',
-        'Abre la opción para obtener tu nombre de usuario y primera contraseña.',
-        'Escribe tu documento y el número de referencia, que está arriba a la derecha en tu recibo de pago.',
-        'Busca los datos en el correo que registraste al matricularte. Si no aparece, mira en correo no deseado.'
+        'Reúne todos los documentos en PDF antes de empezar. Desde que te registras tienes 30 días calendario para radicar.',
+        'Entra al Sistema de Homologaciones (SIHO). Si eres aspirante, regístrate en su página; si ya eres estudiante, entra desde los servicios del Campus.',
+        'Llena la información general y registra la institución de donde vienes.',
+        'Sube los documentos y los contenidos de cada curso que quieres homologar.',
+        'Dale <b>Radicar</b>. Si se te pasan los 30 días, la solicitud queda inactiva.',
+        'Consulta el avance en el mismo sistema. Al final te entregan un acuerdo con los cursos reconocidos.'
       ]
     },
-    lleva: 'Tu documento y el recibo de pago de la matrícula.',
-    ojo: ['Con esos mismos datos entras al correo institucional.'],
-    enlaces: [['Obtener usuario y clave', IR.clave], ['Entrar al Campus', IR.campus]],
-    buscar: 'clave password ingresar acceso recuperar olvide correo institucional'
+    lleva: [
+      'Documento de identidad ampliado al 150 %',
+      'Certificado de calificaciones con créditos u horas, nota y fecha de cada curso',
+      'Contenidos analíticos de los cursos, avalados por la institución',
+      'Si estudiaste en otro país, todo apostillado'
+    ],
+    cuesta: `El estudio, ${COSTOS.estudioHomologacion}, y cada crédito homologado, ${COSTOS.creditoHomologado}. Con el convenio SENA – UNAD no tiene costo.${VIGENTES}`,
+    tarda: 'Unos 60 días.',
+    ojo: [
+      'Te pueden reconocer hasta el 75 % de los créditos del programa.',
+      'Si crees que faltó un curso, pide la revisión en los 3 meses siguientes al acuerdo. Solo miran los documentos que ya entregaste.',
+      'El SIHO tiene un video corto de cada pantalla: <a href="https://homologacion.unad.edu.co/ayuda/video/registro.php" target="_blank" rel="noopener">registro</a>, <a href="https://homologacion.unad.edu.co/ayuda/video/infogene.php" target="_blank" rel="noopener">información general</a>, <a href="https://homologacion.unad.edu.co/ayuda/video/institucion.php" target="_blank" rel="noopener">institución</a>, <a href="https://homologacion.unad.edu.co/ayuda/video/subirdcto.php" target="_blank" rel="noopener">documentos</a>, <a href="https://homologacion.unad.edu.co/ayuda/video/contenido.php" target="_blank" rel="noopener">contenidos</a> y <a href="https://homologacion.unad.edu.co/ayuda/video/radicar.php" target="_blank" rel="noopener">radicar</a>.'
+    ],
+    enlaces: [['Entrar al SIHO', 'https://homologacion.unad.edu.co/alumno/'], ['Preguntas frecuentes', 'https://sai.unad.edu.co/preguntas-frecuentes/homologacion']],
+    buscar: 'homologar siho sena tecnico tecnologo otra universidad convalidar transferencia materias vistas contenidos analiticos reconocer estudios'
   },
   {
     id: 'reingreso', estante: 'entrar', dibujo: 'puerta',
@@ -316,22 +573,97 @@ const TRAMITES = [
     videos: [{ titulo: 'Reingreso', video: 'https://youtu.be/5ySjqFORh1k', dura: '1:52', de: 'Canal de la UNAD, julio de 2026' }],
     pasos: {
       '': [
-        'Descarga el Formato Único de Solicitudes (FUS), marca <b>Solicitud de reingreso</b>, escribe por qué vuelves y fírmalo.',
-        'Envíalo al líder de tu programa o a tu escuela para que lo revise y lo apruebe.',
+        'En el Formato Único de Solicitudes (FUS) marca <b>Solicitud de reingreso</b> y escribe por qué vuelves. ' + FUS_LISTO,
+        'Desde tu correo institucional, envíalo al líder de tu escuela para que lo revise y lo apruebe. Pon nombre completo, documento, programa, centro y teléfono.',
         'Cuando te lo devuelvan firmado, envíalo a <a href="#correos">Registro y Control</a> de tu centro.',
         'Con el reingreso aprobado, haz la inscripción, pide tus descuentos y matricúlate.'
       ]
     },
+    cuesta: 'No tiene costo.',
     tarda: 'La escuela responde en 3 a 5 días hábiles.',
     ojo: [
-      'El reingreso no tiene costo. Si vuelves a otro programa, marca también el cambio de programa: ese sí se paga.',
-      'Matricúlate pronto: después de aprobado, tu plan de estudios queda activo solo por 30 o 60 días.'
+      'Si vuelves a otro programa, marca también el <a href="#cambio-programa">cambio de programa</a>: ese sí se paga.',
+      'Matricúlate pronto: después de aprobado, tu plan de estudios queda activo solo por 30 o 60 días.',
+      '¿No puedes entrar a tu correo institucional? <a href="#correo-institucional">Recupéralo primero</a>.'
     ],
     enlaces: [['Descargar el FUS', IR.fus], ['Programas y contactos', IR.programas]],
     buscar: 'volver retomar regresar antiguo inactivo deje de estudiar reintegro'
   },
+  {
+    id: 'maximo-inscripciones', estante: 'entrar', dibujo: 'maximo',
+    titulo: '“Máximo excedido de inscripciones”',
+    detalle: 'Ya tienes una preinscripción activa y hay que anularla',
+    videos: [{ titulo: 'Anular la inscripción', video: 'https://youtu.be/sDuoJmco48I', dura: '1:59', de: 'Canal de la UNAD, julio de 2026' }],
+    pasos: {
+      '': [
+        SAI,
+        'En tema elige <b>Anulación de inscripción</b>.',
+        'En el detalle pide que anulen la preinscripción porque te sale el mensaje “Máximo excedido de inscripciones”, y escribe de qué periodo es.',
+        RADICAR,
+        'Cuando la anulen, vuelve a hacer tu matrícula.'
+      ]
+    },
+    tarda: '3 a 5 días hábiles.',
+    ojo: ['Ese mensaje sale porque el sistema no deja crear una inscripción nueva mientras haya otra sin terminar.'],
+    enlaces: [['Entrar al Campus', IR.campus]],
+    buscar: 'maximo excedido error mensaje preinscripcion activa no me deja inscribir anular duplicada'
+  },
+  {
+    id: 'induccion', estante: 'entrar', dibujo: 'camino',
+    titulo: 'Inducción',
+    detalle: 'Los primeros pasos de un estudiante nuevo',
+    videos: [
+      { titulo: 'Agendar la inducción', video: 'https://youtu.be/wc4xBpJ_2a0', dura: '1:36', de: 'Canal de la UNAD, noviembre de 2026' },
+      { titulo: 'Pasos de acogida', video: 'https://youtu.be/mE_b_yN3VjI' },
+      { titulo: 'Conocer el campus', video: 'https://youtu.be/fKBF_uu3t5c' },
+      { titulo: 'Consejería', video: 'https://youtu.be/zRQlBSaIPzM' }
+    ],
+    pasos: {
+      '': [
+        'Genera tu <a href="#usuario-campus">usuario y contraseña</a> del campus.',
+        'Entra al Campus, baja hasta <b>Inducciones</b> e inscríbete, virtual o presencial.',
+        'Llena la <b>Prueba de Caracterización Unadista</b>, que está en el Campus.',
+        'Haz el <b>Curso de Acogida e Inducción Unadista</b> en Mis cursos virtuales. Es mejor terminarlo antes de la jornada.',
+        'Participa en la jornada: ahí te muestran la plataforma, los servicios y a quién acudir.'
+      ]
+    },
+    ojo: [
+      'Si ya eres estudiante también puedes ir: se llama reinducción.',
+      '¿No logras agendarla? Escríbele a la <a href="#correos">consejería de tu zona</a> con tu número de documento.'
+    ],
+    enlaces: [['Entrar al Campus', IR.campus], ['Página de consejería', 'https://academia.unad.edu.co/pregrado-posgrado/atencion/consejeria-academica'], ['Guías de consejería', 'https://sivisae.unad.edu.co/recursos/2021/micrositio/']],
+    buscar: 'induccion reinduccion acogida bienvenida estudiante nuevo caracterizacion consejeria primeros pasos'
+  },
 
   /* ───────────── Armar tu matrícula ───────────── */
+  {
+    id: 'matricula', estante: 'armar', dibujo: 'pasos',
+    titulo: 'Matrícula paso a paso',
+    detalle: 'Elegir los cursos y sacar el recibo',
+    videos: [
+      { titulo: 'Si ya eres estudiante', video: 'https://youtu.be/jYdTg63hmF8' },
+      { titulo: 'Si eres nuevo', video: 'https://youtu.be/GrsP0LW9fag' }
+    ],
+    pasos: {
+      '': [
+        'Pide primero tus <a href="#descuentos">descuentos</a>. Si generas el recibo antes, ya no se aplican.',
+        'Entra a unad.edu.co → <b>Matricúlate</b> → <b>Matrícula (aspirantes y estudiantes)</b>.',
+        'Llena tus datos, acepta la política de tratamiento de datos y dale <b>Registrar</b>.',
+        'Escribe tu fecha de nacimiento y completa lo que te pida el sistema.',
+        'Abre el enlace que te llega al correo y termina la inscripción.',
+        'Elige los cursos de tu programa y revisa cuántos créditos suman.',
+        'Genera el recibo, <a href="#formas-de-pago">págalo</a> antes del cierre y luego <a href="#acta-matricula">genera tu acta</a>.'
+      ]
+    },
+    creditos: 'En pregrado, periodos de 16 semanas: de 14 a 21 en tu primer periodo y de 9 a 21 en los siguientes.',
+    ojo: [
+      'Antes de elegir, revisa en tu <a href="#mallear-plan">plan de estudios</a> qué cursos te tocan.',
+      '¿Tienes gratuidad? Sigue los pasos de <a href="#matricula-gratuidad">Matrícula con gratuidad</a>.',
+      'Mira hasta cuándo hay plazo en <a href="#calendario">Fechas de cada periodo</a>.'
+    ],
+    enlaces: [['Ir a matrículas', IR.matriculas]],
+    buscar: 'matricularme inscribir cursos materias creditos semestre antiguo nuevo como me matriculo registrar'
+  },
   {
     id: 'mallear-plan', estante: 'armar', dibujo: 'malla',
     titulo: 'Mallear tu plan de estudios',
@@ -384,15 +716,16 @@ const TRAMITES = [
     videos: [{ titulo: 'Matricular créditos adicionales', video: 'https://youtu.be/asp_jKzpAsw', dura: '1:08', de: 'Canal de la UNAD, julio de 2025' }],
     pasos: {
       'Si solo te falta uno (15 créditos)': [
-        'Antes de elegir los cursos, llena el Formato Único de Solicitudes (FUS) y pide autorización para matricular 15 créditos. Explica que tienes gratuidad y que el crédito de más lo pagas tú.',
-        'Fírmalo y envíalo al correo de <a href="#correos">Registro y Control</a> de tu centro.',
+        'Antes de elegir los cursos, marca en el FUS <b>Autorización máx. o mín. créditos</b>. Justifícalo así: “Solicito la máxima de 15 créditos generando recibo de 1 crédito, toda vez que pertenezco a política de gratuidad”.',
+        FUS_LISTO + ' El ejemplo es justo de este trámite.',
+        'Envíalo al correo de <a href="#correos">Registro y Control</a> de tu centro con tus datos personales y académicos.',
         'Cuando te confirmen, vuelve al enlace de matrícula y elige tus cursos.',
         'Paga el recibo inicial y pide a Registro y Control el del crédito adicional.'
       ],
       'Si quieres más, hasta 21 créditos': [
-        'Matricula primero los créditos que cubre la gratuidad y paga ese recibo.',
+        'Matricula primero los créditos que cubre la gratuidad, paga ese recibo y genera el <a href="#acta-matricula">acta</a>. Los cursos ya deben aparecer en tu Campus.',
         'Entra a Servicios de consultas en línea, escribe tu documento y en trámite elige <b>Créditos adicionales</b> de tu periodo (recursos propios).',
-        'Actualiza tus datos. Te llega un correo con el enlace para seguir.',
+        'Escribe tu documento y fecha de nacimiento, y actualiza tus datos. Te llega un correo con el enlace para seguir.',
         'Elige los cursos, genera el recibo y págalo.'
       ]
     },
@@ -401,7 +734,7 @@ const TRAMITES = [
       'Los descuentos también sirven para estos créditos. <a href="#descuentos">Pídelos</a> antes de generar el recibo.'
     ],
     enlaces: [['Servicios en línea', IR.servicios], ['Descargar el FUS', IR.fus]],
-    buscar: 'creditos adicionales extra 15 21 politica recursos propios mas materias puedo estudiar pg'
+    buscar: 'creditos adicionales extra 15 21 maximo politica recursos propios mas materias puedo estudiar pg'
   },
   {
     id: 'menos-del-minimo', estante: 'armar', dibujo: 'minimo',
@@ -410,16 +743,21 @@ const TRAMITES = [
     videos: [{ titulo: 'Autorización de créditos mínimos', video: 'https://youtu.be/mbOL-386xd0', dura: '2:04', de: 'Canal de la UNAD, diciembre de 2026' }],
     pasos: {
       '': [
-        'Confirma que es tu caso: estás finalizando el programa y necesitas menos de 9 créditos en un periodo regular, o menos de 2 en el complementario.',
-        'Llena el Formato Único de Solicitudes (FUS) y pide autorización para inscribir menos créditos que el mínimo.',
-        'Envíalo a la escuela de tu programa. Lo revisa el líder nacional.',
-        'Si lo aprueba, el líder le envía la autorización a Registro y Control, que te habilita en el Campus.',
+        'Confirma que es tu caso: estás finalizando el programa y necesitas menos de 9 créditos en un periodo de 16 semanas, o menos de 2 en el de 8 semanas.',
+        'En el FUS marca <b>Autorización máx. o mín. créditos</b> y explica por qué la necesitas.',
+        'En la tabla escribe código, nombre y créditos de cada curso, y en Novedad pon <b>Matricular</b>. ' + FUS_LISTO,
+        'Envíalo al líder de tu escuela para que lo aprueben.',
+        'Si lo aprueban, le envían la autorización a Registro y Control, que te habilita en el Campus.',
         'Ahí ya puedes ver la oferta y matricular los créditos autorizados.'
       ]
     },
-    ojo: ['Pídelo con tiempo: la autorización tiene que estar lista antes de que cierre la matrícula.'],
+    tarda: '3 a 5 días hábiles.',
+    ojo: [
+      'Pídelo con tiempo: la autorización tiene que estar lista antes de que cierre la matrícula.',
+      'En Amazonía y Orinoquía, el correo de cada líder está en <a href="#correos">¿A quién le escribo?</a>'
+    ],
     enlaces: [['Descargar el FUS', IR.fus], ['Programas y contactos', IR.programas]],
-    buscar: 'minimo de creditos pocos 9 autorizacion ultimo semestre finalizar terminar'
+    buscar: 'minimo de creditos maximo pocos 9 autorizacion ultimo semestre finalizar terminar'
   },
 
   /* ───────────── Pagar y legalizar ───────────── */
@@ -429,23 +767,30 @@ const TRAMITES = [
     detalle: '10 % electoral y 15 % por convenio',
     videos: [{ titulo: 'Trámite de descuentos', video: 'https://youtu.be/5cZSNUqJJvc', dura: '3:38', de: 'Canal de la UNAD, julio de 2026' }],
     pasos: {
-      '': [
+      'Si ya eres estudiante': [
         'Busca tu entidad en la página de descuentos y confirma que el convenio esté vigente y sirva para tu nivel de formación.',
         SAI,
         'En tema elige <b>Solicitud aplicación descuento electoral</b> o <b>Solicitud descuento convenio</b>, y escribe cuál vas a aplicar.',
         'Dale Guardar borrador, adjunta los soportes en un solo PDF y dale <b>Radicar</b>.',
         'Revisa el botón <b>Respuesta</b>. Con el descuento aprobado, genera tu recibo.'
+      ],
+      'Si eres aspirante': [
+        'Envía los soportes al correo de <a href="#correos">Registro y Control</a> de tu centro, o llévalos en persona.',
+        'Espera a que te confirmen antes de generar el recibo.'
       ]
     },
     lleva: 'Certificado electoral, o el certificado que pida tu convenio con menos de 30 días de expedido.',
     tarda: '3 a 5 días hábiles.',
     ojo: [
       'Pídelo antes de generar el recibo de matrícula.',
-      'Suman hasta 25 %: el electoral más un convenio. Dos convenios no se acumulan.',
-      'El convenio se pide en cada periodo. El electoral no, salvo que haya nuevas elecciones.'
+      'Se suman máximo dos: el electoral (10 %) y un convenio. Si cumples con varios convenios, te aplican solo el más alto.',
+      'La mayoría de los convenios son del 15 %, como SENA o víctimas del conflicto. Para uniformados activos es del 40 %.',
+      'Descuentan solo de los créditos, no de la inscripción ni del seguro.',
+      'El convenio se pide en cada periodo. El electoral no, salvo que haya nuevas elecciones.',
+      '<b>En Casanare:</b> hay 15 % para residentes de Yopal, Orocué, Sabanalarga y Sácama, con certificado de residencia vigente.'
     ],
     enlaces: [['Buscar mi convenio', IR.descuentos], ['Entrar al Campus', IR.campus]],
-    buscar: 'certificado electoral votacion convenio rebaja 25 comfamiliar ejercito'
+    buscar: 'certificado electoral votacion convenio rebaja 25 40 comfamiliar ejercito policia uniformado sena victima residencia yopal orocue sabanalarga sacama assogec hoteles rama judicial'
   },
   {
     id: 'reimprimir-recibo', estante: 'pagar', dibujo: 'impresora',
@@ -461,7 +806,7 @@ const TRAMITES = [
     },
     ojo: ['Si vas a pagar en un banco, imprímelo en impresora láser para que lean bien el código de barras.'],
     enlaces: [['Servicios en línea', IR.servicios]],
-    buscar: 'factura descargar imprimir perdi recibo de pago volver a sacar'
+    buscar: 'factura descargar imprimir perdi recibo de pago volver a sacar generar de nuevo'
   },
   {
     id: 'formas-de-pago', estante: 'pagar', dibujo: 'pago',
@@ -490,41 +835,106 @@ const TRAMITES = [
       'La UNAD no financia directamente: el crédito lo aprueba cada entidad.',
       'Si las cesantías son de otra persona, adjunta su cédula ampliada al 150 % y el documento que pruebe el parentesco.'
     ],
-    enlaces: [['Servicios en línea', IR.servicios], ['Entidades de financiación', IR.financiacion]],
-    buscar: 'pagar pse tarjeta banco efectivo cheque icetex financiar prestamo cuotas'
+    enlaces: [['Servicios en línea', IR.servicios], ['Entidades de financiación', IR.financiacion], ['Ver los costos', IR.costos]],
+    buscar: 'pagar pse tarjeta banco efectivo cheque icetex financiar prestamo cuotas cuanto cuesta valor credito'
   },
   {
     id: 'acta-matricula', estante: 'pagar', dibujo: 'carne',
     titulo: 'Acta de matrícula y carné',
     detalle: 'Lo que sigue después de pagar',
-    videos: [
-      { titulo: 'Generar el acta y el carné', video: 'https://youtu.be/dhzPhxwMkss', dura: '1:54', de: 'Contact Center UNAD, diciembre de 2024' },
-      { titulo: 'Agendar la inducción', video: 'https://youtu.be/wc4xBpJ_2a0', dura: '1:36', de: 'Canal de la UNAD, noviembre de 2026' }
-    ],
+    videos: [{ titulo: 'Generar el acta y el carné', video: 'https://youtu.be/dhzPhxwMkss', dura: '1:54', de: 'Contact Center UNAD, diciembre de 2024' }],
     pasos: {
       '': [
-        'Espera de 48 a 72 horas hábiles después de pagar.',
+        'Espera de 48 a 72 horas hábiles después de pagar. El pago en banco es el que más se demora en aparecer.',
         'Abre la opción para confirmar tu pago y generar el acta. Elige el periodo que sale arriba en tu recibo y escribe tu documento.',
         'Dale <b>Consultar acta de matrícula</b> y luego enviar o reenviar.',
         'Te llegan al correo el acta, el carné, la programación académica y el reglamento. La clave para abrirlos es tu número de documento.',
-        'Si es tu primera matrícula, entra al Campus, baja hasta <b>Inducciones</b> e inscríbete, virtual o presencial.'
+        'Si es tu primera matrícula, <a href="#legalizar-matricula">entrega los documentos</a> y agenda la <a href="#induccion">inducción</a>.'
       ]
     },
     lleva: 'El recibo que pagaste y tu documento.',
-    ojo: ['Sin el acta generada no puedes pedir cambios, adiciones ni aplazamientos en la semana de novedades.'],
+    ojo: [
+      'Lo que pagaste debe coincidir con el valor del recibo. Si no, el acta no se genera.',
+      'Sin el acta generada no puedes pedir cambios, adiciones ni aplazamientos en las fechas de novedades.'
+    ],
     enlaces: [['Generar mi acta', IR.acta], ['Entrar al Campus', IR.campus]],
-    buscar: 'confirmar pago legalizar carnet induccion programacion academica reglamento'
+    buscar: 'confirmar pago legalizar carnet carne programacion academica reglamento activar cursos formalizar'
+  },
+  {
+    id: 'legalizar-matricula', estante: 'pagar', dibujo: 'carpeta',
+    titulo: 'Legalizar tu primera matrícula',
+    detalle: 'Los documentos que entregas en físico',
+    videos: [{ titulo: 'Legalización de matrícula', video: 'https://youtu.be/vlN22XrkN48' }],
+    pasos: {
+      'Si puedes ir a la sede': [
+        'Genera tu <a href="#acta-matricula">acta de matrícula</a>, imprímela y fírmala.',
+        'Reúne todos los documentos. Del diploma y del acta de bachiller lleva copia y original, o una copia autenticada.',
+        'Entrégalos en Registro y Control de tu centro.'
+      ],
+      'Si estás lejos': [
+        'Autentica el diploma y el acta de bachiller en una notaría o en el Ministerio de Educación.',
+        'Revisa que no falte nada: con documentos incompletos no se termina el proceso.',
+        'Envía el paquete en físico a la sede. En Yopal lo piden por Servientrega.'
+      ]
+    },
+    lleva: [
+      'Documento de identidad ampliado al 150 %',
+      'Diploma de bachiller',
+      'Acta de grado de bachiller',
+      'Resultado del ICFES completo, con todas las hojas',
+      'Foto 3 × 4 con fondo azul',
+      'Comprobante de pago',
+      'Acta de matrícula original, firmada',
+      'Soporte de los descuentos, si te aplicaron alguno'
+    ],
+    ojo: [
+      'Son en físico: el centro de Yopal no recibe documentos digitales. Si estás en otro centro, confírmalo con <a href="#correos">Registro y Control</a>.',
+      'Se hace una sola vez, con la primera matrícula del programa.'
+    ],
+    enlaces: [['Requisitos de pregrado', 'https://estudios.unad.edu.co/requisitos'], ['Generar mi acta', IR.acta]],
+    buscar: 'legalizar formalizar primera matricula documentos fisicos diploma bachiller icfes foto autenticar notaria servientrega sede entregar papeles'
+  },
+  {
+    id: 'devolucion', estante: 'pagar', dibujo: 'devolucion',
+    titulo: 'Devolución de dinero',
+    detalle: 'Si pagaste de más o no pudiste empezar',
+    pasos: {
+      '': [
+        'En el <b>Campus Virtual</b> entra a Sistema de Atención Integral (SAI) → Saldos a favor y devoluciones.',
+        'Elige el motivo y llena los datos de la cuenta donde quieres recibir el dinero.',
+        'Adjunta todos los documentos firmados. Si falta alguno, el sistema no te deja radicar y queda en borrador.',
+        'Dale <b>Radicar</b> y revisa la respuesta en el mismo módulo.'
+      ]
+    },
+    lleva: [
+      'Carta dirigida a la VISAE en la que explicas el motivo',
+      'Soportes: por ejemplo, los dos pagos o la incapacidad',
+      'Copia del documento de identidad',
+      'Certificación bancaria',
+      'Recibo pagado, legible'
+    ],
+    tarda: '15 días hábiles.',
+    tituloOjo: 'Cuánto te devuelven',
+    ojo: [
+      '<b>Pagaste dos veces o de más:</b> todo lo que sobra.',
+      '<b>El curso o el programa no se abrió:</b> el 100 %.',
+      '<b>Fuerza mayor o caso fortuito:</b> el 75 % de los créditos. Pídelo en los 10 días hábiles siguientes al inicio de clases.',
+      '<b>Cancelaste un curso o el periodo:</b> nada. Si crees que podrás verlo después, mejor <a href="#aplazar">aplázalo</a>.',
+      'La inscripción y el seguro no se devuelven, salvo que el programa no se haya abierto.'
+    ],
+    enlaces: [['Página de devoluciones', 'https://visae.unad.edu.co/estudiantes/devoluciones'], ['Entrar al Campus', IR.campus], ['Escribir a devoluciones', 'mailto:devoluciones@unad.edu.co']],
+    buscar: 'reembolso reintegro saldo a favor plata doble pago pague dos veces me equivoque devolver dinero derechos pecuniarios'
   },
 
-  /* ───────────── Cambiar algo de tu matrícula ───────────── */
+  /* ───────────── Novedades de tus cursos ───────────── */
   {
-    id: 'novedades', estante: 'cambiar', dibujo: 'cuatro',
+    id: 'novedades', estante: 'cursos', dibujo: 'cuatro',
     titulo: 'Novedades de cursos',
-    detalle: 'Cambiar, adicionar, aplazar o cancelar',
+    detalle: 'Cuál necesitas y cómo se pide',
     videos: [{ titulo: 'Solicitudes en el periodo de novedades', video: 'https://youtu.be/QVqy7BPY7V8', dura: '3:43', de: 'Canal de la UNAD, diciembre de 2026' }],
     pasos: {
       '': [
-        'Busca en el calendario académico las fechas de novedades de tu periodo. Ya debes tener el acta de matrícula.',
+        'Busca las <a href="#calendario">fechas de novedades</a> de tu periodo. Ya debes tener el <a href="#acta-matricula">acta de matrícula</a>.',
         'Descarga el Formato Único de Solicitudes (FUS), marca la novedad, explica el motivo y llena la tabla con el nombre, código y créditos de cada curso. Fírmalo.',
         SAI,
         'En tema elige el trámite: cambio, adición, aplazamiento o cancelación de cursos.',
@@ -534,25 +944,169 @@ const TRAMITES = [
     tarda: '3 días hábiles.',
     tituloOjo: 'Cuál necesitas',
     ojo: [
-      '<b>Cambio:</b> un curso por otro con los mismos créditos, si hay cupo.',
-      '<b>Adición:</b> sumar un curso que ya pagaste durante las fechas de matrícula.',
-      '<b>Aplazamiento:</b> guardas los créditos para verlos en otro periodo.',
-      '<b>Cancelación:</b> retiras el curso y no hay devolución de dinero.'
+      '<b><a href="#cambio-curso">Cambio</a>:</b> un curso por otro con los mismos créditos, si hay cupo.',
+      '<b><a href="#adicionar-curso">Adición</a>:</b> sumar un curso que ya pagaste durante las fechas de matrícula.',
+      '<b><a href="#aplazar">Aplazamiento</a>:</b> guardas los créditos para verlos en otro periodo.',
+      '<b><a href="#cancelar-curso">Cancelación</a>:</b> retiras el curso y no hay devolución de dinero.'
     ],
-    enlaces: [['Ver el calendario', PERIODO.calendario], ['Descargar el FUS', IR.fus], ['Entrar al Campus', IR.campus]],
+    enlaces: [['Ver el calendario', IR.calendario], ['Descargar el FUS', IR.fus], ['Entrar al Campus', IR.campus]],
     buscar: 'cambio de curso adicion aplazar cancelar retirar materia semana de novedades'
   },
+  {
+    id: 'cambio-curso', estante: 'cursos', dibujo: 'cambio',
+    titulo: 'Cambiar un curso por otro',
+    detalle: 'Con los mismos créditos y si hay cupo',
+    videos: [{ titulo: 'Solicitudes en el periodo de novedades', video: 'https://youtu.be/QVqy7BPY7V8', dura: '3:43', de: 'Canal de la UNAD, diciembre de 2026' }],
+    pasos: {
+      '': [
+        'Genera primero tu <a href="#acta-matricula">acta de matrícula</a>. Sin ella no te reciben la solicitud.',
+        'En el FUS marca <b>Cambio de cursos</b>.',
+        'En la tabla escribe el curso que dejas y el curso que quieres, cada uno con código, nombre y créditos. En Novedad pon <b>Cambio</b>.',
+        FUS_LISTO,
+        'Radícalo en el <a href="#sai">SAI</a> con el tema de cambio de cursos, o envíalo desde tu correo institucional a <a href="#correos">Registro y Control</a> de tu centro.'
+      ]
+    },
+    tarda: '3 a 5 días hábiles.',
+    ojo: [
+      'Los dos cursos deben tener la misma cantidad de créditos.',
+      'Depende de que el curso nuevo tenga cupo: ten una segunda opción.',
+      'Solo se pide en las <a href="#calendario">fechas de novedades</a>. El periodo de 8 semanas no tiene novedades.'
+    ],
+    enlaces: [['Descargar el FUS', IR.fus], ['Entrar al Campus', IR.campus]],
+    buscar: 'cambio de curso cambiar materia asignatura equivoque de curso'
+  },
+  {
+    id: 'adicionar-curso', estante: 'cursos', dibujo: 'sumar',
+    titulo: 'Adicionar un curso',
+    detalle: 'Sumar un curso que ya dejaste pago',
+    videos: [{ titulo: 'Solicitudes en el periodo de novedades', video: 'https://youtu.be/QVqy7BPY7V8', dura: '3:43', de: 'Canal de la UNAD, diciembre de 2026' }],
+    pasos: {
+      '': [
+        'Durante las fechas de matrícula, genera y paga el recibo de los créditos que vas a sumar.',
+        'En las fechas de novedades, marca en el FUS <b>Adición de cursos</b>.',
+        'En la tabla escribe código, nombre y créditos del curso, y en Novedad pon <b>Adición</b>. En Observaciones pide la adición.',
+        'Llena los datos del recibo que pagaste (casillas 16 a 20). ' + FUS_LISTO,
+        'Radícalo en el <a href="#sai">SAI</a> con el tema de adición de cursos, o envíalo desde tu correo institucional a <a href="#correos">Registro y Control</a> de tu centro.'
+      ]
+    },
+    tarda: '3 a 5 días hábiles.',
+    ojo: [
+      'Si no pagaste los créditos en las fechas de matrícula, ya no puedes adicionar.',
+      'Los cursos adicionados no tienen descuentos.'
+    ],
+    enlaces: [['Descargar el FUS', IR.fus], ['Servicios en línea', IR.servicios], ['Entrar al Campus', IR.campus]],
+    buscar: 'adicion agregar sumar otra materia mas cursos inscribir otro curso'
+  },
+  {
+    id: 'aplazar', estante: 'cursos', dibujo: 'pausa',
+    titulo: 'Aplazar cursos o el periodo',
+    detalle: 'Guardas lo que pagaste para verlo después',
+    videos: [{ titulo: 'Solicitudes en el periodo de novedades', video: 'https://youtu.be/QVqy7BPY7V8', dura: '3:43', de: 'Canal de la UNAD, diciembre de 2026' }],
+    pasos: {
+      'Uno o varios cursos': [
+        GESTION,
+        'Dale <b>Aplazamiento de cursos</b> y elige los que quieres guardar.',
+        'Confirma la solicitud y revisa la respuesta.'
+      ],
+      'Todo el periodo': [
+        GESTION,
+        'Dale <b>Aplazamiento del periodo académico</b> y confirma.'
+      ]
+    },
+    tarda: '3 días hábiles.',
+    ojo: [
+      'Solo en las <a href="#calendario">fechas de novedades</a>. Si ya pasaron y tienes una razón de fuerza mayor, mira <a href="#aplazamiento-extemporaneo">Aplazar fuera de fechas</a>.',
+      'Tienes un plazo para usarlo: mira <a href="#retomar-aplazamiento">Retomar lo que aplazaste</a>.',
+      'Si para entonces el crédito subió, pagas la diferencia.',
+      'El periodo de 8 semanas no permite aplazamientos ordinarios.',
+      '¿No te aparece la opción? Pídelo con el FUS, como explica <a href="#novedades">Novedades de cursos</a>.'
+    ],
+    enlaces: [['Entrar al Campus', IR.campus], ['Página de aplazamientos', 'https://estudios.unad.edu.co/estudia-en-la-unad/aplazamientos']],
+    buscar: 'aplazamiento congelar semestre pausar guardar creditos no puedo seguir retirarme'
+  },
+  {
+    id: 'aplazamiento-extemporaneo', estante: 'cursos', dibujo: 'urgencia',
+    titulo: 'Aplazar fuera de fechas',
+    detalle: 'Solo por fuerza mayor o caso fortuito',
+    pasos: {
+      '': [
+        'Reúne los soportes que prueben lo que pasó.',
+        GESTION,
+        'Elige los cursos o el periodo, explica el caso y adjunta todos los soportes.',
+        'Espera la decisión: la toma el Consejo de Escuela.'
+      ]
+    },
+    fechas: 'Infórmalo en los 10 días hábiles siguientes a lo que pasó y antes de cumplir 8 semanas de clases.',
+    tarda: 'El Consejo de Escuela tiene hasta 15 días hábiles.',
+    tituloOjo: 'Qué casos aceptan',
+    ojo: [
+      'Incapacidad médica.',
+      'Muerte o enfermedad grave de un familiar en primer grado de consanguinidad.',
+      'Otra situación de fuerza mayor que puedas probar con documentos.',
+      'Si te dicen que no, puedes pedir reposición en los 10 días hábiles siguientes a la respuesta.'
+    ],
+    enlaces: [['Entrar al Campus', IR.campus], ['Página de aplazamientos', 'https://estudios.unad.edu.co/estudia-en-la-unad/aplazamientos']],
+    buscar: 'extemporaneo tarde enfermedad incapacidad medica calamidad fallecimiento muerte familiar accidente emergencia aplazamiento'
+  },
+  {
+    id: 'retomar-aplazamiento', estante: 'cursos', dibujo: 'retomar',
+    titulo: 'Retomar lo que aplazaste',
+    detalle: 'Se llama legalizar el aplazamiento',
+    videos: [{ titulo: 'Legalizar con el FUS', video: 'https://youtu.be/IPmKvBxRVzI' }],
+    pasos: {
+      '': [
+        'Ten a la mano la respuesta con la que te aprobaron el aplazamiento.',
+        'En el FUS marca <b>Legalización de aplazamiento</b> y escribe los cursos y créditos que vas a retomar. ' + FUS_LISTO,
+        'Envíalo desde tu correo institucional a <a href="#correos">Registro y Control</a> de tu centro, con la aprobación adjunta, durante las fechas de matrícula del periodo.',
+        'Si también vas a ver cursos nuevos, haz tu <a href="#matricula">matrícula</a> normal y pide que te apliquen lo aplazado.',
+        'Paga la diferencia si el crédito subió y confirma en el Campus que los cursos aparezcan.'
+      ]
+    },
+    fechas: 'A más tardar en el periodo siguiente: el plazo máximo es de 6 meses.',
+    ojo: ['Se retoma en un periodo regular de 16 semanas.'],
+    enlaces: [['Descargar el FUS', IR.fus], ['Página de aplazamientos', 'https://estudios.unad.edu.co/estudia-en-la-unad/aplazamientos']],
+    buscar: 'legalizacion legalizar aplazamiento volver a ver curso aplazado saldo a favor creditos guardados'
+  },
+  {
+    id: 'cancelar-curso', estante: 'cursos', dibujo: 'retirar',
+    titulo: 'Cancelar un curso',
+    detalle: 'Lo retiras y no te devuelven el dinero',
+    videos: [{ titulo: 'Solicitudes en el periodo de novedades', video: 'https://youtu.be/QVqy7BPY7V8', dura: '3:43', de: 'Canal de la UNAD, diciembre de 2026' }],
+    pasos: {
+      '': [
+        'Confirma que estás en las <a href="#calendario">fechas de novedades</a> de tu periodo.',
+        GESTION,
+        'Dale <b>Cancelación de cursos</b> y elige los que vas a retirar.',
+        'Confirma la solicitud y revisa la respuesta.'
+      ]
+    },
+    tarda: '3 días hábiles.',
+    ojo: [
+      'Al cancelar renuncias a lo que pagaste por ese curso.',
+      'Si crees que podrás verlo más adelante, te conviene <a href="#aplazar">aplazarlo</a>: así guardas los créditos.',
+      '¿No te aparece la opción? Pídelo con el FUS, como explica <a href="#novedades">Novedades de cursos</a>.'
+    ],
+    enlaces: [['Entrar al Campus', IR.campus]],
+    buscar: 'cancelacion retirar materia quitar curso dejar sacar'
+  },
+
+  /* ───────────── Corregir tu inscripción ───────────── */
   {
     id: 'anular-inscripcion', estante: 'cambiar', dibujo: 'anular',
     titulo: 'Anular inscripción o recibo',
     detalle: 'Solo si todavía no lo has pagado',
     videos: [{ titulo: 'Anulación de inscripción o recibo', video: 'https://youtu.be/sDuoJmco48I', dura: '1:59', de: 'Canal de la UNAD, julio de 2026' }],
     pasos: {
-      '': [
+      'Anular la inscripción': [
         SAI + ' Si eres aspirante, primero crea tu cuenta.',
         'En tema elige <b>Anulación de inscripción</b> y explica claramente por qué la quieres anular.',
         RADICAR,
         'Consulta en el botón <b>Respuesta</b> si fue aprobada o rechazada.'
+      ],
+      'Eliminar solo el recibo': [
+        'En el mismo formulario elige el tema <b>Eliminación de facturas de pago</b> y el periodo de la factura.',
+        'En el detalle pide que la eliminen y escribe de qué periodo es.',
+        RADICAR
       ]
     },
     tarda: '3 a 5 días hábiles.',
@@ -570,17 +1124,40 @@ const TRAMITES = [
     videos: [{ titulo: 'Cambio de programa', video: 'https://youtu.be/gW51zKpI7cM', dura: '3:02', de: 'Canal de la UNAD, noviembre de 2026' }],
     pasos: {
       '': [
-        'Llena el Formato Único de Solicitudes (FUS), marca <b>Cambio de programa</b>, justifica y firma. Envíalo por correo al líder del programa nuevo.',
+        'En el FUS marca <b>Cambio de programa</b> y escribe en qué programa estás, a cuál quieres pasar y por qué. ' + FUS_LISTO,
+        'Desde tu correo institucional, envíalo al líder del programa nuevo y espera su aprobación.',
         SAI,
-        'Con la aprobación, elige el tema <b>Recibo de pago – cambio de programa</b>, escribe de cuál a cuál te cambias, adjunta el FUS autorizado y radica.',
+        'Elige el tema <b>Recibo de pago – cambio de programa</b>, escribe de cuál a cuál te cambias, adjunta el FUS autorizado y radica.',
         'Descarga el recibo en el botón Respuesta y págalo.',
         'Vuelve al formulario, elige <b>Cambio de programa</b>, adjunta en un solo documento el recibo pagado y el FUS autorizado, y radica.'
       ]
     },
+    cuesta: `${COSTOS.cambioPrograma}.${VIGENTES}`,
     tarda: 'El recibo, 3 a 5 días hábiles.',
-    ojo: ['Este trámite tiene un costo que cambia cada año.'],
+    ojo: ['Pregunta cuáles de los cursos que ya aprobaste te sirven en el programa nuevo antes de pagar.'],
     enlaces: [['Descargar el FUS', IR.fus], ['Entrar al Campus', IR.campus], ['Programas y contactos', IR.programas]],
     buscar: 'cambiarme de carrera otra carrera traslado programa'
+  },
+  {
+    id: 'cambio-centro', estante: 'cambiar', dibujo: 'centro',
+    titulo: 'Cambio de centro',
+    detalle: 'Pasarte a otra sede de la UNAD',
+    videos: [{ titulo: 'Trámites en el SAI', video: 'https://youtu.be/6pjqOg7D1ho' }],
+    pasos: {
+      'Por el SAI': [
+        'En el <b>Campus Virtual</b> entra a Sistema de Atención Integral (SAI) → <b>Cambio de centro</b>.',
+        'Elige el centro y la ciudad a donde te quieres pasar.',
+        'Escribe el motivo y dale <b>Continuar</b> para radicar.'
+      ],
+      'Por correo': [
+        'En el FUS marca <b>Traslado de centro</b>. ' + FUS_LISTO,
+        'Envíalo desde tu correo institucional a <a href="#correos">Registro y Control</a> de tu centro, con tus datos personales y académicos.'
+      ]
+    },
+    tarda: '3 a 5 días hábiles.',
+    ojo: ['Si tienes laboratorios, espera el cambio antes de <a href="#laboratorios">inscribirlos</a>, para que te salgan en la sede nueva.'],
+    enlaces: [['Entrar al Campus', IR.campus], ['Descargar el FUS', IR.fus]],
+    buscar: 'traslado sede cead ccav udr ciudad mudarme cambiar de centro'
   },
   {
     id: 'actualizar-datos', estante: 'cambiar', dibujo: 'datos',
@@ -595,10 +1172,571 @@ const TRAMITES = [
         'Consulta la respuesta en el botón <b>Editar</b>.'
       ]
     },
-    lleva: 'Datos básicos: tu cédula. Estrato: documento y recibo de energía o agua de máximo 2 meses. Cambio legal de nombre: escritura pública, cédula anterior y cédula nueva.',
+    lleva: [
+      '<b>Datos básicos:</b> copia legible de tu cédula',
+      '<b>Estrato:</b> documento, recibo de energía o agua de máximo 2 meses y declaración extrajuicio del dueño o arrendador que diga que vives ahí',
+      '<b>Cambio legal de nombre:</b> escritura pública, cédula anterior y cédula nueva'
+    ],
     tarda: 'Hasta 3 días hábiles.',
+    ojo: [
+      'Si ya cumpliste 18 años y sigues registrado con tarjeta de identidad, cámbiala a cédula: sin eso no puedes volver a matricularte.',
+      '<b>Aprobado</b> quiere decir que ya quedó. <b>Solicitado</b>, que Registro y Control todavía lo está revisando.'
+    ],
     enlaces: [['Entrar al Campus', IR.campus]],
-    buscar: 'cedula tarjeta de identidad corregir apellido estrato mayor de edad'
+    buscar: 'cedula tarjeta de identidad corregir apellido estrato mayor de edad cambio de nombre direccion telefono'
+  },
+
+  /* ───────────── Mientras estudias ───────────── */
+  {
+    id: 'laboratorios', estante: 'estudiar', dibujo: 'laboratorio',
+    titulo: 'Laboratorios y prácticas',
+    detalle: 'Inscribir el componente práctico de un curso',
+    videos: [
+      { titulo: 'Inscribir el laboratorio', video: 'https://youtu.be/uH_6Lt_zaEU' },
+      { titulo: 'Encontrar la guía', video: 'https://youtu.be/wiDxskBz_DI' },
+      { titulo: 'Buscar al líder de tu zona', video: 'https://youtu.be/bY3VNAq_LL0' }
+    ],
+    pasos: {
+      'Inscribirte': [
+        'En el Campus entra a <b>Mis cursos virtuales</b> y ubica el curso.',
+        'Debajo del nombre dale <b>Haga clic aquí</b>. Solo sale si el curso tiene componente práctico.',
+        'La primera vez elige tu zona y tu centro, y vuelve a entrar.',
+        'Escoge el grupo y el horario, y acepta la declaración del estudiante.',
+        'Confirma que quedó registrado y anota la fecha, la hora y el lugar.'
+      ],
+      'Si no puedes ir ese día': [
+        'Escríbele al líder zonal de laboratorios de tu zona y pide la reprogramación.',
+        'Pon tu nombre, documento, programa, curso, la fecha que tenías y el motivo.'
+      ]
+    },
+    ojo: [
+      'La reprogramación depende de que haya cupos y horarios.',
+      'Descarga la guía del laboratorio desde el curso y léela antes de ir.',
+      '¿Estudias en la Escuela de Educación? Tu práctica se explica en <a href="https://academia.unad.edu.co/practica-educativa-y-pedagogica" target="_blank" rel="noopener">Práctica educativa y pedagógica</a>.'
+    ],
+    enlaces: [['Entrar al Campus', IR.campus], ['Horarios por zona', 'https://academia.unad.edu.co/laboratorios/programacion'], ['Líderes de laboratorio', 'https://directorio.unad.edu.co/sistema-nacional-de-laboratorios'], ['Componente práctico', 'https://academia.unad.edu.co/componente-practico']],
+    buscar: 'laboratorio componente practico oil in situ practica salida de campo reprogramar horario inscripcion pedagogica educativa'
+  },
+  {
+    id: 'servicio-social', estante: 'estudiar', dibujo: 'social',
+    titulo: 'Servicio Social Unadista',
+    detalle: 'El SISSU, un requisito para graduarte',
+    videos: [
+      { titulo: 'Qué es y cómo empieza', video: 'https://youtu.be/uiFOK5zO0jY' },
+      { titulo: 'Hacer la acción solidaria', video: 'https://youtu.be/yfyyoeTninw' }
+    ],
+    pasos: {
+      '': [
+        'Busca en tu <a href="#mallear-plan">plan de estudios</a> en qué momento te toca.',
+        'Matricúlalo como <b>Prestación del Servicio Social Unadista</b>. Dura un periodo de 16 semanas.',
+        'En la primera parte, Cátedra Social Solidaria, trabajas en el aula con un tutor y reconoces acciones solidarias cerca de ti.',
+        'En la segunda, Cátedra Región, haces un diagnóstico, planeas una acción solidaria y la realizas con una comunidad.',
+        'Guarda evidencias: permisos, consentimientos, listas de asistencia y fotos.',
+        'Entrega el artículo final con lo que hiciste y lo que aprendiste.'
+      ]
+    },
+    cuesta: 'Se paga como 3 créditos, pero no suman a los créditos de tu programa.',
+    ojo: ['Si tu plan de estudios es antiguo, pregúntale al líder de tu programa si te aplica.'],
+    enlaces: [['Página del SISSU', 'https://vider.unad.edu.co/index.php/servicio-sissu'], ['Entrar al Campus', IR.campus]],
+    buscar: 'sissu prestacion del servicio social unadista catedra social solidaria catedra region 700004 accion solidaria comunidad'
+  },
+  {
+    id: 'ver-notas', estante: 'estudiar', dibujo: 'notas',
+    titulo: 'Ver tus notas',
+    detalle: 'Las de un curso y tu registro completo',
+    videos: [
+      { titulo: 'Notas de un curso', video: 'https://youtu.be/FcY3XwUMiic' },
+      { titulo: 'Descargar tu registro de notas', video: 'https://youtu.be/qa1AIpUOI-w' }
+    ],
+    pasos: {
+      '': [
+        'En el Campus entra a <b>Mis cursos virtuales</b>.'
+      ]
+    },
+    ojo: ['El Registro Académico Individual (RAI) sirve para consultar. Si te piden un documento oficial, pide un <a href="#certificados">certificado de notas</a>.'],
+    enlaces: [['Entrar al Campus', IR.campus], ['Calcular mi nota', 'http://datateca.unad.edu.co/preguntasfrecuentes/notas.html']],
+    buscar: 'calificaciones promedio historial academico rai registro academico individual cuanto saque nota definitiva calcular'
+  },
+  {
+    id: 'revision-nota', estante: 'estudiar', dibujo: 'revisar',
+    titulo: 'Pedir revisión de una nota',
+    detalle: 'Si no estás de acuerdo con la calificación',
+    pasos: {
+      '': [
+        'Escríbele al docente del curso. Dile qué actividad es y qué parte de la rúbrica quieres que revise.',
+        'Si la respuesta no te convence, pide la revisión al director del curso. Su decisión es definitiva.',
+        'Si tu docente también es el director del curso, la segunda revisión se la pides al líder nacional del programa.'
+      ]
+    },
+    fechas: 'Tienes 3 días calendario desde que publican la nota.',
+    tarda: 'El docente tiene 3 días calendario para responderte.',
+    ojo: [
+      'Hazlo por escrito, en el correo del curso, para que quede constancia.',
+      'Si nadie te responde a tiempo, radica una <a href="#pqrs">PQRS</a>.'
+    ],
+    enlaces: [['Reglamento estudiantil', IR.reglamento], ['Entrar al Campus', IR.campus]],
+    buscar: 'reclamo calificacion recalificar segundo calificador nota mala corregir rubrica tutor'
+  },
+  {
+    id: 'supletorio', estante: 'estudiar', dibujo: 'suplir',
+    titulo: 'Supletorio',
+    detalle: 'Si no pudiste presentar la evaluación final',
+    pasos: {
+      '': [
+        'Escribe una carta al director del centro donde estás matriculado y explícale qué pasó.',
+        'Adjunta los soportes que prueben la fuerza mayor o el caso fortuito, y el <a href="#fus">FUS</a> lleno.',
+        'Si la aprueba, pide el recibo a <a href="#correos">Registro y Control</a> y págalo.',
+        'Mira en el Campus las indicaciones y la fecha de la evaluación.'
+      ]
+    },
+    cuesta: `${COSTOS.supletorio}.${VIGENTES}`,
+    fechas: 'Las de tu periodo están en <a href="#calendario">Fechas de cada periodo</a>. Pídelo apenas puedas: el reglamento habla de 3 días calendario después de la evaluación.',
+    ojo: [
+      'Solo reemplaza la evaluación final, que vale el 25 % del curso.',
+      'No aplica para cursos prácticos o metodológicos ni para opciones de grado.'
+    ],
+    enlaces: [['Descargar el FUS', IR.fus], ['Calendario oficial', IR.calendario]],
+    buscar: 'supletorio evaluacion final examen no presente enfermo incapacidad fuerza mayor prueba nacional 25'
+  },
+  {
+    id: 'habilitacion', estante: 'estudiar', dibujo: 'habilitar',
+    titulo: 'Habilitar un curso',
+    detalle: 'Si lo perdiste con nota entre 2.0 y 2.9',
+    pasos: {
+      '': [
+        'Confirma que el curso se puede habilitar: lo ves en el Campus o te lo dice el tutor.',
+        'Entra a Servicios de consultas en línea, escribe tu documento y elige <b>Habilitaciones</b>.',
+        'Elige el curso y genera el recibo. Guárdalo de una vez, porque no se puede volver a imprimir.',
+        'Págalo dentro de las fechas de habilitaciones.',
+        'Espera de 48 a 72 horas hábiles y mira en <b>Mis cursos virtuales</b> la fecha, la hora y el tipo de prueba.'
+      ]
+    },
+    cuesta: `${COSTOS.habilitacion}.${VIGENTES}`,
+    fechas: 'Son muy pocos días y no se amplían. Las de tu periodo están en <a href="#calendario">Fechas de cada periodo</a>.',
+    ojo: [
+      'Cuenta la nota definitiva del curso. Con menos de 2.0 no se puede habilitar.',
+      'No todos los cursos son habilitables, por ejemplo algunos prácticos o metodológicos.'
+    ],
+    enlaces: [['Servicios en línea', IR.servicios], ['Calcular mi nota', 'http://datateca.unad.edu.co/preguntasfrecuentes/notas.html'], ['Calendario oficial', IR.calendario]],
+    buscar: 'habilitacion habilitaciones perdi repetir reprobe raje recuperar materia 2.0 2.9 examen'
+  },
+  {
+    id: 'suficiencia', estante: 'estudiar', dibujo: 'estrella',
+    titulo: 'Validar un curso por suficiencia',
+    detalle: 'Si ya dominas el tema y quieres presentar el examen',
+    pasos: {
+      '': [
+        'Pregunta en tu escuela si ese curso se puede validar.',
+        'En el FUS marca <b>Examen de suficiencia</b> y escribe el curso. Entrégalo en <a href="#correos">Registro y Control</a> de tu centro o envíalo por correo.',
+        'Si cumples, te generan el recibo. Págalo.',
+        'En los 5 días hábiles siguientes envía el recibo pagado al líder nacional de tu programa, con copia a <b>suficiencia.viaci@unad.edu.co</b>, y pide la fecha de la prueba.',
+        'El director del curso te cita por correo con el medio, el día y la hora.'
+      ]
+    },
+    cuesta: `${COSTOS.suficiencia}.${VIGENTES}`,
+    fechas: 'Se pide entre el 1 de marzo y el 30 de octubre de cada año.',
+    ojo: [
+      'Se aprueba con 4.0.',
+      'Solo hay una oportunidad por curso, y no sirve para cursos que ya matriculaste y perdiste.',
+      'Así te reconocen hasta el 60 % de los créditos del programa. Sumando homologaciones, hasta el 75 %.'
+    ],
+    enlaces: [['Descargar el FUS', IR.fus], ['Homologación y validación', 'https://estudios.unad.edu.co/validaciones']],
+    buscar: 'suficiencia validacion validar examen adelantar curso ya se competencias'
+  },
+  {
+    id: 'biblioteca', estante: 'estudiar', dibujo: 'libros',
+    titulo: 'Biblioteca virtual',
+    detalle: 'Libros, bases de datos y préstamos',
+    videos: [
+      { titulo: 'Usar la e-Biblioteca', video: 'https://youtu.be/e7yXGtvnO5s' },
+      { titulo: 'Entrar a las bases de datos', video: 'https://youtu.be/UE8q0vUxRQo' }
+    ],
+    pasos: {
+      '': [
+        'Entra al Campus y elige <b>e-Biblioteca</b>.',
+        'Busca en el catálogo, en las bases de datos o en el repositorio de trabajos de grado.',
+        'Si te vuelve a pedir datos, usa el usuario y la clave del campus.',
+        'Para un libro impreso, ubícalo en el catálogo y pídelo en la sala de tu centro con el carné.'
+      ]
+    },
+    ojo: ['Devuelve los libros a tiempo: para graduarte revisan que no debas nada en biblioteca.'],
+    enlaces: [['Entrar a la biblioteca', 'https://biblioteca.unad.edu.co/'], ['Entrar al Campus', IR.campus]],
+    buscar: 'ebiblioteca libros bases de datos articulos normas apa repositorio prestamo consultar investigar'
+  },
+
+  /* ───────────── Apoyos ───────────── */
+  {
+    id: 'consejeria', estante: 'apoyos', dibujo: 'dialogo',
+    titulo: 'Consejería académica',
+    detalle: 'Alguien que te acompaña en la carrera',
+    videos: [{ titulo: 'Qué hace la consejería', video: 'https://youtu.be/hsdnAsawgaw' }],
+    pasos: {
+      '': [
+        'Busca el correo de tu zona en <a href="#correos">¿A quién le escribo?</a>',
+        'Pon tu nombre, documento, programa, centro y en qué necesitas ayuda.',
+        'También puedes ir a tu centro y preguntar por el consejero o la consejera.'
+      ]
+    },
+    tituloOjo: 'Cuándo buscarla',
+    ojo: [
+      'Eres nuevo y no sabes por dónde empezar, o no logras agendar la <a href="#induccion">inducción</a>.',
+      'Vas atrasado, te cuesta organizar el tiempo o no entiendes el campus.',
+      'Estás pensando en retirarte.'
+    ],
+    enlaces: [['Página de consejería', 'https://academia.unad.edu.co/pregrado-posgrado/atencion/consejeria-academica'], ['Guías y talleres', 'https://sivisae.unad.edu.co/recursos/2021/micrositio/']],
+    buscar: 'consejero consejera acompanamiento ayuda desercion retirarme atrasado orientacion apoyo'
+  },
+  {
+    id: 'bienestar', estante: 'apoyos', dibujo: 'corazon',
+    titulo: 'Bienestar y salud mental',
+    detalle: 'Apoyo psicológico, arte, cultura y salud',
+    videos: [{ titulo: 'La línea de salud mental', video: 'https://youtu.be/YqbIEwmbr-A' }],
+    pasos: {
+      '': [
+        'Entra a la página de Bienestar de la UNAD.',
+        'Elige la línea que necesitas: Salud Mental, Crecimiento Personal, Promoción de la Salud o Arte y Cultura.',
+        'Dale al ingreso para estudiantes y sigue las instrucciones.'
+      ]
+    },
+    ojo: [
+      'Salud Mental atiende en línea: te escuchan y dan primeros auxilios psicológicos. No reemplaza una terapia.',
+      'Si alguien está en peligro, llama al <b>123</b>. Para orientación en salud mental en todo el país, marca <b>192</b>, opción 4.'
+    ],
+    enlaces: [['Página de Bienestar', 'https://visae.unad.edu.co/bienestar']],
+    buscar: 'psicologo psicologia ansiedad depresion estres salud mental deporte cultura arte telepsicologia bienestar universitario'
+  },
+  {
+    id: 'monitorias', estante: 'apoyos', dibujo: 'monitor',
+    titulo: 'Ser monitor',
+    detalle: 'La convocatoria anual de monitorías',
+    videos: [{ titulo: 'Convocatoria 2026', video: 'https://youtu.be/OvUiZFfx3zA' }],
+    pasos: {
+      '': [
+        'Confirma que cumples los requisitos.',
+        'Espera la convocatoria en la página de Monitoría.',
+        'Inscríbete dentro de las fechas y elige el tipo de monitoría.',
+        'Presenta el curso-concurso: prueba de conocimientos, prueba psicotécnica y entrevista.',
+        'Revisa los resultados en la misma página.'
+      ]
+    },
+    fechas: 'La de 2027 todavía no abre. La de 2026 recibió inscripciones del 18 al 26 de marzo.',
+    tituloOjo: 'Requisitos',
+    ojo: [
+      'Ser estudiante activo de una tecnología o de un programa profesional.',
+      'Tener aprobado mínimo el 30 % de los créditos y un promedio de 3.5 o más.',
+      'No tener contrato ni vínculo laboral con la UNAD, ni sanciones disciplinarias vigentes.',
+      'Si entraste por homologación, haber cursado al menos un periodo en la UNAD.',
+      'No haber perdido la calidad de monitor por incumplimiento.'
+    ],
+    enlaces: [['Página de Monitoría', 'https://visae.unad.edu.co/estudiantes/monitoria']],
+    buscar: 'monitoria monitor convocatoria curso concurso incentivo ayudar estudiantes'
+  },
+  {
+    id: 'renta-joven', estante: 'apoyos', dibujo: 'subsidio',
+    titulo: 'Renta Joven',
+    detalle: 'El subsidio del Gobierno, antes Jóvenes en Acción',
+    videos: [{ titulo: 'Cómo inscribirse', video: 'https://youtu.be/HQeYkK7io1E' }],
+    pasos: {
+      '': [
+        'Confirma que cumples los requisitos.',
+        'Regístrate en la página de Prosperidad Social cuando abran inscripciones.',
+        'Matricúlate y genera tu <a href="#acta-matricula">acta</a>. Tu inscripción se activa cuando la UNAD te reporta como matriculado.',
+        'Consulta tu estado en la página de Prosperidad Social.'
+      ]
+    },
+    tituloOjo: 'Requisitos',
+    ojo: [
+      'Tener entre 14 y 28 años y ser bachiller.',
+      'Estar en el Sisbén en pobreza extrema, pobreza o vulnerabilidad, en un listado censal indígena o en los listados del ICBF.',
+      'Estar matriculado en pregrado y no tener título profesional.',
+      'El dinero lo entrega Prosperidad Social, no la UNAD.'
+    ],
+    enlaces: [['Registrarme', 'https://jovenes.prosperidadsocial.gov.co/Registro'], ['Página del programa', 'https://prosperidadsocial.gov.co/sgpp/transferencias/renta-joven/'], ['Información de la UNAD', 'https://visae.unad.edu.co/bienestar/jea']],
+    buscar: 'jovenes en accion subsidio incentivo prosperidad social dps plata ayuda economica sisben beca'
+  },
+  {
+    id: 'seguro-estudiantil', estante: 'apoyos', dibujo: 'escudo',
+    titulo: 'Seguro estudiantil',
+    detalle: 'Qué hacer si tienes un accidente',
+    pasos: {
+      '': [
+        'Llama a Seguros de Vida del Estado: <b>#388</b> desde el celular o <b>01 8000 123 010</b>. Atienden las 24 horas.',
+        'Ve a la clínica de la red que te indiquen.',
+        'Avísale lo más pronto posible a tu consejero, a tu líder o a Bienestar de tu centro.',
+        'Si pagaste tú, pide el reembolso: llena el formato 062 y adjunta los soportes.'
+      ]
+    },
+    lleva: 'Documento de identidad, certificado médico con el resumen del accidente, fórmulas y facturas originales.',
+    ojo: [
+      'Si te atendió tu EPS por un accidente cubierto, también reembolsan los copagos y las cuotas moderadoras.',
+      'Lo pagas con la matrícula, así que ya lo tienes aunque nunca lo hayas usado.'
+    ],
+    enlaces: [['Página del seguro', 'https://academia.unad.edu.co/pregrado-posgrado/servicios/poliza-de-seguro']],
+    buscar: 'poliza accidente seguros de vida del estado clinica hospital reembolso ambulancia lesion'
+  },
+  {
+    id: 'movilidad', estante: 'apoyos', dibujo: 'avion',
+    titulo: 'Intercambio académico',
+    detalle: 'Cursos en otra universidad, virtuales o presenciales',
+    pasos: {
+      '': [
+        'Revisa la convocatoria vigente en las noticias de la UNAD.',
+        'Elige la universidad y los cursos, y confirma con el líder de internacionalización de tu escuela cuáles te homologan.',
+        'Pide el aval académico de tu escuela.',
+        'Llena el formato F-10-4-2 y adjunta hoja de vida y carta de motivación. Si vas a un país de otro idioma, también el certificado.',
+        'Envía todo por el formulario de tu escuela, dentro de las fechas.'
+      ]
+    },
+    fechas: 'Abre por semestre. La última convocatoria cerró el 15 de junio de 2026.',
+    tituloOjo: 'Requisitos',
+    ojo: [
+      'Ser estudiante activo, con promedio de 4.0 o más.',
+      'Tener aprobado al menos el 40 % del programa.',
+      'Muchos cupos son virtuales, en programas como PAME, eMovies y PILA: no necesitas viajar.'
+    ],
+    enlaces: [['Última convocatoria', 'https://noticias.unad.edu.co/index.php/noticias-unad/unad-abre-convocatoria-de-movilidad-academica-internacional-para-estudiantes'], ['Noticias de la UNAD', 'https://noticias.unad.edu.co/']],
+    buscar: 'movilidad intercambio internacional nacional extranjero otro pais viajar pame emovies pila vinter'
+  },
+  {
+    id: 'matricula-honor', estante: 'apoyos', dibujo: 'medalla',
+    titulo: 'Matrícula de honor',
+    detalle: 'Para los tres mejores promedios de cada programa',
+    pasos: {
+      '': [
+        'Termina el periodo entre los tres mejores promedios de tu programa en el país, con más de 4.8.',
+        'Busca tu nombre en la resolución que publica Secretaría General.',
+        'Úsala en la matrícula del periodo siguiente: no se guarda para años posteriores.'
+      ]
+    },
+    tituloOjo: 'Cuánto cubre',
+    ojo: [
+      '<b>Primer lugar:</b> el 100 % de los créditos.',
+      '<b>Segundo lugar:</b> el 75 %.',
+      '<b>Tercer lugar:</b> el 50 %.',
+      'No incluye el seguro estudiantil y solo vale para el programa en el que la ganaste.'
+    ],
+    enlaces: [['Reglamento estudiantil', IR.reglamento]],
+    buscar: 'beca promedio mejor estudiante estimulo exoneracion excelencia honor'
+  },
+  {
+    id: 'pqrs', estante: 'apoyos', dibujo: 'megafono',
+    titulo: 'Radicar una PQRS',
+    detalle: 'Peticiones, quejas, reclamos y sugerencias',
+    pasos: {
+      '': [
+        'Intenta primero con quien lleva el tema: tu docente, el director del curso, el líder del programa o Registro y Control.',
+        'Si no te resuelven, entra a la página del SAI y elige <b>PQRS</b>.',
+        'Cuenta qué pasó, cuándo y qué pides, y adjunta los soportes.',
+        'Guarda el número que te asignan: con él consultas la respuesta.'
+      ]
+    },
+    tarda: 'Hasta 15 días hábiles, que es el plazo de ley.',
+    ojo: [
+      'Los certificados, los traslados y los demás trámites no van por PQRS: por ahí se demoran más. Usa el <a href="#sai">formulario del SAI</a>.',
+      'Puede ser anónima. En ese caso, sin el código no podrás ver la respuesta.'
+    ],
+    enlaces: [['Página del SAI', IR.sai]],
+    buscar: 'queja reclamo peticion sugerencia felicitacion denuncia no me responden derecho de peticion'
+  },
+
+  /* ───────────── Certificados y grado ───────────── */
+  {
+    id: 'certificados', estante: 'grado', dibujo: 'certificado',
+    titulo: 'Certificados y constancias',
+    detalle: 'De notas, de matrícula y otros',
+    videos: [
+      { titulo: 'Pedir el recibo y el certificado', video: 'https://youtu.be/xf1TFtTVKrA' },
+      { titulo: 'Generar constancias', video: 'https://youtu.be/N_Zdo8cFZwg' }
+    ],
+    pasos: {
+      'Primero, pide el recibo': [
+        SAI,
+        'En tema elige <b>Recibo de pago – Certificados y/o constancias</b> y el periodo vigente.',
+        'En el detalle escribe qué documento necesitas. Si son notas, di de qué periodos y cuántos son.',
+        RADICAR,
+        'Descarga el recibo en la respuesta y págalo.'
+      ],
+      'Después, pide el certificado': [
+        'Crea una solicitud nueva en el mismo formulario.',
+        'En el detalle escribe, por ejemplo: “Ya realicé el pago. Solicito mi certificado de notas del periodo 16-02 de 2025”.',
+        'Dale <b>Guardar borrador</b> y luego <b>Anexar</b> para subir el comprobante en PDF o en una imagen legible.',
+        'Dale <b>Radicar</b>.'
+      ]
+    },
+    cuesta: `Constancia de matrícula, ${COSTOS.certificado}. Certificado de notas, ${COSTOS.certificado} por cada periodo.${VIGENTES}`,
+    tarda: 'El recibo, 3 a 5 días hábiles. El certificado, otros 3 a 5 días hábiles desde que radicas el pago.',
+    ojo: [
+      'Si no dices los periodos, te cobran los de toda la carrera.',
+      'Si no tienes matrícula vigente, puede tardar un poco más.',
+      'Por aquí también pides constancias de grado, de buena conducta o de laboratorios, y certificados para apostillar.'
+    ],
+    enlaces: [['Entrar al Campus', IR.campus], ['Ver los costos', IR.costos]],
+    buscar: 'certificado notas constancia estudio matricula calificaciones para el trabajo eps icetex apostillar contenidos analiticos'
+  },
+  {
+    id: 'pruebas-saber', estante: 'grado', dibujo: 'saber',
+    titulo: 'Saber Pro y Saber TyT',
+    detalle: 'La prueba del ICFES que piden para graduarte',
+    videos: [
+      { titulo: 'Inscripción y pago', video: 'https://youtu.be/jWI3xGc8PLY' },
+      { titulo: 'Consultar la citación', video: 'https://youtu.be/phZ0gIH12Uw' }
+    ],
+    pasos: {
+      '': [
+        'Confirma que ya tienes los créditos aprobados: 75 % si tu programa es profesional (Saber Pro) o 90 % si es tecnológico (Saber TyT).',
+        'Espera el usuario y la clave de PRISMA. La UNAD te postula y te llegan al correo institucional.',
+        'Entra a PRISMA, llena el formulario y revisa que tu nombre, documento y programa estén bien.',
+        'Paga por PSE o con el recibo para banco. Sin el pago, la inscripción no queda.',
+        'Consulta la citación en la página del ICFES. No llega por correo.',
+        'Presenta la prueba y descarga el certificado de asistencia: lo necesitas para el grado.'
+      ]
+    },
+    cuesta: 'En 2027-1, dentro de Colombia: $132.000 ordinario y $198.000 extraordinario. En el exterior: $658.000 y $988.000.',
+    fechas: [
+      'Pago ordinario: 12 de enero al 5 de febrero de 2027',
+      'Pago extraordinario: 15 al 19 de febrero',
+      'Citación: desde el 7 de mayo',
+      'Examen: domingo 23 de mayo',
+      'Resultados: 27 de agosto'
+    ],
+    ojo: [
+      'No te inscribas por tu cuenta en el ICFES: para el grado solo vale la inscripción que hace la UNAD.',
+      'Evalúa lectura crítica, razonamiento cuantitativo, competencias ciudadanas, comunicación escrita e inglés. Algunos programas suman un módulo de su área.',
+      'La UNAD ofrece entrenamiento en el Campus, en Cursos especiales, del 5 de marzo al 23 de mayo de 2027.'
+    ],
+    enlaces: [['Fechas y pasos 2027-1', 'https://noticias.unad.edu.co/index.php/noticias-unad/conoce-como-sera-el-registro-y-presentacion-de-las-pruebas-saber-en-2027-1'], ['Entrar a PRISMA', 'https://prisma.icfes.edu.co/prisma-web/pages/administracion/autenticacion/autenticacionIcfes.jsf?faces-redirect=true'], ['Página de la UNAD', 'https://academia.unad.edu.co/pregrado-posgrado/proximos-a-graduarse/pruebas-icfes']],
+    buscar: 'icfes ecaes tyt prisma examen de estado citacion resultados requisito de grado'
+  },
+  {
+    id: 'requisitos-opcion-grado', estante: 'grado', dibujo: 'caminos', marca: 'Compara',
+    titulo: 'Elegir opción de grado',
+    detalle: 'Qué pide cada una y con cuánto se aprueba',
+    fichas: [
+      ['Proyecto aplicado', [['Créditos aprobados', '75 %'], ['Se aprueba con', '3.0'], ['En qué consiste', 'Propones la solución a un problema real.']]],
+      ['Proyecto de investigación', [['Créditos aprobados', '75 %'], ['Se aprueba con', '3.0'], ['En qué consiste', 'Investigas en una línea de tu escuela, con el aval de un docente que esté en un grupo de investigación.']]],
+      ['Monografía', [['Créditos aprobados', '75 %'], ['Se aprueba con', '3.0'], ['En qué consiste', 'Investigas a partir de documentos, en máximo dos periodos. Se inscribe en una línea de investigación.']]],
+      ['Diplomado de profundización', [['Créditos aprobados', '90 %'], ['Se aprueba con', '3.5'], ['En qué consiste', 'Cursas 10 créditos de un área de tu programa y pagas su valor.']]],
+      ['Créditos de posgrado', [['Créditos aprobados', '90 %'], ['Se aprueba con', '3.5'], ['En qué consiste', 'Cursas 10 créditos de una especialización de la UNAD con 30 % de descuento. Si sigues el posgrado, te los homologan.']]],
+      ['Pasantía', [['Créditos aprobados', '90 % y promedio de 4.0 o más'], ['Se aprueba con', 'Concepto favorable del docente y de la entidad'], ['En qué consiste', 'Trabajas en una empresa o institución, en máximo dos periodos. La autoriza el Comité Curricular.']]],
+      ['Judicatura', [['Para quién', 'Solo Derecho'], ['En qué consiste', 'Haces actividades jurídicas en una entidad autorizada que tú eliges. Puede ser remunerada o no.']]],
+      ['Obra artística', [['Para quién', 'Solo Música y Artes Visuales, y es la que les corresponde'], ['Créditos aprobados', '90 %'], ['Se aprueba con', '3.0'], ['En qué consiste', 'Se matricula al cursar Taller Integral I.']]]
+    ],
+    ojo: [
+      'No todos los programas ofrecen todas las opciones: confírmalo con el líder de tu programa.',
+      'Desde que terminas las materias tienes 12 meses para acabar la opción de grado. Si no alcanzas, mira <a href="#continuidad-academica">Continuidad académica</a>.',
+      'Cuando la tengas clara, <a href="#opcion-grado">regístrala</a>.'
+    ],
+    enlaces: [['Opciones para profesional', 'https://estudios.unad.edu.co/opcion-de-grado-profesional'], ['Opciones para tecnología', 'https://estudios.unad.edu.co/opcion-de-grado-tecnologia'], ['Procedimiento P-7-9', 'https://sig.unad.edu.co/documentos/sgc/procedimientos/P-7-9.pdf']],
+    buscar: 'opciones de grado tesis trabajo de grado requisitos diplomado monografia pasantia proyecto aplicado investigacion judicatura posgrado obra'
+  },
+  {
+    id: 'opcion-grado', estante: 'grado', dibujo: 'proyecto',
+    titulo: 'Registrar tu opción de grado',
+    detalle: 'Desde el campus o con recibo de pago',
+    videos: [
+      { titulo: 'Opciones de grado', video: 'https://youtu.be/rrlTtrK2S0A' },
+      { titulo: 'Opciones en la ECBTI', video: 'https://youtu.be/HeE9Rrh2pN8' },
+      { titulo: 'Subir el trabajo al repositorio', video: 'https://youtu.be/muT9N-JTOKw' }
+    ],
+    pasos: {
+      'Proyecto aplicado, investigación, monografía o pasantía': [
+        'En el Campus entra a <b>Mis cursos virtuales</b>. A la derecha, en Plan de estudio individual, dale <b>Ver más</b>.',
+        'En el menú <b>Opción de grado</b> elige la tuya y confirma. Solo aparece si ya tienes los créditos que pide.',
+        'Se activa el botón <b>Proyecto de grado</b>. Entra a <b>Mi trabajo de grado</b> y sigue el proceso.'
+      ],
+      'Diplomado o créditos de posgrado': [
+        'En el FUS marca la opción y justifica cuál quieres cursar. ' + FUS_LISTO,
+        'Envíalo al líder de tu escuela y a <a href="#correos">Registro y Control</a> de tu centro.',
+        'Cuando te envíen el recibo, págalo en las fechas de matrícula.'
+      ],
+      'Si quieres cambiar de opción': [
+        'Revisa que cumplas los requisitos de la nueva.',
+        'Escríbele al líder nacional de tu programa, con copia al líder zonal, y explica por qué quieres el cambio.'
+      ]
+    },
+    ojo: [
+      '¿Todavía no sabes cuál? Compara en <a href="#requisitos-opcion-grado">Elegir opción de grado</a>.',
+      'Si tienes Plan de Solidaridad, habla primero con el líder zonal de tu escuela.'
+    ],
+    enlaces: [['Entrar al Campus', IR.campus], ['Guía paso a paso', 'https://drive.google.com/file/d/1LynwDMnW5M4f7l8-XfvyHkDpHG2hPLA3/view'], ['Descargar el FUS', IR.fus]],
+    buscar: 'inscribir trabajo de grado tesis propuesta proyecto de grado diplomado profundizacion repositorio cambiar'
+  },
+  {
+    id: 'continuidad-academica', estante: 'grado', dibujo: 'reloj',
+    titulo: 'Continuidad académica',
+    detalle: 'Si terminaste materias y te falta la opción de grado',
+    pasos: {
+      '': [
+        'Cuenta el tiempo: tienes 12 meses calendario desde que terminas el plan de estudios.',
+        'Si no alcanzaste, marca en el FUS <b>Continuidad académica</b> y explica en qué va tu opción de grado. ' + FUS_LISTO,
+        'Envíalo al líder de tu escuela y a <a href="#correos">Registro y Control</a> de tu centro.',
+        'Paga el recibo y sigue con tu trabajo.'
+      ]
+    },
+    cuesta: 'El valor de 2 créditos por cada año, más el seguro estudiantil.',
+    ojo: ['Puedes seguir así hasta por 5 años. En todo ese tiempo el seguro estudiantil debe estar vigente.'],
+    enlaces: [['Descargar el FUS', IR.fus], ['Procedimiento P-7-9', 'https://sig.unad.edu.co/documentos/sgc/procedimientos/P-7-9.pdf']],
+    buscar: 'termine materias se me vencio plazo 12 meses 5 anos tesis pendiente continuidad'
+  },
+  {
+    id: 'postular-grado', estante: 'grado', dibujo: 'birrete',
+    titulo: 'Postularte a grado',
+    detalle: 'Ficha, documentos, fechas y pago',
+    videos: [
+      { titulo: 'Solicitud de grado', video: 'https://youtu.be/KH0dBfb0DKE' },
+      { titulo: 'Llenar la ficha', video: 'https://youtu.be/mnlYy5dE3Lk' }
+    ],
+    pasos: {
+      '': [
+        'Confirma que ya tienes todo: 100 % de los créditos, opción de grado aprobada, prueba Saber presentada y nada pendiente con la universidad.',
+        'En el Campus entra a <b>Mis cursos virtuales</b> → Servicios → <b>Ficha de Seguimiento a Egresados</b> y llénala.',
+        'Envía los documentos en PDF al correo del líder de grados de tu centro. En el asunto pon GRADO, el tipo (ordinario, extraordinario o ventanilla) y tu número de documento.',
+        'Espera la revisión. Si cumples, te envían el recibo de derechos de grado.',
+        'Paga el recibo dentro de las fechas de tu cohorte.'
+      ]
+    },
+    lleva: [
+      'Documento de identidad por las dos caras',
+      'Registro Académico Individual (RAI)',
+      'Acta de sustentación y calificación de la opción de grado',
+      'Diploma y acta de bachiller: son dos documentos',
+      'Resultado de Saber Pro o Saber TyT',
+      'Foto 3 × 4 con fondo azul',
+      'Si entraste por el convenio SENA, diploma y acta de ese título'
+    ],
+    cuesta: `Grado ordinario, ${COSTOS.gradoOrdinario}. Extraordinario o por ventanilla, ${COSTOS.gradoExtra}.${VIGENTES}`,
+    fechas: [
+      ['Tipo', 'Postulación', 'Grado'],
+      ['Ordinario', '1 al 24 de febrero', '23 y 24 de abril'],
+      ['Ordinario', '1 al 21 de junio', '27 y 28 de agosto'],
+      ['Ordinario', '1 al 20 de septiembre', '17 y 18 de diciembre'],
+      ['Extraordinario', '11 al 29 de marzo', '19 de junio'],
+      ['Extraordinario', '2 al 21 de agosto', '23 de octubre'],
+      ['Ventanilla', '18 al 22 de enero', '29 de marzo']
+    ],
+    ojo: [
+      'El paz y salvo no lo tramitas tú: el centro lo expide después de revisar registro, biblioteca y laboratorios.',
+      'Si ya eres tecnólogo de la UNAD, adjuntas los documentos de la tecnología en lugar de los de bachiller.',
+      'Si quieres recibir el título en otro centro, dilo en el mismo correo.'
+    ],
+    enlaces: [['Página de grados', 'https://academia.unad.edu.co/pregrado-posgrado/proximos-a-graduarse/grados'], ['Calendario de grados', IR.agendaGrados], ['Entrar al Campus', IR.campus]],
+    buscar: 'graduarme graduacion ceremonia grados ordinario extraordinario ventanilla ficha egresados derechos de grado paz y salvo'
+  },
+  {
+    id: 'titulo-electronico', estante: 'grado', dibujo: 'titulo',
+    titulo: 'Descargar tu título',
+    detalle: 'El diploma y el acta firmados en PDF',
+    pasos: {
+      '': [
+        'Espera el mensaje de la UNAD con tu código personal. Llega al correo que pusiste en la ficha de egresados.',
+        'Entra al portal que te indican en ese mensaje y regístrate con el código.',
+        'Descarga el diploma y el acta. Son PDF firmados electrónicamente: guárdalos y compártelos así, sin imprimirlos ni escanearlos.'
+      ]
+    },
+    tarda: 'El código llega en los 10 días hábiles siguientes a la ceremonia.',
+    ojo: ['¿No te llegó o no puedes entrar? Escribe a <b>titulo.electronico@unad.edu.co</b>.'],
+    enlaces: [['Instructivo de la UNAD', 'https://academia.unad.edu.co/images/grados/Pasos_para_descargar_el_ttulo_electrnico.pdf'], ['Escribir a soporte', 'mailto:titulo.electronico@unad.edu.co']],
+    buscar: 'diploma acta de grado digital electronico titulo seguro codigo egresado'
   }
 ];
 </script>
@@ -606,63 +1744,178 @@ const TRAMITES = [
 <script>
 {
 /* ── Dibujos de las cajitas (200 × 104) ── */
-const cel = (x, y, k) => `<rect x="${x}" y="${y}" width="29" height="21" rx="2" fill="${k}" stroke="#08214d" stroke-width="2.5"/>`;
+const cel = (x, y, k) => `<rect class="c" x="${x}" y="${y}" width="29" height="21" rx="2" style="fill:${k}"/>`;
 const V = '#3fae6b', A = '#ffd23f', P = '#b79cf0', G = '#d5dbe6';
+const ventana = (x, y, w, h) => `<rect class="p" x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/><path class="i" d="M${x} ${y + 4}a4 4 0 0 1 4-4h${w - 8}a4 4 0 0 1 4 4v11h-${w}z"/>`;
+const pin = (x, k) => `<path class="${k}" d="M${x} 18c14 0 25 10 25 24 0 17-25 40-25 40s-25-23-25-40c0-14 11-24 25-24z"/><circle class="i" cx="${x}" cy="42" r="8"/>`;
+const bolitas = (x, y, si) => Array.from({ length: 16 }, (_, i) => `<circle class="${si.includes(i) ? 'i' : 'c'}" cx="${x + (i % 4) * 16}" cy="${y + Math.floor(i / 4) * 17}" r="5"/>`).join('');
 const DIBUJOS = {
+  /* Lo que vas a usar siempre */
+  llave: '<rect class="p" x="20" y="50" width="160" height="42" rx="4"/><g class="i"><circle cx="42" cy="71" r="6"/><circle cx="63" cy="71" r="6"/><circle cx="84" cy="71" r="6"/><circle cx="105" cy="71" r="6"/><circle cx="126" cy="71" r="6"/></g><path class="r" d="M144 62v18"/><circle class="ra" cx="46" cy="25" r="13"/><path class="ra" d="M59 25h82m-14 0v13m-19-13v10"/>',
+  bandeja: ventana(34, 5, 132, 93) + '<path class="r" d="M50 36h34M50 50h24M50 70v14h100V70"/><path class="ra" d="M112 30v36m-13-13l13 13 13-13"/>',
+  formato: '<rect class="p" x="50" y="2" width="100" height="100" rx="3"/><path class="r" d="M64 16h46"/><path class="c" d="M64 28h13v13H64zM64 47h13v13H64zM64 66h13v13H64z"/><path class="r" d="M88 35h46M88 54h46M88 73h28"/><path class="ra" style="stroke-width:5" d="M63 46l15 15M78 46L63 61"/><path class="r" style="stroke-width:3" d="M94 92c5-10 9 5 14-3s7 5 12-1 8 1 14-2"/>',
+  arroba: '<rect class="i" x="44" y="6" width="112" height="76" rx="6"/><path class="p" d="M52 14h96v60H52z"/><text x="100" y="59" font-size="46">@</text><path class="i" d="M24 86h152l-8 12H32z"/><circle class="a" cx="156" cy="16" r="14"/><text x="156" y="22" font-size="17">1</text>',
+  falla: ventana(22, 8, 112, 80) + '<circle class="i" cx="62" cy="46" r="4.500"/><circle class="i" cx="94" cy="46" r="4.500"/><path class="r" d="M60 70c8-10 28-10 36 0"/><path class="a" d="M146 34l38 64h-76z"/><path class="r" style="stroke-width:6" d="M146 57v17"/><circle class="i" cx="146" cy="87" r="3.800"/>',
+  calendario: '<rect class="p" x="42" y="12" width="116" height="88" rx="3"/><path class="i" d="M42 15a3 3 0 0 1 3-3h110a3 3 0 0 1 3 3v19H42zM64 4h7v14h-7zM129 4h7v14h-7z"/><g class="c">' + Array.from({ length: 15 }, (_, i) => i === 7 ? '' : `<rect x="${54 + (i % 5) * 19}" y="${43 + Math.floor(i / 5) * 18}" width="12" height="11"/>`).join('') + '</g><rect class="a" x="89" y="57" width="18" height="18" rx="2"/>',
+  /* Inscribirte */
   sobre: '<rect class="p" x="30" y="14" width="116" height="76" rx="3"/><path class="r" d="M34 20l54 42 54-42"/><g transform="rotate(-30 150 74)"><rect class="ra" x="112" y="64" width="40" height="21" rx="10.5"/><rect class="ra" x="139" y="64" width="40" height="21" rx="10.5"/></g>',
   cero: '<path class="p" d="M80 8h98v90l-12.2-9-12.3 9-12.2-9-12.3 9-12.2-9-12.3 9-12.2-9L80 98z"/><text x="131" y="68" font-size="48">$0</text><path class="i" d="M8 30l38-16 38 16-38 16z"/><path class="i" d="M24 41v14c10 9 34 9 44 0V41l-22 9z"/><path class="ra" style="stroke-width:4" d="M80 33v27"/>',
-  llave: '<rect class="p" x="20" y="50" width="160" height="42" rx="4"/><g class="i"><circle cx="42" cy="71" r="6"/><circle cx="63" cy="71" r="6"/><circle cx="84" cy="71" r="6"/><circle cx="105" cy="71" r="6"/><circle cx="126" cy="71" r="6"/></g><path class="r" d="M144 62v18"/><circle class="ra" cx="46" cy="25" r="13"/><path class="ra" d="M59 25h82m-14 0v13m-19-13v10"/>',
+  admision: '<rect class="p" x="16" y="10" width="76" height="84" rx="4"/><path class="r" style="stroke-width:6" d="M34 30v12c0 14 9 20 20 20s20-6 20-20V30M54 24v54"/><rect class="p" x="108" y="10" width="76" height="84" rx="4"/><path class="r" d="M146 24v54M122 34h48M134 80h24"/><path class="a" d="M110.500 58L122 34l11.500 24a11.500 8 0 0 1-23 0zM158.500 58L170 34l11.500 24a11.500 8 0 0 1-23 0z"/><path class="c" d="M110.500 58L122 34l11.500 24zM158.500 58L170 34l11.500 24z"/>',
+  homologar: '<rect class="p" x="14" y="12" width="62" height="80" rx="3"/><path class="r" d="M27 30h36M27 46h36M27 62h20"/><path class="r" style="stroke-width:7" d="M89 44h22M89 60h22"/><rect class="p" x="124" y="12" width="62" height="80" rx="3"/><path class="r" d="M137 30h36M137 46h20"/><circle class="a" cx="168" cy="76" r="18"/><path class="r" d="M160 76l6 6 10-12"/>',
   puerta: '<path class="i" d="M98 6h58v92H98z"/><path class="p" d="M156 6l28 9v89l-28-6z"/><circle class="i" cx="164" cy="56" r="3.5"/><path class="ra" d="M18 26c0 28 18 34 42 34h58m-18-18l18 18-18 18"/>',
-  malla: '<g fill="none" stroke="#08214d" stroke-width="2.5"><path d="M35 21h11M75 21h11M115 21h11M155 21h11M35 52h11M75 52h11M115 52h11M155 52h11M35 83h11M75 83l11-31M115 83h11M155 83l11-31"/></g>' + [[V, V, A, P, G], [V, V, A, P, P], [V, G, V, A, P]].map((f, j) => f.map((k, i) => cel(6 + i * 40, 11 + j * 31, k)).join('')).join(''),
+  maximo: '<rect class="p" x="22" y="8" width="156" height="60" rx="4"/><text x="100" y="53" font-size="40">MÁX.</text><rect class="i" x="22" y="78" width="156" height="18" rx="9"/><rect class="a" x="26" y="82" width="148" height="10" rx="5"/>',
+  camino: '<path class="r" stroke-dasharray="1 10" d="M34 82c34 18 40-26 68-24s22 32 46 26"/><circle class="i" cx="30" cy="76" r="11"/><circle class="p" cx="30" cy="76" r="4"/><path class="a" d="M150 6c16 0 28 12 28 27 0 19-28 45-28 45s-28-26-28-45c0-15 12-27 28-27z"/><circle class="p" cx="150" cy="33" r="11"/>',
+  /* Armar tu matrícula */
+  pasos: '<path class="r" d="M36 52h128"/><circle class="p" cx="34" cy="52" r="23"/><circle class="p" cx="98" cy="52" r="23"/><circle class="a" cx="164" cy="52" r="27"/><text x="34" y="64" font-size="32">1</text><text x="98" y="64" font-size="32">2</text><path class="r" style="stroke-width:6" d="M152 53l9 9 16-19"/>',
+  malla: '<path class="c" d="M35 21h11M75 21h11M115 21h11M155 21h11M35 52h11M75 52h11M115 52h11M155 52h11M35 83h11M75 83l11-31M115 83h11M155 83l11-31"/>' + [[V, V, A, P, G], [V, V, A, P, P], [V, G, V, A, P]].map((f, j) => f.map((k, i) => cel(6 + i * 40, 11 + j * 31, k)).join('')).join(''),
   lista: '<rect class="p" x="32" y="5" width="94" height="94" rx="3"/><g class="r"><path d="M46 26l6 6 11-12M46 52l6 6 11-12M46 78l6 6 11-12"/><path d="M76 27h34M76 53h26M76 79h20"/></g><circle class="a" cx="146" cy="60" r="34"/><text x="146" y="74" font-size="40">14</text>',
   masuno: '<g class="p">' + Array.from({ length: 14 }, (_, i) => `<rect x="${8 + (i % 5) * 21}" y="${22 + Math.floor(i / 5) * 21}" width="17" height="17"/>`).join('') + '</g><path class="r" style="stroke-width:7" d="M126 52h20M136 42v20"/><rect class="a" x="158" y="33" width="38" height="38"/><text x="177" y="63" font-size="32">1</text>',
-  minimo: '<g class="p">' + [0, 1, 2, 3].map(i => `<rect x="${16 + (i % 3) * 30}" y="${10 + Math.floor(i / 3) * 30}" width="24" height="24"/>`).join('') + '</g><g fill="none" stroke="#08214d" stroke-width="2.5" stroke-dasharray="5 4">' + [4, 5, 6, 7, 8].map(i => `<rect x="${17 + (i % 3) * 30}" y="${11 + Math.floor(i / 3) * 30}" width="22" height="22"/>`).join('') + '</g><text x="153" y="72" font-size="54">&lt;9</text>',
+  minimo: '<g class="p">' + [0, 1, 2, 3].map(i => `<rect x="${16 + (i % 3) * 30}" y="${10 + Math.floor(i / 3) * 30}" width="24" height="24"/>`).join('') + '</g><g class="c" stroke-dasharray="5 4">' + [4, 5, 6, 7, 8].map(i => `<rect x="${17 + (i % 3) * 30}" y="${11 + Math.floor(i / 3) * 30}" width="22" height="22"/>`).join('') + '</g><text x="153" y="72" font-size="54">&lt;9</text>',
+  /* Pagar y legalizar */
   descuento: '<path class="p" d="M8 52l36-42h148v84H44z"/><circle class="i" cx="42" cy="52" r="7"/><text x="123" y="66" font-size="38">−25 %</text>',
-  impresora: '<path class="p" d="M62 6h76v36H62z"/><path class="i" d="M36 38h128v42H36z"/><circle class="a" cx="150" cy="50" r="5"/><path class="p" d="M54 60h92v40H54z"/><path fill="none" stroke="#08214d" stroke-width="26" stroke-dasharray="4 3 2 4 6 3 2 3" d="M64 80h72"/>',
-  pago: '<rect class="p" x="66" y="8" width="118" height="62" rx="4"/><circle class="r" cx="125" cy="39" r="15"/><rect class="i" x="16" y="30" width="112" height="68" rx="7"/><path class="a" d="M16 44h112v13H16z"/><path class="rp" d="M30 80h30"/><g stroke="#08214d" stroke-width="3" class="a"><ellipse cx="160" cy="90" rx="26" ry="9"/><ellipse cx="160" cy="79" rx="26" ry="9"/><ellipse cx="160" cy="68" rx="26" ry="9"/></g>',
+  impresora: '<path class="p" d="M62 6h76v36H62z"/><path class="i" d="M36 38h128v42H36z"/><circle class="a" cx="150" cy="50" r="5"/><path class="p" d="M54 60h92v40H54z"/><path class="c" style="stroke-width:26" stroke-dasharray="4 3 2 4 6 3 2 3" d="M64 80h72"/>',
+  pago: '<rect class="p" x="66" y="8" width="118" height="62" rx="4"/><circle class="r" cx="125" cy="39" r="15"/><rect class="i" x="16" y="30" width="112" height="68" rx="7"/><path class="a" d="M16 44h112v13H16z"/><path class="rp" d="M30 80h30"/><g class="ac"><ellipse cx="160" cy="90" rx="26" ry="9"/><ellipse cx="160" cy="79" rx="26" ry="9"/><ellipse cx="160" cy="68" rx="26" ry="9"/></g>',
   carne: '<path class="p" d="M92 4h82v94H92z"/><path class="r" d="M138 24h22M138 40h22M138 56h22"/><rect class="i" x="18" y="24" width="106" height="68" rx="6"/><path class="p" d="M30 38h30v40H30z"/><path class="i" d="M45 43a7 7 0 1 1 0 14 7 7 0 0 1 0-14zM33 78c0-20 24-20 24 0z"/><path class="rp" d="M74 46h36M74 60h26"/><circle class="a" cx="150" cy="80" r="17"/><path class="r" d="M142 80l6 6 10-12"/>',
+  carpeta: '<path class="i" d="M34 18h40l9 11h83v62H34z"/><path class="p" d="M50 6h52v58H50z"/><path class="p" d="M96 14h54v50H96z"/><path class="r" d="M62 20h24M62 32h16M110 28h28"/><path class="a" d="M20 44h160l-12 54H32z"/><path class="p" d="M74 62h52v18H74z"/>',
+  devolucion: '<circle class="p" cx="100" cy="54" r="31"/><text x="100" y="69" font-size="42">$</text><path class="ra" d="M62 22A49 44 0 1 0 100 10"/><path class="ra" d="M112 1L98 10l12 12"/>',
+  /* Novedades de tus cursos */
   cuatro: '<g class="p"><rect x="4" y="29" width="44" height="44"/><rect x="53" y="29" width="44" height="44"/><rect x="102" y="29" width="44" height="44"/><rect x="151" y="29" width="44" height="44"/></g><path class="r" d="M14 44h23l-7-7M37 58H14l7 7M64 51h22M75 40v22M118 41v20M130 41v20"/><path class="ra" d="M164 42l18 18M182 42l-18 18"/>',
+  cambio: '<rect class="p" x="14" y="22" width="56" height="60" rx="3"/><rect class="a" x="130" y="22" width="56" height="60" rx="3"/><text x="42" y="65" font-size="36">3</text><text x="158" y="65" font-size="36">3</text><path class="r" d="M80 42h40l-10-10M120 62H80l10 10"/>',
+  sumar: '<g class="p"><rect x="28" y="6" width="112" height="24" rx="3"/><rect x="28" y="38" width="112" height="24" rx="3"/></g><path class="r" d="M40 18h44M40 50h32"/><rect class="c" stroke-dasharray="6 5" x="29" y="71" width="110" height="22" rx="3"/><circle class="a" cx="148" cy="74" r="25"/><path class="r" style="stroke-width:6" d="M148 61v26M135 74h26"/>',
+  pausa: '<circle class="p" cx="60" cy="52" r="42"/><path class="r" style="stroke-width:11" d="M48 35v34M72 35v34"/><path class="ra" d="M120 52h52m-18-18l18 18-18 18"/>',
+  urgencia: '<circle class="p" cx="66" cy="52" r="44"/><path class="r" d="M66 24v29l20 13M66 12v3M106 52h-3M66 92v-3M26 52h3"/><rect class="a" x="120" y="24" width="60" height="60" rx="6"/><path class="r" style="stroke-width:10" d="M150 39v30M135 54h30"/>',
+  retomar: '<path class="p" d="M100 22C82 10 50 8 26 14v74c24-6 56-4 74 10 18-14 50-16 74-10V14c-24-6-56-4-74 8z"/><path class="r" d="M100 22v74M42 34c14-2 28-1 42 4M42 50c14-2 28-1 42 4M42 66c14-2 28-1 42 4"/><path class="a" d="M126 4h26v58l-13-11-13 11z"/>',
+  retirar: '<path class="p" d="M54 6h84v92H54z"/><path class="i" d="M54 6h15v92H54z"/><path class="r" d="M84 26h38M84 42h26"/><circle class="a" cx="142" cy="70" r="27"/><path class="r" style="stroke-width:7" d="M132 60l20 20M152 60l-20 20"/>',
+  /* Corregir tu inscripción */
   anular: '<path class="p" d="M56 6h88v92l-11-8-11 8-11-8-11 8-11-8-11 8-11-8-11 8z"/><path class="r" d="M72 26h56M72 42h56M72 58h34"/><path class="ra" style="stroke-width:11" d="M62 22l76 60M138 22L62 82"/>',
   programa: '<path class="p" d="M10 20h58v68H10z"/><path class="i" d="M10 20h11v68H10z"/><text x="45" y="66" font-size="34">A</text><path class="r" style="stroke-width:6" d="M80 54h36m-13-13l13 13-13 13"/><path class="a" d="M130 20h58v68h-58z"/><path class="i" d="M130 20h11v68h-11z"/><text x="165" y="66" font-size="34">B</text>',
-  datos: '<path class="p" d="M30 6h110v92H30z"/><path class="i" d="M44 20h30v32H44z"/><path class="r" d="M88 26h36M88 42h26M46 68h46M46 82h32"/><g transform="rotate(42 142 66)"><path class="a" d="M134 18h18v58h-18z"/><path class="i" d="M134 76h18l-9 18z"/><path class="i" d="M134 18h18v9h-18z"/></g>'
+  centro: pin(42, 'p') + pin(158, 'a') + '<path class="r" stroke-dasharray="1 10" d="M72 30c16-18 40-18 56 0"/><path class="r" d="M20 94h44M136 94h44"/>',
+  datos: '<path class="p" d="M30 6h110v92H30z"/><path class="i" d="M44 20h30v32H44z"/><path class="r" d="M88 26h36M88 42h26M46 68h46M46 82h32"/><g transform="rotate(42 142 66)"><path class="a" d="M134 18h18v58h-18z"/><path class="i" d="M134 76h18l-9 18z"/><path class="i" d="M134 18h18v9h-18z"/></g>',
+  /* Mientras estudias */
+  laboratorio: '<path class="p" d="M50 8h30v30l30 50a7 7 0 0 1-6 10H26a7 7 0 0 1-6-10l30-50z"/><path class="a" d="M35.500 62h59L110 88a7 7 0 0 1-6 10H26a7 7 0 0 1-6-10z"/><path class="r" d="M44 8h42"/><circle class="p" cx="56" cy="80" r="5"/><circle class="p" cx="74" cy="74" r="4"/><path class="p" d="M134 10h30v70a15 15 0 0 1-30 0z"/><path class="i" d="M134 48h30v32a15 15 0 0 1-30 0z"/><path class="r" d="M128 10h42"/>',
+  social: '<g class="i"><circle cx="50" cy="40" r="15"/><path d="M20 98c0-44 60-44 60 0z"/><circle cx="150" cy="40" r="15"/><path d="M120 98c0-44 60-44 60 0z"/></g><path class="a" d="M100 58L77 34C65 20 84 2 97 15l3 4 3-4c13-13 32 5 20 19z"/>',
+  notas: '<rect class="p" x="26" y="5" width="96" height="94" rx="3"/><path class="r" d="M40 24h30M40 43h30M40 62h30M40 81h22"/><path class="i" d="M82 20h26v9H82zM82 39h18v9H82zM82 58h10v9H82z"/><circle class="a" cx="142" cy="60" r="34"/><text x="142" y="72" font-size="33">4.5</text>',
+  revisar: '<rect class="p" x="32" y="6" width="90" height="92" rx="3"/><path class="r" d="M46 26h60M46 42h32M46 58h24M46 74h30"/><path class="r" style="stroke-width:10" d="M146 74l24 23"/><circle class="a" cx="126" cy="54" r="29"/><circle class="r" cx="126" cy="54" r="29"/><text x="126" y="65" font-size="31">?</text>',
+  suplir: '<rect class="p" x="26" y="5" width="86" height="94" rx="3"/>' + bolitas(45, 26, [1, 4, 11, 14]) + '<circle class="a" cx="142" cy="54" r="36"/><text x="145" y="66" font-size="34">2.ª</text>',
+  habilitar: '<rect class="p" x="8" y="24" width="74" height="56" rx="4"/><text x="45" y="64" font-size="34">2.9</text><path class="r" style="stroke-width:5" d="M90 52h20m-9-9l9 9-9 9"/><rect class="a" x="118" y="24" width="74" height="56" rx="4"/><text x="155" y="64" font-size="34">3.0</text>',
+  estrella: '<rect class="p" x="26" y="5" width="86" height="94" rx="3"/>' + bolitas(45, 26, [2, 5, 8, 15]) + '<path class="a" d="M142 6l13.500 28.500 31.500 4-23 21.500 6 31-28-15-28 15 6-31-23-21.500 31.500-4z"/><text x="142" y="65" font-size="23">4.0</text>',
+  libros: '<path class="i" d="M26 16h24v78H26z"/><path class="p" d="M52 6h20v88H52z"/><path class="a" d="M74 26h28v68H74z"/><path class="p" d="M104 14h18v80h-18z"/><path class="i" d="M128.500 21l21-6 21 73-21 6z"/><path class="rp" d="M34 30h8M34 40h8"/><path class="r" d="M58 22h8M58 32h8M84 42h8M110 30h6M14 98h172"/>',
+  /* Apoyos */
+  dialogo: '<path class="p" d="M16 8h96v52H60L42 76V60H16z"/><path class="r" d="M32 26h64M32 42h40"/><path class="a" d="M88 46h96v42h-20v14l-16-14H88z"/><path class="r" d="M104 61h64M104 74h36"/>',
+  corazon: '<path class="p" d="M100 100L42 44C14 14 60-16 92 14l8 9 8-9c32-30 78 0 50 30z"/><path class="ra" d="M26 54h42l12-22 18 44 14-32 8 10h52"/>',
+  monitor: '<rect class="p" x="72" y="6" width="112" height="68" rx="3"/><path class="r" d="M90 26h64M90 42h44M110 74l-8 24M146 74l8 24"/><circle class="i" cx="38" cy="34" r="15"/><path class="i" d="M10 98c0-46 56-46 56 0z"/><path class="ra" d="M54 68l34-14"/>',
+  subsidio: '<rect class="i" x="40" y="2" width="62" height="100" rx="9"/><path class="p" d="M47 14h48v72H47z"/><path class="r" d="M58 30h26M58 44h16"/><circle class="a" cx="130" cy="50" r="33"/><text x="130" y="66" font-size="44">$</text>',
+  escudo: '<path class="p" d="M100 2l50 16v32c0 30-22 45-50 53-28-8-50-23-50-53V18z"/><path class="ra" style="stroke-width:13" d="M100 32v40M80 52h40"/>',
+  avion: '<circle class="p" cx="74" cy="54" r="45"/><path class="c" d="M29 54h90M36 32h76M36 76h76M74 9c-28 26-28 64 0 90M74 9c28 26 28 64 0 90"/><path class="a" d="M194 6l-74 30 27 12 12 28z"/><path class="c" d="M194 6l-47 42"/>',
+  medalla: '<path class="i" d="M58 2h28l24 44H82zM142 2h-28L90 46h28z"/><circle class="a" cx="100" cy="66" r="36"/><circle class="p" cx="100" cy="66" r="27"/><text x="100" y="77" font-size="29">4.8</text>',
+  megafono: '<path class="p" d="M30 36h38l66-32v90L68 62H30z"/><path class="i" d="M30 36h18v26H30zM56 64h20l9 34H65z"/><path class="ra" d="M150 30l22-14M154 49h28M150 68l22 14"/>',
+  /* Certificados y grado */
+  certificado: '<rect class="p" x="30" y="6" width="140" height="82" rx="3"/><path class="r" d="M48 26h76M48 42h60M48 58h40"/><path class="i" d="M128 66h26v38l-13-10-13 10z"/><circle class="a" cx="141" cy="60" r="21"/><path class="r" d="M132 60l6 6 11-12"/>',
+  saber: '<rect class="p" x="34" y="4" width="96" height="96" rx="3"/><path class="r" d="M50 20h38"/>' + bolitas(56, 38, [1, 6, 8, 15]) + '<g transform="rotate(42 142 62)"><path class="a" d="M133 8h19v62h-19z"/><path class="i" d="M133 70h19l-9.500 19zM133 8h19v9h-19z"/></g>',
+  caminos: '<path class="i" d="M94 2h12v100H94z"/><path class="p" d="M26 12h98l16 15-16 15H26z"/><path class="a" d="M174 48H76L60 63l16 15h98z"/><path class="r" d="M42 27h56M98 63h58"/>',
+  proyecto: '<path class="p" d="M50 4h90v96H50z"/><path class="i" d="M50 4h16v96H50z"/><path class="r" d="M82 24h42M82 40h42M82 56h20"/><circle class="a" cx="142" cy="72" r="26"/><path class="r" style="stroke-width:6" d="M142 86V60m-11 10l11-11 11 11"/>',
+  reloj: '<path class="p" d="M68 8h64v16c0 15-22 20-22 28s22 13 22 28v16H68V80c0-15 22-20 22-28S68 39 68 24z"/><path class="a" d="M77 28h46c-3 9-17 13-21 21h-4c-4-8-18-12-21-21zM74 92c0-16 18-14 26-24 8 10 26 8 26 24z"/><path class="r" style="stroke-width:7" d="M60 7h80M60 97h80"/>',
+  birrete: '<path class="i" d="M50 56v22c22 19 78 19 100 0V56l-50 20z"/><path class="i" d="M100 8l86 34-86 34-86-34z"/><path class="rp" style="stroke-width:3" d="M100 42l68 8"/><path class="ra" style="stroke-width:5" d="M168 50v32"/><circle class="a" cx="168" cy="89" r="8"/>',
+  titulo: '<rect class="p" x="26" y="6" width="112" height="76" rx="3"/><path class="r" d="M44 26h76M44 42h46"/><circle class="i" cx="54" cy="64" r="8"/><path class="ra" d="M156 20v48m-16-16l16 16 16-16"/><path class="r" d="M126 80v16h60V80"/>'
 };
 const $ = i => document.getElementById(i);
-const limpio = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/<[^>]+>/g, ' ').toLowerCase();
 const play = '<svg viewBox="0 0 12 13" aria-hidden="true"><path d="M1 0l11 6.500-11 6.500z"/></svg>';
+const enLinea = window.top === window.self && location.protocol !== 'file:';
 
 /* ── Estantería ── */
-$('estanteria').innerHTML = ESTANTES.map(([id, nombre]) => `<section class="estante ${id}" id="${id}"><h2>${nombre}</h2><div class="fila">` +
-  TRAMITES.filter(t => t.estante === id).map(t => `<a class="caja" href="#${t.id}" data-id="${t.id}"><div class="tapa"></div><div class="cuerpo"><svg viewBox="0 0 200 104" aria-hidden="true">${DIBUJOS[t.dibujo] || DIBUJOS.lista}</svg><div class="dura">${play}<span>${t.videos[0].dura}</span></div><div class="rotulo"><h3>${t.titulo}</h3><p>${t.detalle}</p></div></div></a>`).join('') + '</div></section>').join('');
-$('zonas').innerHTML = ZONAS.map(([z, c]) => `<li><span>${z}</span><a href="mailto:${c}">${c}</a></li>`).join('');
-
-/* ── Etiqueta del periodo: se cambia sola cuando cierra la matrícula ── */
-const cierre = new Date(PERIODO.cierre), zona = { timeZone: 'America/Bogota' };
-const dia = cierre.toLocaleDateString('es-CO', { ...zona, day: 'numeric', month: 'long' });
-const hora = cierre.toLocaleTimeString('es-CO', { ...zona, hour: 'numeric', minute: '2-digit' });
-const ver = `<a href="${PERIODO.calendario}">Ver el calendario académico</a>`;
-$('periodo').innerHTML = Date.now() < cierre
-  ? `Matrícula ${PERIODO.nombre}<b>Hasta el ${dia}</b>${hora}, hora de Colombia<br>${ver}`
-  : `Matrícula ${PERIODO.nombre}<b>Cerró el ${dia}</b>Mira cuándo abre la siguiente<br>${ver}`;
-
-/* ── Buscador: primero en títulos y palabras clave; si no hay nada, en los pasos ── */
-const corto = new Map(TRAMITES.map(t => [t.id, limpio([t.titulo, t.detalle, t.buscar].join(' '))]));
-const largo = new Map(TRAMITES.map(t => [t.id, limpio([t.titulo, t.lleva, JSON.stringify(t.pasos), JSON.stringify(t.ojo || '')].join(' '))]));
-const filtrar = () => {
-  const palabras = limpio($('q').value).split(/\s+/).filter(Boolean);
-  const hallar = m => TRAMITES.filter(t => palabras.every(p => m.get(t.id).includes(p))).map(t => t.id);
-  let ids = hallar(corto);
-  if (!ids.length) ids = hallar(largo);
-  document.querySelectorAll('.caja').forEach(c => { c.hidden = !ids.includes(c.dataset.id); });
-  document.querySelectorAll('.estante').forEach(e => { e.hidden = !e.querySelector('.caja:not([hidden])'); });
-  $('nada').hidden = ids.length > 0;
+const caja = t => {
+  const v = t.videos?.[0];
+  const marca = v ? `<div class="dura">${play}<span>${v.dura || 'Video'}</span></div>` : `<div class="dura quieta">${t.marca || 'Paso a paso'}</div>`;
+  return `<a class="caja" href="#${t.id}" data-id="${t.id}"><div class="tapa"></div><div class="cuerpo"><svg viewBox="0 0 200 104" aria-hidden="true">${DIBUJOS[t.dibujo] || DIBUJOS.lista}</svg>${marca}<div class="rotulo"><h3>${t.titulo}</h3><p>${t.detalle}</p></div></div></a>`;
 };
+$('estanteria').innerHTML = ESTANTES.map(([id, nombre]) => `<section class="estante ${id}" id="${id}"><h2>${nombre}</h2><div class="fila">${TRAMITES.filter(t => t.estante === id).map(caja).join('')}</div></section>`).join('');
+$('q-t').textContent = `Busca entre ${TRAMITES.length} trámites`;
+
+/* Huecos vacíos para que la última tabla llegue hasta el borde: 4 columnas en computador, 2 en celular */
+const acomodar = () => document.querySelectorAll('.fila').forEach(f => {
+  f.querySelectorAll('.hueco').forEach(h => h.remove());
+  const n = f.querySelectorAll('.caja:not([hidden])').length;
+  for (let i = 0; i < (4 - n % 4) % 4; i++) f.insertAdjacentHTML('beforeend', `<div class="hueco${i < n % 2 ? '' : ' ancha'}"></div>`);
+});
+acomodar();
+
+/* ── Directorio ── */
+const correo = c => `<a href="mailto:${c}">${c}</a>`;
+$('zonas').innerHTML = ZONAS.map(([z, r, c]) => `<tr><th scope="row">${z}</th><td data-de="Registro y Control">${correo(r)}</td><td data-de="Consejería">${c ? correo(c) : ''}</td></tr>`).join('');
+const personas = l => l.map(([area, quien, c]) => `<li><b>${area}</b>${quien ? `<span>${quien}</span>` : ''}${correo(c)}</li>`).join('');
+$('lideres').innerHTML = personas(LIDERES);
+$('soporte').innerHTML = personas(SOPORTE);
+
+/* ── Menú de secciones: marca la que se está viendo ── */
+const indice = $('indice');
+indice.innerHTML = [...ESTANTES.map(([id, , corto]) => [id, corto]), ['correos', 'Correos']].map(([id, n]) => `<a href="#${id}">${n}</a>`).join('');
+let vista = null;
+const marcar = () => {
+  let a = null;
+  for (const x of indice.children) { const s = $(x.hash.slice(1)); if (!s.hidden && s.getBoundingClientRect().top < innerHeight * .4) a = x; }
+  if (a === vista) return;
+  vista?.removeAttribute('aria-current');
+  a?.setAttribute('aria-current', 'true');
+  vista = a;
+  if (a) indice.scrollTo({ left: a.offsetLeft - (indice.clientWidth - a.offsetWidth) / 2 });
+};
+addEventListener('scroll', marcar, { passive: true });
+addEventListener('resize', marcar);
+
+/* ── Etiqueta del periodo: pasa sola al siguiente cuando cierra la matrícula ── */
+const zona = { timeZone: 'America/Bogota' };
+const dia = d => new Date(d).toLocaleDateString('es-CO', { ...zona, day: 'numeric', month: 'long' });
+const hora = d => new Date(d).toLocaleTimeString('es-CO', { ...zona, hour: 'numeric', minute: '2-digit' });
+const periodo = PERIODOS.find(p => Date.parse(p.cierre) > Date.now());
+$('periodo').innerHTML = (!periodo ? 'Matrículas<b>Consulta las fechas nuevas</b>en el calendario de la UNAD'
+  : Date.parse(periodo.abre) > Date.now() ? `Matrícula ${periodo.nombre}<b>Abre el ${dia(periodo.abre)}</b>y cierra el ${dia(periodo.cierre)}`
+  : `Matrícula ${periodo.nombre}<b>Hasta el ${dia(periodo.cierre)}</b>${hora(periodo.cierre)}, hora de Colombia`) + '<br><a href="#calendario">Ver las fechas de cada periodo</a>';
+
+/* ── Buscador: no le importan las tildes, las palabras de relleno ni las terminaciones ──
+   Primero mira títulos y palabras clave; si no hay nada, los pasos; y si tampoco, lo más parecido. */
+const RELLENO = new Set('a al como con cual cuando de del donde el en es esta este hacer hago hacen la las le lo los me mi mis necesito no o para pero por puedo que quien quiero se ser si sin son su sus tengo tu un una y ya'.split(' '));
+const limpio = s => ' ' + s.replace(/<[^>]+>/g, ' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9.\-]+/g, ' ');
+const PISTAS = { cuesta: 'cuanto cuesta costo precio valor pagar', lleva: 'documentos papeles requisitos', fechas: 'fecha cuando plazo', tarda: 'cuanto tarda demora' };
+const fichero = new Map(TRAMITES.map(t => [t.id, {
+  titulo: limpio(t.titulo),
+  corto: limpio([t.titulo, t.detalle, t.buscar, ...Object.keys(PISTAS).filter(k => t[k]).map(k => PISTAS[k])].join(' ')) + ' ',
+  largo: limpio(JSON.stringify([t.pasos, t.lleva, t.ojo, t.cuesta, t.fechas, t.fichas]).replace(/\\n/g, ' '))
+}]));
+const buscar = q => {
+  const todas = limpio(q).split(' ').filter(p => /[a-z0-9]/.test(p)), utiles = todas.filter(p => !RELLENO.has(p));
+  const palabras = (utiles.length ? utiles : todas).map(p => [` ${p} `, ' ' + (p.length > 5 && !/\d/.test(p) ? p.slice(0, Math.max(5, p.length - 2)) : p)]);
+  const notas = TRAMITES.map(t => {
+    const f = fichero.get(t.id), notas = palabras.map(([entera, raiz]) => (f.titulo.includes(raiz) ? 6 : f.corto.includes(raiz) ? 3 : f.largo.includes(raiz) ? 1 : 0) + (f.corto.includes(entera) ? 2 : 0));
+    return { id: t.id, corto: notas.every(n => n > 2), hay: notas.filter(Boolean).length, total: notas.reduce((a, b) => a + b, 0) };
+  }).sort((a, b) => b.total - a.total);
+  const mejor = Math.max(...notas.map(n => n.hay));
+  return notas.some(n => n.corto) ? notas.filter(n => n.corto) : notas.filter(n => mejor && n.hay === mejor);
+};
+let hallados = [];
+const filtrar = () => {
+  const q = /[a-z0-9]/.test(limpio($('q').value)), n = (hallados = q ? buscar($('q').value).map(h => h.id) : []).length;
+  document.querySelectorAll('.caja').forEach(c => { c.hidden = q && !hallados.includes(c.dataset.id); });
+  document.querySelectorAll('.estante').forEach(e => { e.hidden = !e.querySelector('.caja:not([hidden])'); });
+  $('nada').hidden = !q || n > 0;
+  $('cuantas').textContent = !n ? '' : n === 1 ? 'Hay 1 cajita' : `Hay ${n} cajitas`;
+  document.body.classList.toggle('buscando', q);
+  acomodar();
+  marcar();
+};
+const borrar = () => { $('q').value = ''; filtrar(); };
 $('q').addEventListener('input', filtrar);
-$('q').addEventListener('keydown', e => { if (e.key === 'Enter' && $('q').value.trim()) document.querySelector('.caja:not([hidden])')?.click(); });
-$('borrar').addEventListener('click', () => { $('q').value = ''; filtrar(); $('q').focus(); });
+/* Enter abre la cajita si solo hay una; si hay varias, salta a la que más se parece */
+$('q').addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || !hallados.length) return;
+  const c = document.querySelector(`.caja[data-id="${hallados[0]}"]`);
+  if (hallados.length === 1) c.click(); else c.focus();
+});
+$('borrar').addEventListener('click', () => { borrar(); $('q').focus(); });
+indice.addEventListener('click', e => { if (e.target.closest('a')) borrar(); });
 
 /* ── Video ── */
 const dlg = $('dlg');
-let actual = null, ultimo = null;
+let abierta = null, actual = null, ultimo = null;
 const idYoutube = u => (u.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/) || [])[1];
 const sinVideo = (v, porque) => {
   $('pantalla').innerHTML = `<div class="aviso"><p>${porque}</p><a href="${v.video}" target="_blank" rel="noopener">Ver el video${idYoutube(v.video) ? ' en YouTube' : ''}</a></div>`;
@@ -670,7 +1923,7 @@ const sinVideo = (v, porque) => {
 const ponerVideo = v => {
   actual = v;
   const yt = idYoutube(v.video), drive = (v.video.match(/drive\.google\.com\/file\/d\/([\w-]+)/) || [])[1];
-  document.querySelectorAll('#cintas button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v.video));
+  document.querySelectorAll('#cintas button').forEach((b, i) => b.setAttribute('aria-pressed', abierta.videos[i] === v));
   $('credito').innerHTML = [v.de && `Video: ${v.de}.`, yt && `<a href="${v.video}" target="_blank" rel="noopener">Abrir en YouTube</a>`].filter(Boolean).join(' ');
   if (yt && location.protocol === 'file:') return sinVideo(v, 'YouTube no reproduce videos en un archivo abierto desde el computador. Cuando la página esté en internet, el video se verá aquí mismo.');
   const src = yt ? `https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0&hl=es&playsinline=1` : drive ? `https://drive.google.com/file/d/${drive}/preview` : '';
@@ -684,42 +1937,90 @@ document.addEventListener('securitypolicyviolation', e => {
 });
 
 /* ── Abrir y cerrar la cajita. La dirección #id abre cada una directamente ── */
-const lista = p => `<ol>${p.map(x => `<li><div>${x}</div></li>`).join('')}</ol>`;
+const DATOS = [['lleva', 'Ten a la mano'], ['cuesta', 'Cuánto cuesta'], ['fechas', 'Fechas'], ['creditos', 'Cuántos créditos puedes matricular'], ['tarda', 'Cuánto tarda']];
+const puntos = l => `<ul>${l.map(x => `<li>${x}</li>`).join('')}</ul>`;
+const cuadro = ([cab, ...filas]) => `<table><thead><tr>${cab.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${filas.map(([a, ...r]) => `<tr><th scope="row">${a}</th>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const valor = d => !Array.isArray(d) ? d : Array.isArray(d[0]) ? cuadro(d) : puntos(d);
+const junto = h => h.replace(/(\d) (%|a\. m\.|p\. m\.)/g, '$1&nbsp;$2');
 const abrir = t => {
-  const datos = [['Ten a la mano', t.lleva], ['Cuántos créditos puedes matricular', t.creditos], ['Cuánto tarda la respuesta', t.tarda]].filter(d => d[1]).map(([n, d]) => `<div><dt>${n}</dt><dd>${d}</dd></div>`).join('');
-  dlg.className = t.estante;
+  abierta = t;
+  const datos = DATOS.filter(([k]) => t[k]).map(([k, n]) => `<div><dt>${n}</dt><dd>${valor(t[k])}</dd></div>`).join('');
+  dlg.className = t.estante + (t.videos || t.imagen ? '' : ' sinvideo');
   $('dlg-t').textContent = t.titulo;
   $('dlg-d').textContent = t.detalle;
-  $('cintas').innerHTML = t.videos.length > 1 ? t.videos.map(v => `<button type="button" data-v="${v.video}">${v.titulo} (${v.dura})</button>`).join('') : '';
-  $('pasos').innerHTML = Object.entries(t.pasos).map(([si, p]) => `<h3>${si || 'Paso a paso'}</h3>${lista(p)}`).join('') +
+  $('pantalla').innerHTML = $('credito').innerHTML = '';
+  $('cintas').innerHTML = t.videos?.length > 1 ? t.videos.map(v => `<button type="button">${v.titulo}${v.dura ? ` (${v.dura})` : ''}</button>`).join('') : '';
+  $('pasos').innerHTML = junto(Object.entries(t.pasos || {}).map(([si, p]) => `<h3>${si || 'Paso a paso'}</h3><ol>${p.map(x => `<li><div>${x}</div></li>`).join('')}</ol>`).join('') +
+    (t.fichas ? `<div class="fichas">${t.fichas.map(([n, f]) => `<section><h3>${n}</h3><dl>${f.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></section>`).join('')}</div>` : '') +
     (datos ? `<dl class="datos">${datos}</dl>` : '') +
-    `<div class="enlaces">${t.enlaces.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}</div>`;
-  $('ojo').innerHTML = (t.ojo ? `<h3>${t.tituloOjo || 'Ten en cuenta'}</h3><ul>${t.ojo.map(o => `<li>${o}</li>`).join('')}</ul>` : '') +
-    (window.top === window.self && location.protocol !== 'file:' ? '<button class="copiar" type="button">Copiar el enlace de esta cajita</button>' : '');
-  ponerVideo(t.videos[0]);
+    `<div class="enlaces">${t.enlaces.map(([n, u]) => `<a href="${u}"${u.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener"'}>${n}</a>`).join('')}</div>`);
+  $('ojo').innerHTML = junto(t.ojo ? `<h3>${t.tituloOjo || 'Ten en cuenta'}</h3>${puntos(t.ojo)}` : '') +
+    `<div class="copiar"><button type="button" id="copiar-pasos">Copiar ${t.pasos ? 'los pasos' : 'la información'}</button>${enLinea ? '<button type="button" id="copiar-enlace">Copiar el enlace</button>' : ''}</div>`;
+  if (t.imagen) {
+    const i = t.imagen;
+    $('pantalla').innerHTML = `<a href="${i.src}" target="_blank" rel="noopener"><img src="${i.src}" width="${i.ancho}" height="${i.alto}" alt="${i.alt}"></a>`;
+    $('credito').textContent = i.pie;
+  } else if (t.videos) ponerVideo(t.videos[0]);
   if (!dlg.open) dlg.showModal();
   dlg.scrollTop = 0;
+  $('dlg-t').focus({ preventScroll: true });
 };
 const ruta = () => {
   const id = decodeURIComponent(location.hash.slice(1)), t = TRAMITES.find(x => x.id === id);
   if (t) abrir(t);
-  else if (dlg.open) { dlg.close(); $(id)?.scrollIntoView(); }
+  else if (dlg.open) { ultimo = null; dlg.close(); $(id)?.scrollIntoView(); }
 };
 dlg.addEventListener('close', () => {
   $('pantalla').innerHTML = ''; actual = null;
-  if (TRAMITES.some(t => '#' + t.id === location.hash)) { const y = scrollY; try { history.replaceState(null, '', location.pathname + location.search); } catch { location.hash = 'todas'; } scrollTo({ top: y, behavior: 'instant' }); }
+  if (TRAMITES.some(t => '#' + t.id === location.hash)) {
+    const y = scrollY;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch { location.hash = 'todas'; }
+    scrollTo({ top: y, behavior: 'instant' });
+  }
   ultimo?.focus({ preventScroll: true });
 });
 $('cerrar').addEventListener('click', () => dlg.close());
+
+/* ── Copiar: los pasos como mensaje para enviar por correo o WhatsApp, o solo el enlace ── */
+const plano = h => {
+  const d = new DOMParser().parseFromString(h.replace(/<br>/g, ' '), 'text/html').body;
+  d.querySelectorAll('a[href^="http"]').forEach(a => a.append(` (${a.href})`));
+  d.querySelectorAll('.colores span').forEach(s => s.append(s.nextElementSibling ? '; ' : '.'));
+  d.querySelectorAll('.colores').forEach(s => s.prepend(' '));
+  return d.textContent.replace(/\s+/g, ' ').trim();
+};
+const guiones = l => l.map(x => '- ' + plano(Array.isArray(x) ? x.join(', ') : x)).join('\n');
+const mensaje = t => [
+  t.titulo.toUpperCase(),
+  ...Object.entries(t.pasos || {}).map(([si, p]) => (si ? si + ':\n' : '') + p.map((x, i) => `${i + 1}. ${plano(x)}`).join('\n')),
+  ...(t.fichas || []).map(([n, f]) => n + ':\n' + f.map(([a, b]) => `- ${a}: ${plano(b)}`).join('\n')),
+  ...DATOS.filter(([k]) => t[k]).map(([k, n]) => Array.isArray(t[k]) ? `${n}:\n${guiones(t[k])}` : `${n}: ${plano(t[k])}`),
+  t.ojo && `${t.tituloOjo || 'Ten en cuenta'}:\n${guiones(t.ojo)}`,
+  t.videos && t.videos.map(v => `Video, ${v.titulo.toLowerCase()}: ${v.video}`).join('\n'),
+  t.enlaces.map(([n, u]) => `${n}: ${u.replace('mailto:', '')}`).join('\n'),
+  enLinea && `Esta cajita: ${location.href}`
+].filter(Boolean).join('\n\n');
+const copiar = async (boton, texto) => {
+  let listo = true;
+  try { await navigator.clipboard.writeText(texto); } catch {
+    const a = document.createElement('textarea');
+    a.value = texto; dlg.append(a); a.select(); listo = document.execCommand('copy'); a.remove(); boton.focus({ preventScroll: true });
+  }
+  const antes = boton.dataset.antes ||= boton.textContent;
+  boton.textContent = listo ? 'Copiado' : 'No se pudo copiar';
+  setTimeout(() => { boton.textContent = antes; }, 2500);
+};
 dlg.addEventListener('click', e => {
   if (e.target === dlg) return dlg.close();
-  const cinta = e.target.closest('#cintas button'), copiar = e.target.closest('.copiar');
-  if (cinta) ponerVideo(TRAMITES.flatMap(t => t.videos).find(v => v.video === cinta.dataset.v));
-  if (copiar) navigator.clipboard?.writeText(location.href).then(() => { copiar.textContent = 'Enlace copiado'; }, () => { copiar.textContent = location.href; });
+  const b = e.target.closest('button');
+  if (b?.parentElement === $('cintas')) ponerVideo(abierta.videos[[...$('cintas').children].indexOf(b)]);
+  if (b?.id === 'copiar-pasos') copiar(b, mensaje(abierta));
+  if (b?.id === 'copiar-enlace') copiar(b, location.href);
 });
-$('estanteria').addEventListener('click', e => { ultimo = e.target.closest('.caja') || ultimo; });
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && !dlg.contains(a)) ultimo = a; });
 addEventListener('hashchange', ruta);
 ruta();
+marcar();
 }
 </script>
 </body>
