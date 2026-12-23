@@ -133,8 +133,8 @@ button{font:700 16px Archivo,"Segoe UI",Arial,sans-serif;min-height:44px;padding
   <p>Escribe desde tu correo institucional y pon siempre tu nombre completo, documento, programa y centro.</p>
   <div class="grupos">
     <div><h3>CEAD Yopal</h3><p><span id="direccion"></span>. <a href="https://directorio.unad.edu.co/zona-amazonia-orinoquia/yopal">Ver el directorio completo del centro</a>.</p><ul id="yopal"></ul>
-      <h3>Horarios en Yopal</h3><ul class="doble" id="horarios"></ul></div>
-    <div><h3>WhatsApp y teléfono</h3><a class="wa" href="https://wa.me/573232641617">323 264 1617</a><p>Lunes a viernes de 7:00&nbsp;a.&nbsp;m. a 7:00&nbsp;p.&nbsp;m. y sábados de 8:00&nbsp;a.&nbsp;m. a 2:00&nbsp;p.&nbsp;m. Para llamar a alguien de esta lista, marca ese número y la extensión.</p>
+      <h3>Horario en Yopal</h3><ul id="horarios"></ul></div>
+    <div><h3>WhatsApp y teléfono</h3><a class="wa" href="https://wa.me/573232641617">323 264 1617</a><p>Lunes a viernes de 8:00&nbsp;a.&nbsp;m. a 12:00&nbsp;m. y de 2:00 a 6:00&nbsp;p.&nbsp;m. Sábados de 8:00&nbsp;a.&nbsp;m. a 12:00&nbsp;m. Para llamar a alguien de esta lista, marca ese número y la extensión.</p>
       <h3>Soporte y otros correos</h3><p>Adjunta siempre una captura de pantalla del error.</p><ul id="soporte"></ul></div>
     <div id="lideres"><h3>Líderes de escuela en la zona</h3><p>Reingreso, cambio de programa, créditos mínimos y opción de grado.</p><ul class="doble" id="escuelas"></ul>
       <h3>Zona Amazonía Orinoquía</h3><p>Atienden a todos los centros de la zona, también a Yopal.</p><ul class="doble" id="zona"></ul></div>
@@ -502,7 +502,7 @@ const CORREO = {
 };
 
 const DIRECCION = 'Carrera 15 # 14-65, barrio La Corocora';
-const HORARIO = 'lunes a viernes de 8:00 a. m. a 12:00 m. y de 2:00 a 6:00 p. m. Sábados de 8:00 a. m. a 12:00 m.'; /* Registro y Control */
+const HORARIO = 'lunes a viernes de 8:00 a. m. a 12:00 m. y de 2:00 a 6:00 p. m. Sábados de 8:00 a. m. a 12:00 m.'; /* atención general del centro */
 
 /* ── ENLACES de la UNAD que se repiten. Si la universidad cambia uno, se corrige solo aquí ── */
 /* ── CONTACTOS DE LA SECCIÓN "¿A QUIÉN LE ESCRIBO?" ── Salen del directorio de la UNAD. */
@@ -513,8 +513,7 @@ const YOPAL = [
 ];
 
 const HORARIOS = [
-  ['Registro y Control', 'Lunes a viernes de 8:00 a. m. a 12:00 m. y de 2:00 a 6:00 p. m. Sábados de 8:00 a. m. a 12:00 m.'],
-  ['Docentes', 'Lunes a viernes de 2:00 a 8:00 p. m. Sábados de 8:00 a. m. a 12:00 m. y de 1:00 a 5:00 p. m.']
+  ['Atención general', 'Lunes a viernes de 8:00 a. m. a 12:00 m. y de 2:00 a 6:00 p. m. Sábados de 8:00 a. m. a 12:00 m.']
 ];
 
 const ZONA = [
@@ -1521,7 +1520,7 @@ const TRAMITES = [
       'Soporte de los descuentos, si te aplicaron alguno',
       'Diploma y acta del SENA, si entras por ese convenio'
     ],
-    fechas: `Horario de Registro y Control: ${HORARIO}`,
+    fechas: `Horario de atención: ${HORARIO}`,
     ojo: [
       'Son en físico: el centro de Yopal no recibe documentos digitales.',
       'Mientras falten papeles quedas matriculado en cursos libres, no en el programa.',
@@ -2958,7 +2957,7 @@ const TRAMITES = [
       'Soporte de los descuentos, si te aplicaron alguno',
       'Para doctorado, también diploma y acta de maestría'
     ],
-    fechas: `Horario de Registro y Control: ${HORARIO}`,
+    fechas: `Horario de atención: ${HORARIO}`,
     ojo: [
       'Son en físico: el centro de Yopal no recibe documentos digitales.',
       'Se hace una sola vez, con la primera matrícula del posgrado.',
