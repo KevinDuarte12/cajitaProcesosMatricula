@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>La cajita del estudiante UNAD – CEAD Yopal</title>
-<meta name="description" content="Los trámites del estudiante de pregrado de la UNAD en el CEAD Yopal y la Zona Amazonía Orinoquía: matrícula, pagos, novedades, laboratorios, prácticas, habilitaciones, certificados y grados, con pasos, contactos, enlaces y videos.">
+<meta name="description" content="Los trámites del estudiante de pregrado y posgrado de la UNAD en el CEAD Yopal y la Zona Amazonía Orinoquía: matrícula, pagos, novedades, laboratorios, prácticas, habilitaciones, certificados y grados, con pasos, contactos, enlaces y videos.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath fill='%23f58634' d='M1 5h26v6H1z'/%3E%3Cpath fill='%23fdb913' d='M3 11h22v14H3z'/%3E%3Cpath fill='%23fff' d='M9 15h10v5H9z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,7 +18,7 @@
   --franja:light-dark(#fdb913,#003a57);--sobrefranja:light-dark(#002b42,#fff);--pie:#00202f;--noche:#001723;--nota:light-dark(#fff3d3,#0d4260);--marca1:#f58634;--marca2:#fdb913}
 /* Cada estante: c = caja, s = lado en sombra, a = acento del dibujo, p = papel del dibujo */
 .base,.cursos,.grado{--c:#fdb913;--s:#dd9600;--a:#ef6a1f;--p:#fff}
-.entrar,.cambiar{--c:#8fd3ec;--s:#5fb2d1;--a:#f58634;--p:#fff}
+.entrar,.cambiar,.posgrado{--c:#8fd3ec;--s:#5fb2d1;--a:#f58634;--p:#fff}
 .armar,.estudiar{--c:#f58634;--s:#d4661a;--a:#ffe08a;--p:#fff}
 .pagar,.apoyos{--c:#eef6fa;--s:#c0d6e1;--a:#f58634;--p:#b4dcee}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -66,7 +66,7 @@ h1{font-size:clamp(32px,4.4vw,52px)}
   <div class="saludo">
     <div>
       <h1>¿Qué trámite necesitas?</h1>
-      <p>Abre la cajita: adentro están los pasos, el enlace para hacerlo y, cuando lo hay, el video. Para estudiantes de pregrado del CEAD Yopal y para los docentes que los orientan.</p>
+      <p>Abre la cajita: adentro están los pasos, el enlace para hacerlo y, cuando lo hay, el video. Para estudiantes de pregrado y posgrado del CEAD Yopal, y para los docentes que los orientan.</p>
       <label class="buscar" for="q"><span id="q-t">Busca el trámite</span><input id="q" type="search" placeholder="habilitar, recibo, laboratorio, grados…" autocomplete="off" enterkeyhint="search"></label>
       <p class="cuantas" id="cuantas" role="status"></p>
     </div>
@@ -146,7 +146,7 @@ button{font:700 16px Archivo,"Segoe UI",Arial,sans-serif;min-height:44px;padding
 </div></section>
 <footer class="pie"><div class="ancho">
   <p>Guía de consulta. No es la página oficial de la UNAD: los trámites se hacen en <a href="https://www.unad.edu.co">unad.edu.co</a> y en el Campus Virtual, y las fechas, costos y formatos vigentes son los que publique la universidad.</p>
-  <p>Los pasos salen de los videos de la lista <a href="https://www.youtube.com/playlist?list=PLnYwAuuEvka-6iYTdhhv4nPZTv-oTU_qt">UNAD Te Orienta: Trámites y Servicios</a>, de los mensajes de la Monitoría de Acompañamiento Estudiantil 2026, de las <a href="https://sai.unad.edu.co/preguntas-frecuentes/procesos-academicos">preguntas frecuentes del SAI</a> y de los procedimientos <a href="https://sig.unad.edu.co/documentos/sgc/procedimientos/P-7-2.pdf">P-7-2 Inscripción y matrícula</a>, <a href="https://sig.unad.edu.co/documentos/sgc/procedimientos/P-7-3.pdf">P-7-3 Homologaciones</a>, <a href="https://sig.unad.edu.co/documentos/sgc/procedimientos/P-7-4.pdf">P-7-4 Permanencia</a>, <a href="https://sig.unad.edu.co/documentos/sgc/procedimientos/P-7-5.pdf">P-7-5 Suficiencia</a> y <a href="https://sig.unad.edu.co/documentos/sgc/procedimientos/P-7-9.pdf">P-7-9 Opciones de grado</a>. Revisado el 22 de diciembre de 2026.</p>
+  <p>Los pasos salen de los videos de la lista <a href="https://www.youtube.com/playlist?list=PLnYwAuuEvka-6iYTdhhv4nPZTv-oTU_qt">UNAD Te Orienta: Trámites y Servicios</a>, de los mensajes de la Monitoría de Acompañamiento Estudiantil 2026, de las <a href="https://sai.unad.edu.co/preguntas-frecuentes/procesos-academicos">preguntas frecuentes del SAI</a> y de los procedimientos <a href="https://sig.unad.edu.co/documentos/sgc/procedimientos/P-7-1.pdf">P-7-1 Grados</a>, <a href="https://sig.unad.edu.co/documentos/sgc/procedimientos/P-7-2.pdf">P-7-2 Inscripción y matrícula</a>, <a href="https://sig.unad.edu.co/documentos/sgc/procedimientos/P-7-3.pdf">P-7-3 Homologaciones</a>, <a href="https://sig.unad.edu.co/documentos/sgc/procedimientos/P-7-4.pdf">P-7-4 Permanencia</a>, <a href="https://sig.unad.edu.co/documentos/sgc/procedimientos/P-7-5.pdf">P-7-5 Suficiencia</a> y <a href="https://sig.unad.edu.co/documentos/sgc/procedimientos/P-7-9.pdf">P-7-9 Opciones de grado</a>. Revisado el 23 de diciembre de 2026.</p>
 </div></footer>
 
 <style>
@@ -228,7 +228,7 @@ dialog::backdrop{background:rgb(from var(--noche) r g b/.76)}
      por ejemplo  index.html#credito-adicional
    · ¿Un trámite no tiene video? No escribas "videos" y la cajita sale
      con la marca "Paso a paso". Cuando lo consigas, agrégalo.
-   · Cada año: cambia PERIODOS, ADMISION, GRADOS, SABER y COSTOS.
+   · Cada año: cambia PERIODOS, ADMISION, DOCTORADO, GRADOS, SABER y COSTOS.
    · Si cambia un correo o una persona: corrige CORREO, YOPAL, ZONA o LIDERES.
    ═══════════════════════════════════════════════════════════════════ */
 
@@ -338,6 +338,13 @@ const ADMISION = [
   ]]
 ];
 
+/* Doctorados: matrícula de quienes ya pasaron la admisión */
+const DOCTORADO = ['16-01 de 2027', [
+  ['Matrícula de la primera lista', ['2026-12-04', '2026-12-31']],
+  ['Matrícula de la segunda lista', ['2027-01-04', '2027-01-20']],
+  ['Inicio de clases', ['2027-02-04']]
+]];
+
 /* Tipo de grado, postulación, pago, último día para enviar recibo y documentos, día del grado */
 const GRADOS = [
   ['Ventanilla', ['2027-01-18', '2027-01-22'], ['2027-01-19', '2027-02-12'], ['2027-02-27'], ['2027-03-29']],
@@ -367,11 +374,16 @@ const SABER = ['Saber 2027-1', [
 const COSTOS = {
   anio: 2026,
   inscripcion: '$245.000',
+  inscripcionPosgrado: '$390.000',
   seguro: '$10.000',
   creditoTecnologia: '$152.000',
   creditoTecnologiaPropio: '$167.000',
   creditoProfesional: '$170.000',
   creditoProfesionalPropio: '$187.000',
+  creditoEspecializacion: '$598.000',
+  creditoMaestria: '$925.000',
+  creditoMaestriaMenor: '$650.000',
+  creditoDoctorado: '$1.032.000',
   habilitacion: '$294.000',
   supletorio: '$245.000',
   suficiencia: '$245.000',
@@ -465,6 +477,8 @@ const CENTROS = [
 const IR = {
   matriculas: 'https://estudios.unad.edu.co/inscripciones-y-matriculas',
   simulador: 'https://sai.unad.edu.co/simulador-de-matricula',
+  simuladorEspecializacion: 'https://sai.unad.edu.co/simulador-especializacion',
+  simuladorMaestria: 'https://sai.unad.edu.co/simulador-maestria',
   servicios: 'https://rca-beta.unad.edu.co/moodle/servicios/inicio.php',
   acta: 'https://rca-beta.unad.edu.co/moodle/generar_acta2/',
   clave: 'https://rca-beta.unad.edu.co/moodle/getPasswd/getPasswd.php',
@@ -473,6 +487,7 @@ const IR = {
   sai: 'https://sai.unad.edu.co/',
   manuales: 'https://sai.unad.edu.co/images/2026/',
   fus: 'https://sig.unad.edu.co/documentos/sgc/formatos/F-7-2-1.docx',
+  requisitos: 'https://estudios.unad.edu.co/requisitos',
   gratuidad: 'https://estudios.unad.edu.co/politica-de-gratuidad-unad',
   programas: 'https://estudios.unad.edu.co/carreras',
   descuentos: 'https://estudios.unad.edu.co/descuentos-por-convenios-institucionales',
@@ -494,7 +509,8 @@ const ESTANTES = [
   ['cambiar', 'Corregir tu inscripción', 'Corregir'],
   ['estudiar', 'Mientras estudias', 'Estudiar'],
   ['apoyos', 'Apoyos para ti', 'Apoyos'],
-  ['grado', 'Certificados y grado', 'Grado']
+  ['grado', 'Certificados y grado', 'Grado'],
+  ['posgrado', 'Si estudias un posgrado', 'Posgrado']
 ];
 
 /* ── Ayudantes: convierten las fechas de arriba en tablas. No hace falta tocarlos ── */
@@ -517,6 +533,12 @@ const porPeriodo = campos => {
 const faltan = filas => filas.filter(([, r]) => r?.at(-1) >= HOY).map(([que, r]) => [que, cuando(r)]);
 const fichasDeFechas = l => l.map(([nombre, filas]) => [nombre, faltan(filas)]).filter(([, f]) => f.length);
 
+const fechasDeGrado = () => {
+  const faltantes = GRADOS.filter(g => g[4].at(-1) >= HOY);
+  return !faltantes.length ? `Mira las nuevas en el <a href="${IR.agendaGrados}" target="_blank" rel="noopener">calendario de grados</a>.`
+    : [['Grado', 'Postulación', 'Pago', 'Papeles hasta'], ...faltantes.map(([tipo, postulacion, pago, papeles, dia]) => [`${tipo}<br>${rango(dia, true)} ${dia[0].slice(0, 4)}`, cuando(postulacion, true), cuando(pago, true), cuando(papeles, true)])];
+};
+
 /* ── Frases que se repiten ── */
 const CREDITOS = [
   'Primer periodo de 16 semanas: de 14 a 21',
@@ -532,6 +554,7 @@ const GESTION = 'En el <b>Campus Virtual</b> entra a Sistema de Atención Integr
 const RADICAR = 'Dale <b>Guardar borrador</b> y luego <b>Radicar</b>. Si no la radicas, la solicitud no arranca.';
 const FUS_LISTO = 'Fírmalo y escanea en PDF solo la primera página. <a href="#fus">Mira cómo se llena</a>.';
 const VIGENTES = `<br>Es el valor de ${COSTOS.anio} y sube cada enero: <a href="${IR.costos}" target="_blank" rel="noopener">confirma el vigente</a>.`;
+const CONFIRMA = VIGENTES.replace(' y sube cada enero', ''); /* los posgrados no siempre suben */
 
 const TRAMITES = [
   /* ───────────── Lo que vas a usar siempre ───────────── */
@@ -748,7 +771,8 @@ const TRAMITES = [
     ojo: [
       'Mira primero en correo no deseado: el enlace llega al correo que escribiste en el formulario.',
       `También puedes ir en persona a Registro y Control de Yopal (${DIRECCION}) con el <a href="#fus">FUS</a> lleno: ahí te generan el enlace de inmediato.`,
-      'Para Derecho, Psicología y Radiología primero hay que pasar la <a href="#admision">prueba de admisión</a>.'
+      'Para Derecho, Psicología y Radiología primero hay que pasar la <a href="#admision">prueba de admisión</a>.',
+      '¿Es una especialización o una maestría? Los papeles y el valor son otros: mira <a href="#inscripcion-posgrado">Inscribirte a un posgrado</a>.'
     ],
     enlaces: [['Ir a matrículas', IR.matriculas], ['Entrar al Campus', IR.campus], ['Descargar el FUS', IR.fus]],
     buscar: 'link liquidacion inscripcion inscribirme aspirante nuevo primera vez reenviar correo no llego preinscribirse como entrar a la unad estudiar'
@@ -962,10 +986,11 @@ const TRAMITES = [
     ojo: [
       'Antes de elegir, revisa en tu <a href="#mallear-plan">plan de estudios</a> qué cursos te tocan.',
       '¿Tienes gratuidad? Sigue los pasos de <a href="#matricula-gratuidad">Matrícula con gratuidad</a>.',
+      '¿Es un posgrado? Los créditos y el valor son otros: mira <a href="#matricula-posgrado">Matrícula de posgrado</a>.',
       'En los programas de salud (ECISA) tienes que aceptar en línea las condiciones formativas particulares antes de sacar cada recibo.'
     ],
     enlaces: [['Ir a matrículas', IR.matriculas], ['Simular cuánto pagas', IR.simulador]],
-    buscar: 'matricularme inscribir cursos materias creditos semestre antiguo nuevo como me matriculo registrar simulador'
+    buscar: 'matricularme inscribir cursos materias creditos semestre antiguo nuevo como me matriculo registrar simulador tope maximo 21 51 al ano semestre'
   },
   {
     id: 'mallear-plan', estante: 'armar', dibujo: 'malla',
@@ -1057,6 +1082,7 @@ const TRAMITES = [
     detalle: 'Si necesitas matricular 15 créditos o más',
     videos: [
       { titulo: 'Matricular créditos adicionales', video: 'https://youtu.be/asp_jKzpAsw', dura: '1:08', de: 'canal oficial de la UNAD' },
+      { titulo: 'Con recursos propios', video: 'https://youtu.be/IvpQ0wvd5cA', de: 'Yeiliana Sanchez Ortiz' },
       { titulo: 'Otra explicación', video: 'https://youtu.be/EXmpLMGK9a4', de: 'Gloria Bibiana Quinones Perafan' }
     ],
     pasos: {
@@ -1069,14 +1095,15 @@ const TRAMITES = [
       ],
       'Si quieres más, hasta 21 créditos': [
         'Matricula primero los créditos que cubre la gratuidad, paga ese recibo y genera el <a href="#acta-matricula">acta</a>. Los cursos ya deben aparecer en tu Campus.',
-        'Entra a Servicios de consultas en línea, escribe tu documento y en trámite elige <b>Créditos adicionales</b> de tu periodo (recursos propios).',
+        'Entra a <b>Servicios de consultas en línea</b> y escribe tu documento. En Trámite, baja hasta el grupo Créditos adicionales y elige el de tu periodo. Para 16-01 de 2027 es <b>CREDITOS ADICIONALES 2027 I PERIODO 16-01 (RECURSOS PROPIOS)</b>.',
         'Escribe tu documento y fecha de nacimiento, y actualiza tus datos. Te llega un correo con el enlace para seguir.',
         'Elige los cursos, genera el recibo y págalo.'
       ]
     },
     ojo: [
       'La gratuidad cubre hasta 14 créditos por periodo. Los que pasen de ahí se pagan con recursos propios.',
-      'Los descuentos también sirven para estos créditos. <a href="#descuentos">Pídelos</a> antes de generar el recibo.'
+      'Los descuentos también sirven para estos créditos. <a href="#descuentos">Pídelos</a> antes de generar el recibo.',
+      '¿Te dijeron que buscaras en “Generar Recibos Otros Conceptos”? Esa sección está oculta por ahora: la opción sale directo en la lista de Trámite.'
     ],
     enlaces: [['Servicios en línea', IR.servicios], ['Descargar el FUS', IR.fus]],
     buscar: 'creditos adicionales extra 15 21 maximo politica recursos propios mas materias puedo estudiar pg'
@@ -1089,8 +1116,8 @@ const TRAMITES = [
     pasos: {
       '': [
         'Escribe al <a href="#lideres">líder de escuela</a> del segundo programa. Pregunta qué cursos se comparten y si tu caso se puede.',
-        'Reparte los créditos: entre los dos programas hay un solo tope por periodo, 20 según el reglamento.',
-        `Confirma ese tope y cómo se genera el segundo recibo con ${RYC}.`,
+        'Reparte los créditos: entre los dos programas puedes llevar máximo 21 por semestre y 51 al año.',
+        `Pregunta cómo se genera el segundo recibo a ${RYC}.`,
         'Haz la <a href="#matricula">matrícula</a> de cada programa en las mismas fechas.'
       ]
     },
@@ -1134,6 +1161,12 @@ const TRAMITES = [
         ['Crédito en tecnología', `${COSTOS.creditoTecnologia}, o ${COSTOS.creditoTecnologiaPropio} en cursos propios de salud, ingeniería y agrarias`],
         ['Crédito en carrera profesional', `${COSTOS.creditoProfesional}, o ${COSTOS.creditoProfesionalPropio} en cursos propios de salud, ingeniería y agrarias`],
         ['Prueba de admisión', COSTOS.pruebaAdmision]
+      ]],
+      ['Posgrado', [
+        ['Inscripción, la primera vez', COSTOS.inscripcionPosgrado],
+        ['Crédito en especialización', COSTOS.creditoEspecializacion],
+        ['Crédito en maestría', `${COSTOS.creditoMaestria}, o ${COSTOS.creditoMaestriaMenor} en <a href="#matricula-posgrado">cuatro programas</a>`],
+        ['Crédito en doctorado', COSTOS.creditoDoctorado]
       ]],
       ['Cambios y exámenes', [
         ['Cambio de programa', COSTOS.cambioPrograma],
@@ -1195,7 +1228,8 @@ const TRAMITES = [
       'Se suman máximo dos: el electoral (10 %) y un convenio. Si cumples con varios convenios, te aplican solo el más alto.',
       'La mayoría de los convenios son del 15 %, como SENA o víctimas del conflicto. Para uniformados activos es del 40 %.',
       'Descuentan solo de los créditos, no de la inscripción ni del seguro.',
-      'El convenio se pide en cada periodo. El electoral no, salvo que haya nuevas elecciones.'
+      'El convenio se pide en cada periodo. El electoral no, salvo que haya nuevas elecciones.',
+      '¿Es para un posgrado? Los porcentajes cambian: mira <a href="#descuentos-posgrado">Descuentos de posgrado</a>.'
     ],
     enlaces: [['Convenios en Casanare', IR.casanare], ['Buscar en todo el país', IR.descuentos], ['Entrar al Campus', IR.campus], ['Simular mi matrícula', IR.simulador]],
     buscar: 'certificado electoral votacion convenio rebaja 25 40 comfamiliar ejercito policia uniformado sena victima residencia casanare yopal aguazul tauramena villanueva monterrey orocue sabanalarga sacama pore tamara hato corozal assogec hoteles rama judicial fundacion amanecer'
@@ -1296,6 +1330,7 @@ const TRAMITES = [
     detalle: 'Lo que sigue después de pagar',
     videos: [
       { titulo: 'Generar el acta y el carné', video: 'https://youtu.be/dhzPhxwMkss', dura: '1:54', de: 'Contact Center de la UNAD' },
+      { titulo: 'Acta, carné y programación', video: 'https://youtu.be/Et1re5KJC5o', de: 'canal oficial de la UNAD' },
       { titulo: 'Confirmar tu pago', video: 'https://youtu.be/A_HyGeAaeS4', de: 'canal oficial de la UNAD' },
       { titulo: 'El acta, fácil y rápido', video: 'https://youtu.be/OVTMAWEMVq4', de: 'Red Estudiantes UNAD' }
     ],
@@ -1350,9 +1385,10 @@ const TRAMITES = [
     ojo: [
       'Son en físico: el centro de Yopal no recibe documentos digitales.',
       'Mientras falten papeles quedas matriculado en cursos libres, no en el programa.',
-      'Se hace una sola vez, con la primera matrícula del programa.'
+      'Se hace una sola vez, con la primera matrícula del programa.',
+      '¿Es un posgrado? La lista es otra: mira <a href="#legalizar-posgrado">Legalizar matrícula de posgrado</a>.'
     ],
-    enlaces: [['Requisitos de pregrado', 'https://estudios.unad.edu.co/requisitos'], ['Generar mi acta', IR.acta], ['Escribir a Registro y Control', `mailto:${CORREO.registro}`]],
+    enlaces: [['Requisitos de pregrado', IR.requisitos], ['Generar mi acta', IR.acta], ['Escribir a Registro y Control', `mailto:${CORREO.registro}`]],
     buscar: 'legalizar formalizar primera matricula documentos fisicos diploma bachiller icfes foto autenticar notaria servientrega sede entregar papeles direccion horario yopal'
   },
   {
@@ -1875,7 +1911,8 @@ const TRAMITES = [
     ojo: [
       'Pídelo apenas puedas: el reglamento habla de 3 días calendario después de la evaluación.',
       'Solo reemplaza la evaluación final, que vale el 25 % del curso.',
-      'No aplica para cursos prácticos o metodológicos ni para opciones de grado.'
+      'No aplica para cursos prácticos o metodológicos ni para opciones de grado.',
+      'La Monitoría lo maneja solo para tecnologías y carreras profesionales. ¿Estudias un posgrado? Mira <a href="#cambios-posgrado">qué cambia</a>.'
     ],
     enlaces: [['Escribir a la dirección', `mailto:${CORREO.centro}`], ['Descargar el FUS', IR.fus], ['Calendario oficial', IR.calendario]],
     buscar: 'supletorio evaluacion final examen no presente enfermo incapacidad fuerza mayor prueba nacional 25'
@@ -1899,7 +1936,8 @@ const TRAMITES = [
       'Son muy pocos días y no se amplían.',
       'Cuenta la nota definitiva del curso. Con menos de 2.0 no se puede habilitar.',
       'No todos los cursos son habilitables, por ejemplo algunos prácticos o metodológicos.',
-      'Si pagas y no la presentas, no te devuelven el dinero.'
+      'Si pagas y no la presentas, no te devuelven el dinero.',
+      'En <a href="#cambios-posgrado">posgrado</a> no hay habilitación.'
     ],
     enlaces: [['Servicios en línea', IR.servicios], ['Calcular mi nota', 'https://datateca.unad.edu.co/preguntasfrecuentes/notas.html'], ['Calendario oficial', IR.calendario]],
     buscar: 'habilitacion habilitaciones perdi repetir reprobe raje recuperar materia 2.0 2.9 examen'
@@ -2275,7 +2313,8 @@ const TRAMITES = [
     cuesta: `Constancia de matrícula, ${COSTOS.certificado}. Certificado de notas, ${COSTOS.certificado} por cada periodo.${VIGENTES}`,
     tarda: 'El recibo, 3 a 5 días hábiles. El certificado, otros 3 a 5 desde que radicas el pago, o 10 si es para apostillar.',
     ojo: [
-      'El recibo de una constancia sale de inmediato en Servicios de consultas en línea → <b>Generar Recibo Otros Conceptos</b>. También te lo dan al momento en Registro y Control de Yopal.',
+      'Si puedes ir a Registro y Control de Yopal, ahí te dan el recibo al momento.',
+      'Para pagarlo en línea, entra a Servicios de consultas en línea y elige <b>Pagos en línea - Facturas Otros Conceptos</b>.',
       'Si no dices los periodos, te cobran los de toda la carrera.',
       'Si no tienes matrícula vigente, puede tardar un poco más.',
       'Por aquí también pides constancias de grado, de buena conducta o de laboratorios, y certificados para apostillar.'
@@ -2331,7 +2370,8 @@ const TRAMITES = [
       'No hay puntaje mínimo para graduarte, pero sí tienes que presentar la prueba completa.',
       'Evalúa lectura crítica, razonamiento cuantitativo, competencias ciudadanas, comunicación escrita e inglés. Algunos programas suman un módulo de su área.',
       'Si te falta el usuario o no te salen los créditos, escribe a <a href="mailto:saberpro.tyt@unad.edu.co">saberpro.tyt@unad.edu.co</a> o al delegado de tu escuela.',
-      'Si estudias dos programas, presentas una prueba por cada uno.'
+      'Si estudias dos programas, presentas una prueba por cada uno.',
+      'Para graduarte de un <a href="#grado-posgrado">posgrado</a> no la piden.'
     ],
     enlaces: [['Consultar mi usuario', 'https://sai.unad.edu.co/sabertyt/'], ['Entrar a PRISMA', 'https://prisma.icfes.edu.co/prisma-web/pages/administracion/autenticacion/autenticacionIcfes.jsf?faces-redirect=true'], ['Fechas y pasos 2027-1', 'https://noticias.unad.edu.co/index.php/noticias-unad/conoce-como-sera-el-registro-y-presentacion-de-las-pruebas-saber-en-2027-1'], ['Delegados de cada escuela', 'https://directorio.unad.edu.co/saber-pro-tyt'], ['Preguntas frecuentes', 'https://sai.unad.edu.co/preguntas-frecuentes/pruebas-saber-pro-y-tyt']],
     buscar: 'icfes ecaes tyt prisma examen de estado citacion resultados requisito de grado puntaje'
@@ -2355,7 +2395,8 @@ const TRAMITES = [
     ojo: [
       'No todos los programas ofrecen todas las opciones: confírmalo con el <a href="#lideres">líder de tu escuela</a>.',
       'Desde que terminas las materias tienes 12 meses para acabar la opción de grado. Si no alcanzas, mira <a href="#continuidad-academica">Continuidad académica</a>.',
-      'Cuando la tengas clara, <a href="#opcion-grado">regístrala</a>.'
+      'Cuando la tengas clara, <a href="#opcion-grado">regístrala</a>.',
+      '¿Es de una especialización o una maestría? Mira <a href="#opcion-grado-posgrado">Opción de grado en posgrado</a>.'
     ],
     enlaces: [['Opciones para profesional', 'https://estudios.unad.edu.co/opcion-de-grado-profesional'], ['Opciones para tecnología', 'https://estudios.unad.edu.co/opcion-de-grado-tecnologia'], ['Lista de diplomados', 'https://academia.unad.edu.co/diplomados-opcion-de-grado'], ['Procedimiento P-7-9', 'https://sig.unad.edu.co/documentos/sgc/procedimientos/P-7-9.pdf']],
     buscar: 'opciones de grado tesis trabajo de grado requisitos diplomado monografia pasantia proyecto aplicado investigacion judicatura posgrado obra'
@@ -2443,16 +2484,15 @@ const TRAMITES = [
       'Si entraste por el convenio SENA, diploma y acta de ese título, con el mismo nombre de tu documento'
     ],
     cuesta: `Grado ordinario, ${COSTOS.gradoOrdinario}. Extraordinario o por ventanilla, ${COSTOS.gradoExtra}.${VIGENTES}`,
-    fechas: GRADOS.some(g => g[4].at(-1) >= HOY)
-      ? [['Grado', 'Postulación', 'Pago', 'Papeles hasta'], ...GRADOS.filter(g => g[4].at(-1) >= HOY).map(([tipo, postulacion, pago, papeles, dia]) => [`${tipo}<br>${rango(dia, true)} ${dia[0].slice(0, 4)}`, cuando(postulacion, true), cuando(pago, true), cuando(papeles, true)])]
-      : `Mira las nuevas en el <a href="${IR.agendaGrados}" target="_blank" rel="noopener">calendario de grados</a>.`,
+    fechas: fechasDeGrado(),
     ojo: [
       'No tienes que llevar papeles en físico al centro.',
       'El paz y salvo no lo tramitas tú: el centro lo expide después de revisar registro, biblioteca y laboratorios.',
       '<b>Por ventanilla no hay ceremonia:</b> ese día los títulos salen de Bogotá y el centro los entrega unos 5 días hábiles después.',
       'Si no puedes ir, reclámalo desde el siguiente día hábil o manda a alguien con un poder firmado y copia de tu documento.',
       'Si ya eres tecnólogo de la UNAD, adjuntas los documentos de la tecnología en lugar de los de bachiller.',
-      'Si quieres recibir el título en otro centro, dilo en el mismo correo.'
+      'Si quieres recibir el título en otro centro, dilo en el mismo correo.',
+      '¿Es de un posgrado? Los documentos cambian: mira <a href="#grado-posgrado">Graduarte de un posgrado</a>.'
     ],
     enlaces: [['Entrar al Campus', IR.campus], ['Página de grados', 'https://academia.unad.edu.co/pregrado-posgrado/proximos-a-graduarse/grados'], ['Calendario de grados', IR.agendaGrados], ['Escribir a grados de Yopal', `mailto:${CORREO.grados}`]],
     buscar: 'graduarme graduacion ceremonia grados ordinario extraordinario ventanilla ficha egresados derechos de grado paz y salvo requisitos'
@@ -2557,11 +2597,303 @@ const TRAMITES = [
       ]
     },
     ojo: [
-      'Como egresado tienes descuentos en posgrados e idiomas, y sigues con acceso a la <a href="#empleo">bolsa de empleo</a>.',
+      'Como egresado tienes <a href="#descuentos-posgrado">30 % en posgrados</a>, descuentos en idiomas, y sigues con acceso a la <a href="#empleo">bolsa de empleo</a>.',
       'Actualiza tus datos de contacto para que te lleguen las ofertas.'
     ],
     enlaces: [['Actualizar mis datos', 'https://forms.office.com/r/jpFBSLXDtN'], ['Beneficios de egresados', 'https://visae.unad.edu.co/egresados'], ['Escribir a egresados', 'mailto:egresados.visae@unad.edu.co']],
     buscar: 'carnet egresado graduado beneficios descuento posgrado identificacion'
+  },
+  /* ───────────── Posgrado ───────────── */
+  {
+    id: 'cambios-posgrado', estante: 'posgrado', dibujo: 'diferencias', marca: 'Para consultar',
+    titulo: 'Qué cambia en posgrado',
+    detalle: 'Y qué trámites son iguales a los de pregrado',
+    fichas: [
+      ['Notas y exámenes', [
+        ['Para aprobar un curso', 'necesitas mínimo 3.5.'],
+        ['Habilitación', 'no hay. Si pierdes un curso, toca repetirlo.'],
+        ['Supletorio', 'la Monitoría indica que no aplica en especializaciones ni maestrías.']
+      ]],
+      ['Dinero', [
+        ['Gratuidad', 'no cubre posgrados.'],
+        ['Valores y créditos', 'son otros. Están en <a href="#matricula-posgrado">Matrícula de posgrado</a>.'],
+        ['Descuentos', 'hay <a href="#descuentos-posgrado">30 % para egresados</a> de la UNAD.']
+      ]],
+      ['Para graduarte', [
+        ['Saber Pro', 'no la piden.'],
+        ['Opción de grado', 'la registras <a href="#opcion-grado-posgrado">desde el 40 %</a> de los créditos.'],
+        ['Documentos', 'van los de <a href="#grado-posgrado">tu título profesional</a>, no los de bachiller.']
+      ]],
+      ['Lo que es igual', [
+        ['Fechas', 'son <a href="#calendario">las mismas</a> de matrícula, novedades, finales y grados.'],
+        ['Cursos', '<a href="#cambio-curso">cambiar</a>, <a href="#adicionar-curso">adicionar</a>, <a href="#aplazar">aplazar</a> o <a href="#cancelar-curso">cancelar</a>.'],
+        ['Papeles', '<a href="#certificados">certificados</a>, <a href="#homologacion">homologación</a>, <a href="#reingreso">reingreso</a> y <a href="#devolucion">devoluciones</a>.']
+      ]]
+    ],
+    ojo: [
+      'Los posgrados son virtuales y se ofrecen en todas las sedes. Los papeles y los recibos los ves con Registro y Control de Yopal.',
+      'Para dudas del programa, escríbele al líder nacional: su correo está en la página del programa, en Contacto.',
+      `El calendario de la UNAD no separa los supletorios de pregrado y posgrado. Si faltaste a la final por fuerza mayor, pregunta en ${escribir(CORREO.centro)}.`,
+      'Si ya hiciste una especialización o una maestría, puedes pedir que te homologuen cursos.'
+    ],
+    enlaces: [['Lista de posgrados', IR.programas], ['Evaluación, P-7-4', 'https://sig.unad.edu.co/documentos/sgc/procedimientos/P-7-4.pdf'], ['Reglamento estudiantil', IR.reglamento]],
+    buscar: 'postgrado especializacion maestria doctorado diferencias pregrado nota minima perdi especialista magister'
+  },
+  {
+    id: 'inscripcion-posgrado', estante: 'posgrado', dibujo: 'dosbirretes',
+    titulo: 'Inscribirte a un posgrado',
+    detalle: 'Especialización o maestría',
+    videos: [{ titulo: 'Inscripción a especializaciones y maestrías', video: 'https://youtu.be/AzpTsnCYyDQ', de: 'Contact Center de la UNAD' }],
+    pasos: {
+      'Si eres nuevo en la UNAD': [
+        'Elige el programa en la lista de la UNAD y abre su página: ahí están los cursos, los créditos y el correo del líder.',
+        'Mira si tu programa está en la lista de Experta, aquí abajo. Si está, te inscribes en esa plataforma y no en la página de la UNAD.',
+        'Si no está, pide primero tus <a href="#descuentos-posgrado">descuentos</a> y luego entra a la página de matrículas → <b>Matrícula (aspirantes y estudiantes)</b>.',
+        'Elige el centro de <b>Yopal</b> y llena el formulario con un correo que sí revises.',
+        'Abre el enlace que te llega a ese correo, sube los documentos, elige los cursos y genera el recibo.',
+        'Paga, genera el <a href="#acta-matricula">acta</a> y <a href="#legalizar-posgrado">entrega los papeles</a>.'
+      ],
+      'Si te graduaste de un pregrado en la UNAD': [
+        `Ve al centro o escribe a ${RYC} y pide el <b>cambio de programa</b> al posgrado que vas a cursar. Así solo actualizas tus datos.`,
+        'Pide de una vez el <a href="#descuentos-posgrado">30 % para egresados</a>, antes de generar el recibo.',
+        'Con tus datos al día, haz la <a href="#matricula-posgrado">matrícula</a>.'
+      ]
+    },
+    fichas: [
+      ['Los nuevos se inscriben solo por Experta', [
+        ['Especializaciones', 'Alta Gerencia y Desarrollo Organizacional; Auditoría y Aseguramiento de la Información Financiera; Dirección y Desarrollo del Talento Humano; Gerencia Estratégica de Mercadeo; Gestión de Destinos Turísticos; Gestión de Proyectos; Inteligencia e Innovación Organizacional.'],
+        ['Maestrías', 'Administración de Organizaciones; Bioética; Cambio Climático y Gestión del Riesgo de Desastres; Ciberseguridad; Ciencia de Datos y Analítica; Gerencia de Proyectos; Gestión Analítica y Estratégica de Personas; Gestión Financiera; Internet de las Cosas; Logística y Redes de Valor; Marketing; Mediación Pedagógica en el Aprendizaje del Inglés; Prospectiva e Innovación Sostenible; Seguridad, Higiene y Ergonomía; Turismo Inteligente.']
+      ]]
+    ],
+    lleva: 'Documento de identidad, diploma y acta de pregrado, hoja de vida y foto 3 × 4.',
+    cuesta: `La primera vez pagas la inscripción, ${COSTOS.inscripcionPosgrado}, además del seguro y los créditos.${CONFIRMA}`,
+    fechas: porPeriodo({ 'Matrícula': 'matricula' }),
+    ojo: [
+      'La lista de Experta es la que mostraba el formulario de la UNAD en diciembre de 2026. Puede cambiar: confírmala antes de pagar.',
+      'Si ya estudias uno de esos programas, te matriculas en la página de la UNAD, como siempre.',
+      '¿Eres egresado y tu programa está en esa lista? Pregunta primero en Registro y Control por dónde te toca.',
+      '¿Vas para un doctorado? Ese tiene <a href="#doctorado">proceso de admisión</a>.'
+    ],
+    enlaces: [['Lista de posgrados', IR.programas], ['Ir a matrículas', IR.matriculas], ['Ir a Experta', 'https://www.experta.org/categoria-producto/maestrias-por-plataforma-experta/']],
+    buscar: 'postgrado especializacion maestria preinscripcion aspirante nuevo primera vez experta egresado seguir estudiando magister especialista entrar'
+  },
+  {
+    id: 'doctorado', estante: 'posgrado', dibujo: 'atomo',
+    titulo: 'Entrar a un doctorado',
+    detalle: 'Son seis y tienen proceso de admisión',
+    pasos: {
+      '': [
+        'Abre la ruta de admisión de tu doctorado, aquí abajo, y revisa las fechas y los documentos. Cada uno tiene los suyos.',
+        'Preinscríbete en línea y sube los documentos en PDF, con la propuesta de investigación en el formato del programa.',
+        `Paga la prueba de admisión, ${COSTOS.pruebaAdmision}. Pagarla no asegura el cupo.`,
+        'Con el usuario que te llega al correo, entra al Campus y sube la propuesta. Revísala bien antes, porque después no se puede cambiar.',
+        'Presenta la entrevista virtual el día que te citen. No la reprograman.',
+        'Busca tu nombre en la lista de admitidos, en la misma página, y matricúlate en las fechas de tu lista.'
+      ]
+    },
+    fichas: [
+      ['Rutas de admisión', [
+        ['ECEDU', 'Educación, Tecnología y Pedagogías Emergentes', 'educacion-tecnologia-y-pedagogias-emergentes'],
+        ['ECBTI', 'Tecnologías de Información', 'tecnologias-de-informacion'],
+        ['ECACEN', 'Gestión e Innovación Sostenible', 'gestion-e-innovacion-sostenible'],
+        ['ECAPMA', 'Sustentabilidad, Territorio y Ruralidad', 'sustentabilidad-territorio-y-ruralidad'],
+        ['ECJP', 'Derecho y Ciencia Política', 'derecho-y-ciencia-politica'],
+        ['ECSAH', 'Cliodinámica', 'cliodinamica']
+      ].map(([escuela, nombre, u]) => [escuela, `<a href="https://estudios.unad.edu.co/ruta-de-admision-doctorado-en-${u}" target="_blank" rel="noopener">${nombre}</a>`])]
+    ],
+    lleva: 'Documento de identidad, diploma y acta de maestría, y la propuesta de investigación. Según el programa, también los de pregrado, la hoja de vida, una carta de motivación o un certificado de inglés.',
+    cuesta: `Si te admiten, pagas la inscripción, ${COSTOS.inscripcionPosgrado}, el seguro y ${COSTOS.creditoDoctorado} por cada crédito.${CONFIRMA}`,
+    fechas: faltan(DOCTORADO[1]).length ? [[DOCTORADO[0], 'Cuándo'], ...faltan(DOCTORADO[1])] : 'Mira las nuevas en la página de cada doctorado.',
+    ojo: [
+      'La preinscripción para empezar en febrero de 2027 ya cerró. La próxima convocatoria sale en la página de cada doctorado.',
+      'Hay pocos cupos y se dan por puntaje: 15 en Derecho y 10 en Educación, Gestión y Sustentabilidad.',
+      'Si un admitido no se matricula a tiempo, su cupo pasa al siguiente de la lista.',
+      'También hay <a href="#descuentos-posgrado">30 % de descuento</a> si te graduaste en la UNAD.'
+    ],
+    enlaces: [['Lista de doctorados', IR.programas], ['Entrar al Campus', IR.campus], ['Ver los costos', IR.costos]],
+    buscar: 'posgrado postgrado doctorados doctor phd propuesta de investigacion entrevista prueba de admision admitidos cupos cliodinamica'
+  },
+  {
+    id: 'matricula-posgrado', estante: 'posgrado', dibujo: 'calculadora',
+    titulo: 'Matrícula de posgrado',
+    detalle: 'Cuántos créditos y cuánto vale cada uno',
+    videos: [{ titulo: 'Proceso de matrícula', video: 'https://youtu.be/JCjucwjRjos', de: 'canal oficial de la UNAD. Es el mismo proceso de pregrado' }],
+    pasos: {
+      '': [
+        'Pide primero tus <a href="#descuentos-posgrado">descuentos</a>. Si generas el recibo antes, ya no se aplican.',
+        'Calcula cuánto vas a pagar en el simulador.',
+        'Haz la matrícula en la página de la UNAD, con los <a href="#matricula">mismos pasos de pregrado</a>.',
+        '<a href="#formas-de-pago">Paga el recibo</a> antes del cierre y <a href="#acta-matricula">genera tu acta</a>.'
+      ]
+    },
+    fichas: [
+      ['Créditos por periodo', [
+        ['16 semanas', 'de 6 a 12'],
+        ['8 semanas', 'de 4 a 9']
+      ]],
+      ['Créditos del programa', [
+        ['Especialización', 'de 22 a 25'],
+        ['Maestría', 'de 36 a 48']
+      ]],
+      [`Valores de ${COSTOS.anio}`, [
+        ['Crédito en especialización', COSTOS.creditoEspecializacion],
+        ['Crédito en maestría', `${COSTOS.creditoMaestria}. Vale ${COSTOS.creditoMaestriaMenor} en Bioética, Ciberseguridad, Mediación Pedagógica en el Aprendizaje del Inglés, y Prospectiva e Innovación Sostenible.`],
+        ['Crédito en doctorado', COSTOS.creditoDoctorado],
+        ['Inscripción, solo la primera vez', COSTOS.inscripcionPosgrado],
+        ['Seguro estudiantil', COSTOS.seguro]
+      ]]
+    ],
+    fechas: porPeriodo({ 'Matrícula': 'matricula' }),
+    ojo: [
+      `La UNAD publica de 6 a 12 créditos, pero su simulador deja hasta 15. Si necesitas más de 12, pregunta a ${RYC}.`,
+      'Los valores cambian cada año: confirma los vigentes en la página de costos.',
+      '¿Es tu primera matrícula? Empieza por <a href="#inscripcion-posgrado">Inscribirte a un posgrado</a>.'
+    ],
+    enlaces: [['Ir a matrículas', IR.matriculas], ['Simular especialización', IR.simuladorEspecializacion], ['Simular maestría', IR.simuladorMaestria], ['Página oficial de costos', IR.costos]],
+    buscar: 'postgrado especializacion maestria doctorado cuanto cuesta costos precio valor credito creditos minimo maximo simulador recibo magister'
+  },
+  {
+    id: 'descuentos-posgrado', estante: 'posgrado', dibujo: 'rebaja',
+    titulo: 'Descuentos de posgrado',
+    detalle: '30 % si te graduaste en la UNAD',
+    videos: [{ titulo: 'Trámite de descuentos', video: 'https://youtu.be/5cZSNUqJJvc', dura: '3:39', de: 'canal oficial de la UNAD' }],
+    pasos: {
+      'Si ya estudias el posgrado': [
+        SAI,
+        'En tema elige <b>Solicitud aplicación descuento electoral</b> o <b>Solicitud descuento convenio</b>, y escribe cuál vas a aplicar.',
+        'Dale Guardar borrador, adjunta los soportes en un solo PDF y dale <b>Radicar</b>.',
+        'Revisa el botón <b>Respuesta</b>. Con el descuento aprobado, genera tu recibo.'
+      ],
+      'Si apenas vas a entrar': [
+        `Envía los soportes a ${RYC}, o llévalos en persona.`,
+        'Espera a que te confirmen antes de generar el recibo.'
+      ]
+    },
+    fichas: [
+      ['Cuánto te descuentan', [
+        ['Egresado de la UNAD', '30 %'],
+        ['Certificado electoral', '10 %'],
+        ['Convenio', '5, 10 o 15 %, según la entidad'],
+        ['Militar o uniformado activo', '25 %']
+      ]]
+    ],
+    lleva: 'Tu diploma o acta de grado de la UNAD, el certificado electoral de las presidenciales de 2026 o el certificado que pida tu convenio.',
+    tarda: '3 a 5 días hábiles.',
+    ojo: [
+      'Pídelo antes de generar el recibo de matrícula.',
+      'El electoral se suma con uno de los otros, menos con el de uniformados.',
+      'Descuentan solo de los créditos, no de la inscripción ni del seguro.',
+      '<b>En Casanare:</b> los convenios de 15 % también sirven para especializaciones y maestrías, como los de Yopal, Aguazul, Orocué, la Rama Judicial o la Fundación Amanecer. Mira a quién cubren en <a href="#descuentos">Descuentos</a>.',
+      '¿Eres docente o contratista de la UNAD? Pregunta por la convocatoria de estímulos: en 2025 daba 30 %.'
+    ],
+    enlaces: [['Convenios de posgrado', 'https://estudios.unad.edu.co/convenios-oferta-academica/programas-especializaciones-y-maestrias'], ['Convenios en Casanare', IR.casanare], ['Entrar al Campus', IR.campus]],
+    buscar: 'postgrado especializacion maestria doctorado rebaja egresado graduado convenio electoral votacion 30 25 militares docente contratista'
+  },
+  {
+    id: 'legalizar-posgrado', estante: 'posgrado', dibujo: 'hojadevida',
+    titulo: 'Legalizar matrícula de posgrado',
+    detalle: 'Los documentos que entregas en físico',
+    videos: [{ titulo: 'Sacar el acta que vas a entregar', video: 'https://youtu.be/Et1re5KJC5o', de: 'canal oficial de la UNAD' }],
+    pasos: {
+      'Si puedes ir a Yopal': [
+        'Genera tu <a href="#acta-matricula">acta de matrícula</a>, imprímela y fírmala.',
+        'Reúne todos los documentos. Del diploma y del acta de pregrado lleva copia y original, o una copia autenticada.',
+        `Entrégalos en Registro y Control: ${DIRECCION}.`
+      ],
+      'Si estás lejos': [
+        'Autentica el diploma y el acta de pregrado en una notaría o en el Ministerio de Educación.',
+        'Revisa que no falte nada: con documentos incompletos no se termina el proceso.',
+        'Envía el paquete en físico a esa misma dirección. El centro lo pide por Servientrega.'
+      ]
+    },
+    lleva: [
+      'Documento de identidad ampliado al 150 %',
+      'Diploma de pregrado',
+      'Acta de grado de pregrado',
+      'Hoja de vida con foto reciente, sin anexos',
+      'Foto 3 × 4',
+      'Comprobante de pago',
+      'Acta de matrícula original, firmada',
+      'Soporte de los descuentos, si te aplicaron alguno',
+      'Para doctorado, también diploma y acta de maestría'
+    ],
+    fechas: `Horario de Registro y Control: ${HORARIOS[0][1].toLowerCase().replace('sábados', 'Sábados')}`,
+    ojo: [
+      'Son en físico: el centro de Yopal no recibe documentos digitales.',
+      'Se hace una sola vez, con la primera matrícula del posgrado.',
+      'Mientras falten papeles quedas matriculado en cursos libres, no en el programa.',
+      '¿Tu pregrado es de la UNAD? Pregunta antes en Registro y Control qué papeles te faltan.'
+    ],
+    enlaces: [['Requisitos de posgrado', IR.requisitos], ['Generar mi acta', IR.acta], ['Escribir a Registro y Control', `mailto:${CORREO.registro}`]],
+    buscar: 'postgrado especializacion maestria doctorado formalizar primera matricula documentos papeles hoja de vida diploma profesional autenticar notaria servientrega entregar'
+  },
+  {
+    id: 'opcion-grado-posgrado', estante: 'posgrado', dibujo: 'avance',
+    titulo: 'Opción de grado en posgrado',
+    detalle: 'Cuáles hay y desde cuándo la registras',
+    videos: [{ titulo: 'Opciones en una especialización', video: 'https://youtu.be/e_Jp1RjZkhc', de: 'Especialización en Gerencia Estratégica de Mercadeo, UNAD' }],
+    pasos: {
+      '': [
+        'Pregúntale al líder de tu programa cuáles opciones están autorizadas. Su correo está en la página del programa, en Contacto.',
+        'En el Campus entra a <b>Mis cursos virtuales</b>. A la derecha, en Plan de estudio individual, dale <b>Ver más</b>.',
+        'En el menú <b>Opción de grado</b> elige la tuya y registra la propuesta. Solo aparece si ya tienes los créditos que pide.',
+        'Revisa seguido tu correo institucional: ahí te avisan quién te acompaña, los ajustes y las fechas.'
+      ]
+    },
+    fichas: [
+      ['Desde el 40 % de los créditos', [
+        ['Proyecto aplicado', 'propones la solución a un problema real.'],
+        ['Proyecto de investigación', 'investigas en una línea de tu escuela o programa.'],
+        ['Monografía', 'investigas a partir de documentos.'],
+        ['Artículo científico', 'solo en las maestrías de salud (ECISA).']
+      ]],
+      ['Desde el 80 %, solo en especialización', [
+        ['Seminario especializado', 'cursas y pagas 3 créditos de un tema de tu profesión.'],
+        ['Créditos de maestría', 'cursas y pagas 6 créditos, que te reconocen si sigues con la maestría.']
+      ]]
+    ],
+    ojo: [
+      'Todas se aprueban con 3.5 o más.',
+      'En especialización te evalúa un jurado; en maestría y doctorado, dos. El seminario y los créditos de maestría no llevan jurado.',
+      'Desde que terminas las materias tienes 12 meses. Después puedes seguir hasta 5 años, pagando cada año 2 créditos de tu nivel y el seguro. El trámite está en <a href="#continuidad-academica">Continuidad académica</a>.'
+    ],
+    enlaces: [['Opciones para especialización', 'https://estudios.unad.edu.co/opcion-de-grado-especializacion'], ['Opciones para maestría', 'https://estudios.unad.edu.co/opcion-de-grado-maestria'], ['Entrar al Campus', IR.campus], ['Procedimiento P-7-9', 'https://sig.unad.edu.co/documentos/sgc/procedimientos/P-7-9.pdf']],
+    buscar: 'postgrado especializacion maestria doctorado tesis trabajo de grado monografia proyecto seminario especializado articulo cientifico jurado sustentacion'
+  },
+  {
+    id: 'grado-posgrado', estante: 'posgrado', dibujo: 'pergamino',
+    titulo: 'Graduarte de un posgrado',
+    detalle: 'Los documentos que cambian y las fechas',
+    videos: [
+      { titulo: 'Proceso de grado', video: 'https://youtu.be/RYwBiqF3BXM', de: 'canal oficial de la UNAD' },
+      { titulo: 'Solicitud paso a paso', video: 'https://youtu.be/KH0dBfb0DKE', de: 'Red de Egresados Unadistas' }
+    ],
+    pasos: {
+      '': [
+        'Confirma que tienes el 100 % de los créditos, la opción de grado aprobada y nada pendiente con la universidad.',
+        'En el Campus entra a <b>Mis cursos virtuales</b> → Servicios → <b>Ficha de Seguimiento a Egresados</b> y llénala.',
+        'Antes de finalizar la ficha, adjunta los documentos: un PDF por cada uno, de máximo 512 KB, y la foto en JPG.',
+        `Envía los mismos documentos a ${escribir(CORREO.grados)}. En el asunto pon GRADO, el tipo (ordinario, extraordinario o ventanilla) y tu número de documento.`,
+        'Espera la revisión. Si cumples, te envían el recibo de derechos de grado.',
+        'Paga el recibo y mándalo al mismo correo antes de la fecha límite de tu grado.'
+      ]
+    },
+    lleva: [
+      'Documento de identidad por las dos caras',
+      'Diploma y acta de tu título profesional: son dos documentos',
+      'Registro Académico Individual (RAI)',
+      '<a href="https://sig.unad.edu.co/documentos/sgc/formatos/F-7-9-8.docx" target="_blank" rel="noopener">Acta de sustentación</a> y calificación de la opción de grado. Si fue seminario o créditos de maestría, sirve el Plan de Estudios Individual (PEI)',
+      'Foto 3 × 4 con fondo azul'
+    ],
+    cuesta: `Grado ordinario, ${COSTOS.gradoOrdinario}. Extraordinario o por ventanilla, ${COSTOS.gradoExtra}.${VIGENTES}`,
+    fechas: fechasDeGrado(),
+    ojo: [
+      'No te piden Saber Pro ni los papeles de bachiller. La página de grados todavía los nombra para posgrado, pero el procedimiento vigente (P-7-1, julio de 2026) no los exige.',
+      'El paz y salvo no lo tramitas tú: lo expide el centro.',
+      'Lo demás, como la ceremonia y la entrega del título, es igual que en <a href="#postular-grado">Postularte a grado</a>.'
+    ],
+    enlaces: [['Entrar al Campus', IR.campus], ['Procedimiento P-7-1', 'https://sig.unad.edu.co/documentos/sgc/procedimientos/P-7-1.pdf'], ['Calendario de grados', IR.agendaGrados], ['Escribir a grados de Yopal', `mailto:${CORREO.grados}`]],
+    buscar: 'postgrado especializacion maestria doctorado graduarme graduacion ceremonia derechos de grado titulo especialista magister saber pro bachiller'
   }
 ];
 </script>
@@ -2656,7 +2988,16 @@ const DIBUJOS = {
   titulo: '<rect class="p" x="26" y="6" width="112" height="76" rx="3"/><path class="r" d="M44 26h76M44 42h46"/><circle class="i" cx="54" cy="64" r="8"/><path class="ra" d="M156 20v48m-16-16l16 16 16-16"/><path class="r" d="M126 80v16h60V80"/>',
   duplicado: '<rect class="p" x="22" y="4" width="116" height="74" rx="3"/><path class="r" d="M38 20h40"/><rect class="p" x="52" y="22" width="128" height="78" rx="3"/><rect class="c" x="52" y="22" width="128" height="78" rx="3"/><path class="r" d="M70 42h70M70 58h48M70 74h30"/><circle class="a" cx="152" cy="74" r="19"/><text x="152" y="83" font-size="25">2</text>',
   tarjeta: '<rect class="p" x="22" y="8" width="156" height="88" rx="8"/><path class="i" d="M22 16a8 8 0 0 1 8-8h140a8 8 0 0 1 8 8v14H22z"/><path class="i" d="M36 42h34v40H36z"/><path class="p" d="M53 47a7 7 0 1 1 0 14 7 7 0 0 1 0-14zM40 82c0-22 26-22 26 0z"/><path class="r" d="M84 46h42M84 62h30M84 78h22"/><path class="a" d="M150 42l7 14.500 16 2-11.700 11 3 16L150 78l-14.300 7.500 3-16L127 58.500l16-2z"/>',
-  egresado: '<rect class="i" x="26" y="16" width="148" height="84" rx="8"/><rect class="i" x="86" y="4" width="28" height="18" rx="4"/><path class="p" d="M36 34h128v56H36z"/><path class="a" d="M56 60v13c8 9 28 9 36 0V60l-18 8z"/><path class="i" d="M74 42l32 13-32 13-32-13z"/><path class="r" d="M118 48h32M118 62h32M118 76h18"/><path class="rp" d="M94 13h12"/>'
+  egresado: '<rect class="i" x="26" y="16" width="148" height="84" rx="8"/><rect class="i" x="86" y="4" width="28" height="18" rx="4"/><path class="p" d="M36 34h128v56H36z"/><path class="a" d="M56 60v13c8 9 28 9 36 0V60l-18 8z"/><path class="i" d="M74 42l32 13-32 13-32-13z"/><path class="r" d="M118 48h32M118 62h32M118 76h18"/><path class="rp" d="M94 13h12"/>',
+  /* Posgrado */
+  diferencias: '<rect class="p" x="14" y="24" width="62" height="58" rx="4"/><text x="45" y="63" font-size="28">3.0</text><path class="r" style="stroke-width:6" d="M88 53h20m-10-10l10 10-10 10"/><rect class="a" x="120" y="6" width="68" height="92" rx="4"/><text x="154" y="58" font-size="33">3.5</text><path class="r" d="M136 76h36"/>',
+  dosbirretes: '<path class="p" d="M22 70v13c10 9 40 9 50 0V70l-25 9z"/><path class="p" d="M47 45l41 17-41 17L6 62z"/><path class="ra" d="M58 38V16m-11 11l11-11 11 11"/><path class="i" d="M106 42v24c14 13 50 13 64 0V42l-32 13z"/><path class="i" d="M138 6l56 23-56 23-56-23z"/><path class="ra" style="stroke-width:4" d="M186 32v28"/><circle class="a" cx="186" cy="66" r="7"/>',
+  atomo: '<circle class="p" cx="100" cy="52" r="50"/><g class="r"><ellipse cx="100" cy="52" rx="42" ry="16"/><ellipse cx="100" cy="52" rx="42" ry="16" transform="rotate(60 100 52)"/><ellipse cx="100" cy="52" rx="42" ry="16" transform="rotate(120 100 52)"/></g><circle class="a" cx="100" cy="52" r="10"/><circle class="i" cx="58" cy="52" r="5"/><circle class="i" cx="121" cy="16" r="5"/><circle class="i" cx="121" cy="88" r="5"/>',
+  calculadora: '<rect class="p" x="56" y="2" width="88" height="100" rx="7"/><rect class="i" x="66" y="12" width="68" height="25" rx="3"/><text x="118" y="32" font-size="21" style="fill:var(--p)">$</text>' + Array.from({ length: 9 }, (_, i) => `<rect class="${i === 8 ? 'a' : 'i'}" x="${66 + (i % 3) * 24}" y="${46 + Math.floor(i / 3) * 17}" width="20" height="12" rx="2"/>`).join(''),
+  rebaja: '<path class="i" d="M40 46v25c18 16 66 16 84 0V46L82 63z"/><path class="i" d="M82 6l74 29-74 29L8 35z"/><path class="ra" style="stroke-width:4" d="M144 36v24"/><path class="a" d="M100 79l17-19h77v38h-77z"/><circle class="i" cx="118" cy="79" r="4"/><text x="158" y="87.500" font-size="24">30 %</text>',
+  hojadevida: '<rect class="p" x="16" y="22" width="92" height="66" rx="3"/><path class="r" d="M30 40h30M30 55h22"/><path class="a" d="M39 70h14v24l-7-5-7 5z"/><circle class="i" cx="46" cy="70" r="9"/><rect class="p" x="84" y="2" width="98" height="100" rx="3"/><rect class="c" x="84" y="2" width="98" height="100" rx="3"/><rect class="a" x="96" y="14" width="30" height="34" rx="2"/><circle class="i" cx="111" cy="26" r="6"/><path class="i" d="M100 48c0-18 22-18 22 0z"/><path class="r" d="M138 22h30M138 38h20M98 62h70M98 76h70M98 90h38"/>',
+  avance: '<rect class="p" x="10" y="60" width="180" height="36" rx="5"/><path class="i" d="M20 69h64v18H20z"/><g class="c">' + Array.from({ length: 6 }, (_, i) => `<path d="M${84 + i * 16} 69h16v18h-16z"/>`).join('') + '</g><path class="r" d="M84 96V8"/><path class="a" d="M86 6h84l-13 18 13 18H86z"/><text x="121" y="32" font-size="23">40 %</text>',
+  pergamino: '<g transform="rotate(-8 100 46)"><path class="p" d="M26 24h148v44H26z"/><ellipse class="c" cx="174" cy="46" rx="9" ry="22" style="fill:var(--p)"/><path class="r" style="stroke-width:3" d="M174 56c-6 0-6-20 0-20 4 0 4 11 0 11"/><ellipse class="p" cx="26" cy="46" rx="9" ry="22"/><path class="i" d="M90 24h20v44H90z"/></g><path class="a" d="M92 56l-20 38 17-3 9 14 10-36zM108 56l20 38-17-3-9 14-10-36z"/><circle class="a" cx="100" cy="50" r="19"/><circle class="i" cx="100" cy="50" r="9"/>'
 };
 const $ = i => document.getElementById(i);
 const play = '<svg viewBox="0 0 12 13" aria-hidden="true"><path d="M1 0l11 6.500-11 6.500z"/></svg>';
@@ -2721,13 +3062,15 @@ const PISTAS = { cuesta: 'cuanto cuesta costo precio valor pagar', lleva: 'docum
 const fichero = new Map(TRAMITES.map(t => [t.id, {
   titulo: limpio(t.titulo),
   corto: limpio([t.titulo, t.detalle, t.buscar, ...Object.keys(PISTAS).filter(k => t[k]).map(k => PISTAS[k])].join(' ')) + ' ',
-  largo: limpio(JSON.stringify([t.pasos, t.lleva, t.ojo, t.cuesta, t.fechas, t.fichas]).replace(/\\n/g, ' '))
+  largo: limpio(JSON.stringify([t.pasos, t.lleva, t.ojo, t.cuesta, t.fechas, t.creditos, t.fichas]).replace(/\\n/g, ' '))
 }]));
+/* "51" no debe encontrar "512 KB" */
+const esta = (texto, raiz) => /^ \d+$/.test(raiz) ? new RegExp(raiz + '(?!\\d)').test(texto) : texto.includes(raiz);
 const buscar = q => {
   const todas = limpio(q).split(' ').filter(p => /[a-z0-9]/.test(p)), utiles = todas.filter(p => !RELLENO.has(p));
   const palabras = (utiles.length ? utiles : todas).map(p => [` ${p} `, ' ' + (p.length > 5 && !/\d/.test(p) ? p.slice(0, Math.max(5, p.length - 2)) : p)]);
   const notas = TRAMITES.map(t => {
-    const f = fichero.get(t.id), notas = palabras.map(([entera, raiz]) => (f.titulo.includes(raiz) ? 6 : f.corto.includes(raiz) ? 3 : f.largo.includes(raiz) ? 1 : 0) + (f.corto.includes(entera) ? 2 : 0));
+    const f = fichero.get(t.id), notas = palabras.map(([entera, raiz]) => (esta(f.titulo, raiz) ? 6 : esta(f.corto, raiz) ? 3 : esta(f.largo, raiz) ? 1 : 0) + (f.corto.includes(entera) ? 2 : 0));
     return { id: t.id, corto: notas.every(n => n > 2), hay: notas.filter(Boolean).length, total: notas.reduce((a, b) => a + b, 0) };
   }).sort((a, b) => b.total - a.total);
   const mejor = Math.max(...notas.map(n => n.hay));
