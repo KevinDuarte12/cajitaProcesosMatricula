@@ -761,7 +761,7 @@ const TRAMITES = [
     pasos: {
       '': [
         'Mira las fechas de abajo: solo abre para entrar en los periodos 16-01 y 16-04.',
-        'Llena el formulario de admisión con un correo tuyo que sí revises. Sube los documentos en PDF o JPEG, de máximo 2 MB cada uno.',
+        'Cuando abra la preinscripción, llena el formulario de admisión con un correo tuyo que sí revises. Fuera de esas fechas el formulario no funciona. Sube los documentos en PDF o JPEG, de máximo 2 MB cada uno.',
         'Descarga el recibo de la prueba y págalo antes de la fecha límite.',
         'Espera el correo con el usuario y la clave para presentar la prueba en el Campus Virtual.',
         'Haz la prueba en un computador con cámara y buen internet. Si se te cae la conexión, no la repiten.',
@@ -792,7 +792,7 @@ const TRAMITES = [
       'Si no quedas o no te matriculas a tiempo, puedes intentarlo de nuevo las veces que quieras, pagando otra vez.',
       'Administración en Salud y Regencia de Farmacia tienen cupos limitados, pero no piden prueba.'
     ],
-    enlaces: [['Formulario de admisión', 'https://rca.unad.edu.co/moodle/preinscripcion/preinscripcion_derecho/home.php?Tan5UdE=211&nivel=1,10&asidAYa6tibaNU=2370'], ['Derecho', 'https://estudios.unad.edu.co/preseleccion-derecho'], ['Psicología', 'https://estudios.unad.edu.co/proceso-de-admision-psicologia'], ['Radiología', 'https://estudios.unad.edu.co/preseleccion-tecnologia-en-radiologia-e-imagenes-diagnosticas']],
+    enlaces: [['Derecho', 'https://estudios.unad.edu.co/preseleccion-derecho'], ['Psicología', 'https://estudios.unad.edu.co/proceso-de-admision-psicologia'], ['Radiología', 'https://estudios.unad.edu.co/preseleccion-tecnologia-en-radiologia-e-imagenes-diagnosticas'], ['Formulario de admisión', 'https://rca.unad.edu.co/moodle/preinscripcion/preinscripcion_derecho/home.php?Tan5UdE=211&nivel=1,10&asidAYa6tibaNU=2370']],
     buscar: 'examen de ingreso preseleccion admitidos seleccion cupos derecho psicologia radiologia imagenes diagnosticas proctoring aspirante elegibles entrar a la unad'
   },
   {
@@ -931,7 +931,7 @@ const TRAMITES = [
       'Si ya eres estudiante también puedes ir: se llama reinducción.',
       `¿No logras agendarla? Escríbele a la consejería de la zona, ${escribir(CORREO.consejeria)}, con tu número de documento.`
     ],
-    enlaces: [['Entrar al Campus', IR.campus], ['Página de consejería', 'https://academia.unad.edu.co/pregrado-posgrado/atencion/consejeria-academica'], ['Guías de consejería', 'https://sivisae.unad.edu.co/recursos/2021/micrositio/']],
+    enlaces: [['Entrar al Campus', IR.campus], ['Página de consejería', 'https://academia.unad.edu.co/pregrado-posgrado/atencion/consejeria-academica']],
     buscar: 'induccion reinduccion acogida bienvenida estudiante nuevo caracterizacion consejeria primeros pasos'
   },
   /* ───────────── Armar tu matrícula ───────────── */
@@ -1055,7 +1055,10 @@ const TRAMITES = [
     id: 'credito-adicional', estante: 'armar', dibujo: 'masuno',
     titulo: 'Crédito adicional con gratuidad',
     detalle: 'Si necesitas matricular 15 créditos o más',
-    videos: [{ titulo: 'Matricular créditos adicionales', video: 'https://youtu.be/asp_jKzpAsw', dura: '1:08', de: 'canal oficial de la UNAD' }],
+    videos: [
+      { titulo: 'Matricular créditos adicionales', video: 'https://youtu.be/asp_jKzpAsw', dura: '1:08', de: 'canal oficial de la UNAD' },
+      { titulo: 'Otra explicación', video: 'https://youtu.be/EXmpLMGK9a4', de: 'Gloria Bibiana Quinones Perafan' }
+    ],
     pasos: {
       'Si solo te falta uno (15 créditos)': [
         'Antes de elegir los cursos, marca en el FUS <b>Autorización máx. o mín. créditos</b>. Justifícalo así: “Solicito la máxima de 15 créditos generando recibo de 1 crédito, toda vez que pertenezco a política de gratuidad”.',
@@ -1797,7 +1800,7 @@ const TRAMITES = [
       'Las notas de un periodo salen en el historial cuando la UNAD lo cierra oficialmente.',
       'El historial y el RAI sirven para consultar. Si te piden un documento oficial, pide un <a href="#certificados">certificado de notas</a>.'
     ],
-    enlaces: [['Entrar al Campus', IR.campus], ['Calcular mi nota', 'http://datateca.unad.edu.co/preguntasfrecuentes/notas.html'], ['Manual con imágenes', IR.manuales + 'Manual-Acceso-a-Calificaciones.pdf']],
+    enlaces: [['Entrar al Campus', IR.campus], ['Calcular mi nota', 'https://datateca.unad.edu.co/preguntasfrecuentes/notas.html'], ['Manual con imágenes', IR.manuales + 'Manual-Acceso-a-Calificaciones.pdf']],
     buscar: 'calificaciones promedio historial academico rai registro academico individual cuanto saque nota definitiva calcular'
   },
   {
@@ -1898,7 +1901,7 @@ const TRAMITES = [
       'No todos los cursos son habilitables, por ejemplo algunos prácticos o metodológicos.',
       'Si pagas y no la presentas, no te devuelven el dinero.'
     ],
-    enlaces: [['Servicios en línea', IR.servicios], ['Calcular mi nota', 'http://datateca.unad.edu.co/preguntasfrecuentes/notas.html'], ['Calendario oficial', IR.calendario]],
+    enlaces: [['Servicios en línea', IR.servicios], ['Calcular mi nota', 'https://datateca.unad.edu.co/preguntasfrecuentes/notas.html'], ['Calendario oficial', IR.calendario]],
     buscar: 'habilitacion habilitaciones perdi repetir reprobe raje recuperar materia 2.0 2.9 examen'
   },
   {
@@ -2000,7 +2003,7 @@ const TRAMITES = [
       'Vas atrasado, te cuesta organizar el tiempo o no entiendes el campus.',
       'Estás pensando en retirarte.'
     ],
-    enlaces: [['Escribir a consejería', `mailto:${CORREO.consejeria}`], ['Página de consejería', 'https://academia.unad.edu.co/pregrado-posgrado/atencion/consejeria-academica'], ['Guías y talleres', 'https://sivisae.unad.edu.co/recursos/2021/micrositio/']],
+    enlaces: [['Escribir a consejería', `mailto:${CORREO.consejeria}`], ['Página de consejería', 'https://academia.unad.edu.co/pregrado-posgrado/atencion/consejeria-academica']],
     buscar: 'consejero consejera acompanamiento ayuda desercion retirarme atrasado orientacion apoyo'
   },
   {
@@ -2334,9 +2337,10 @@ const TRAMITES = [
     buscar: 'icfes ecaes tyt prisma examen de estado citacion resultados requisito de grado puntaje'
   },
   {
-    id: 'requisitos-opcion-grado', estante: 'grado', dibujo: 'caminos', marca: 'Compara',
+    id: 'requisitos-opcion-grado', estante: 'grado', dibujo: 'caminos',
     titulo: 'Elegir opción de grado',
     detalle: 'Qué pide cada una y con cuánto se aprueba',
+    videos: [{ titulo: '¿Monografía, investigación o proyecto aplicado?', video: 'https://youtu.be/R5O-goptqmw', de: 'canal oficial de la UNAD' }],
     fichas: [
       ['Proyecto aplicado', [['Créditos aprobados', '75 %'], ['Se aprueba con', '3.0'], ['En qué consiste', 'Propones la solución a un problema real.']]],
       ['Proyecto de investigación', [['Créditos aprobados', '75 %'], ['Se aprueba con', '3.0'], ['En qué consiste', 'Investigas en una línea de tu escuela, con el aval de un docente que esté en un grupo de investigación.']]],
