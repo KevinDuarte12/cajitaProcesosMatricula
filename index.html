@@ -20,14 +20,14 @@
 .armar,.estudiar{--c:#f58634;--sc:var(--tinta);--t:#fddfc9;--a:#fdb913}
 .pagar,.apoyos{--c:#004669;--sc:#fff;--t:#cfe2eb;--a:#f58634}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-padding-top:72px}html.lista{scroll-behavior:smooth}
 html:has(dialog[open]){overflow:hidden}
 body{margin:0;background:var(--fondo);color:var(--texto);font:16px/1.5 Archivo,"Segoe UI",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ol,ul{margin:0}h1,h2{font-stretch:112%;font-weight:800;line-height:1.05;text-wrap:balance;color:var(--titulo)}
 a{color:inherit;text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--boton);outline-offset:3px}
 .ancho{max-width:1240px;margin-inline:auto;padding-inline:max(24px,3vw)}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html.lista{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -133,17 +133,18 @@ button{font:700 16px Archivo,"Segoe UI",Arial,sans-serif;min-height:44px;padding
   <p>Escribe desde tu correo institucional y pon siempre tu nombre completo, documento, programa y centro.</p>
   <div class="grupos">
     <div><h3>CEAD Yopal</h3><p><span id="direccion"></span>. <a href="https://directorio.unad.edu.co/zona-amazonia-orinoquia/yopal">Ver el directorio completo del centro</a>.</p><ul id="yopal"></ul>
-      <h3>Horarios en Yopal</h3><ul class="doble" id="horarios"></ul></div>
-    <div><h3>WhatsApp y teléfono</h3><a class="wa" href="https://wa.me/573232641617">323 264 1617</a><p>Lunes a viernes de 7:00&nbsp;a.&nbsp;m. a 7:00&nbsp;p.&nbsp;m. y sábados de 8:00&nbsp;a.&nbsp;m. a 2:00&nbsp;p.&nbsp;m. Para llamar a alguien de esta lista, marca ese número y la extensión.</p>
+      <h3>Horario en Yopal</h3><ul id="horarios"></ul></div>
+    <div><h3>WhatsApp del CEAD Yopal</h3><a class="wa" href="https://wa.me/573118044764">311 804 4764</a><p>Empieza a responder el 4 de enero de 2027. Lunes a viernes de 8:00&nbsp;a.&nbsp;m. a 12:00&nbsp;m. y de 2:00 a 6:00&nbsp;p.&nbsp;m. Sábados de 8:00&nbsp;a.&nbsp;m. a 12:00&nbsp;m.</p>
+      <h3>WhatsApp a nivel nacional</h3><a class="wa" href="https://wa.me/573232641617">323 264 1617</a>
       <h3>Soporte y otros correos</h3><p>Adjunta siempre una captura de pantalla del error.</p><ul id="soporte"></ul></div>
-    <div id="lideres"><h3>Líderes de escuela en la zona</h3><p>Reingreso, cambio de programa, créditos mínimos y opción de grado.</p><ul class="doble" id="escuelas"></ul>
+    <div id="lideres"><h3>Líderes de escuela en la zona</h3><p>Reingreso, cambio de programa o de malla, créditos mínimos y opción de grado.</p><ul class="doble" id="escuelas"></ul>
       <h3>Zona Amazonía Orinoquía</h3><p>Atienden a todos los centros de la zona, también a Yopal.</p><ul class="doble" id="zona"></ul></div>
     <div id="centros"><h3>Otros centros de la zona</h3><p>Registro y Control, y grados. Si tu centro es de otra zona, búscalo en el <a href="https://directorio.unad.edu.co/registro-y-control">directorio de la UNAD</a>.</p><ul id="otros"></ul></div>
   </div>
 </div></section>
 <footer class="pie"><div class="ancho">
   <p>Guía de consulta. No es la página oficial de la UNAD: los trámites se hacen en <a href="https://www.unad.edu.co">unad.edu.co</a> y en el Campus Virtual, y las fechas, costos y formatos vigentes son los que publique la universidad.</p>
-  <p>Los pasos salen de los videos de la lista <a href="https://www.youtube.com/playlist?list=PLnYwAuuEvka-6iYTdhhv4nPZTv-oTU_qt">UNAD Te Orienta: Trámites y Servicios</a>, de los mensajes de la Monitoría de Acompañamiento Estudiantil 2026, de las <a href="https://sai.unad.edu.co/preguntas-frecuentes/procesos-academicos">preguntas frecuentes del SAI</a> y de los procedimientos <a href="https://sig.unad.edu.co/documentos/sgc/procedimientos/P-7-1.pdf">P-7-1 Grados</a>, <a href="https://sig.unad.edu.co/documentos/sgc/procedimientos/P-7-2.pdf">P-7-2 Inscripción y matrícula</a>, <a href="https://sig.unad.edu.co/documentos/sgc/procedimientos/P-7-3.pdf">P-7-3 Homologaciones</a>, <a href="https://sig.unad.edu.co/documentos/sgc/procedimientos/P-7-4.pdf">P-7-4 Permanencia</a>, <a href="https://sig.unad.edu.co/documentos/sgc/procedimientos/P-7-5.pdf">P-7-5 Suficiencia</a> y <a href="https://sig.unad.edu.co/documentos/sgc/procedimientos/P-7-9.pdf">P-7-9 Opciones de grado</a>. Revisado el 23 de diciembre de 2026.</p>
+  <p>Los pasos salen de los videos de la lista <a href="https://www.youtube.com/playlist?list=PLnYwAuuEvka-6iYTdhhv4nPZTv-oTU_qt">UNAD Te Orienta: Trámites y Servicios</a>, de los mensajes de la Monitoría de Acompañamiento Estudiantil 2026, de las <a href="https://sai.unad.edu.co/preguntas-frecuentes/procesos-academicos">preguntas frecuentes del SAI</a> y de los procedimientos <a href="https://sig.unad.edu.co/documentos/sgc/procedimientos/P-7-1.pdf">P-7-1 Grados</a>, <a href="https://sig.unad.edu.co/documentos/sgc/procedimientos/P-7-2.pdf">P-7-2 Inscripción y matrícula</a>, <a href="https://sig.unad.edu.co/documentos/sgc/procedimientos/P-7-3.pdf">P-7-3 Homologaciones</a>, <a href="https://sig.unad.edu.co/documentos/sgc/procedimientos/P-7-4.pdf">P-7-4 Permanencia</a>, <a href="https://sig.unad.edu.co/documentos/sgc/procedimientos/P-7-5.pdf">P-7-5 Suficiencia</a>, <a href="https://sig.unad.edu.co/documentos/sgc/procedimientos/P-7-9.pdf">P-7-9 Opciones de grado</a> y <a href="https://sig.unad.edu.co/documentos/sgc/procedimientos/P-8-12.pdf">P-8-12 Modificación de programas</a>. Las reglas del cambio de malla salen de los acuerdos que publican la página de cada programa y el <a href="https://sgeneral.unad.edu.co/consejo-academico/acuerdos">Consejo Académico</a>. Revisado el 23 de diciembre de 2026.</p>
 </div></footer>
 
 <style>
@@ -183,6 +184,11 @@ dialog::backdrop{background:#002b42b3}
 .fichas h3{margin-bottom:8px}
 .fichas dl{display:grid;gap:7px;margin:0}
 .fichas dl div{display:flex;flex-wrap:wrap;gap:0 8px;line-height:1.4}.fichas dt{font-weight:750}.fichas dd{margin:0}
+.elegir{margin-block:24px 14px}
+.elegir label{display:block;margin-bottom:10px;font-size:19px;line-height:1.2;font-weight:750}
+.elegir select{appearance:none;width:100%;height:50px;padding:0 42px 0 14px;border:2px solid var(--boton);border-radius:4px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath fill='none' stroke='%23004669' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' d='M2 2l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 15px center/15px;color:var(--tinta);font:500 16px Archivo,"Segoe UI",Arial,sans-serif;text-overflow:ellipsis;cursor:pointer}
+.elegir p{margin-top:8px;font-size:14.5px;line-height:1.4;color:var(--suave)}
+#malla+h3{margin-top:26px}
 .datos{display:grid;gap:12px;margin:22px 0 0;padding-top:18px;border-top:2px solid var(--linea)}
 .datos dt{font-weight:750}.datos dd{margin:0}
 .datos ul{padding-left:20px}
@@ -225,7 +231,10 @@ dialog::backdrop{background:#002b42b3}
    · ¿Un trámite no tiene video? No escribas "videos" y la cajita sale
      con la marca "Paso a paso". Cuando lo consigas, agrégalo.
    · Cada año: cambia PERIODOS, ADMISION, DOCTORADO, GRADOS, SABER y COSTOS.
-   · Si cambia un correo o una persona: corrige CORREO, YOPAL, ZONA o LIDERES.
+   · Si un programa cambia de malla o se vence un plazo: agrega o corrige
+     su renglón en MALLAS.
+   · Si cambia un correo de los que salen en las cajitas: corrige CORREO.
+     Las personas se corrigen en YOPAL, ZONA y LIDERES.
    ═══════════════════════════════════════════════════════════════════ */
 
 /* ── FECHAS ──
@@ -397,8 +406,86 @@ const COSTOS = {
   pruebaIngles: '$228.000'
 };
 
-/* ── A QUIÉN SE LE ESCRIBE ── Los nombres y las extensiones salen del directorio
-   de la UNAD. Estos correos son los que usan las cajitas. */
+/* ── CAMBIOS DE MALLA ── Un renglón por cada programa de pregrado que tiene dos mallas.
+   pagina: lo que va después de estudios.unad.edu.co/plan-de-estudios-  Allá la UNAD publica las mallas y el acuerdo.
+   antes y ahora: la resolución de cada malla.
+   acuerdo: la norma que dice cómo es el cambio. Si no hay, la ficha manda a preguntarle al líder.
+   vence: último mes para terminar con la anterior. Cuando pasa, la ficha cambia sola a "te toca la nueva".
+   da: el tiempo que da el acuerdo. desdeOferta: ese tiempo arranca cuando se empieza a ofrecer la nueva.
+   hasta: si la UNAD da el plazo por periodo y no por mes.
+   pdf: el acuerdo en la Secretaría General, cuando la página del programa no lo trae.
+   viene: el próximo cambio, que ya tiene acuerdo y no ha empezado. Cuando empiece, pasa esos datos al renglón.
+   hoy: la resolución de los programas que solo tienen una malla y les viene otra.
+   toca, nota y ver: lo que solo pasa en ese programa.
+   Los acuerdos nuevos salen en IR.acuerdos. */
+const REVISADO = 'diciembre de 2026'; // última vez que se miró si ya empezaron las mallas que vienen
+const SOLO_TABLA = 'Por regla general puedes elegir, pero el acuerdo publicado solo trae las equivalencias. Pregúntale al líder de tu escuela hasta cuándo se ofrece la anterior.';
+const MALLAS = {
+  'Administración y negocios (ECACEN)': [
+    { programa: 'Administración de Empresas', pagina: 'administracion-de-empresas', antes: '12929 de 2012, renovada por la 09260 de 2018', ahora: '008579 de mayo de 2023', acuerdo: '141 de 2020', da: '2 años', vence: '2025-05' },
+    { programa: 'Contaduría Pública', pagina: 'contaduria-publica-nueva', antes: '12424 de 2018', ahora: '016341 de septiembre de 2024', acuerdo: '397 de 2025', da: '2 años', vence: '2027-07', nota: 'el tiempo se cuenta desde julio de 2025, cuando salió el acuerdo.' },
+    { programa: 'Economía', pagina: 'economia', antes: '10440 de 2015', ahora: '017737 de septiembre de 2023', acuerdo: '094 de 2021', da: '2 años', vence: '2025-09' },
+    { programa: 'Tecnología en Gestión Comercial y de Negocios', pagina: 'tecnologia-en-gestion-comercial-y-de-negocios', antes: '6544 de 2015', ahora: '014429 de agosto de 2023', acuerdo: '015 de 2021', da: '2 años', vence: '2025-08', pdf: 'consejoSuperior/acuerdos/2021/COSU_ACUE_015_20210309.pdf' },
+    { programa: 'Tecnología en Gestión de Agronegocios', pagina: 'tecnologia-en-gestion-de-agronegocios', antes: '12019 de 2013 (Gestión Agropecuaria)', ahora: '07578 de mayo de 2022', acuerdo: '463 de 2023', da: '2 años', vence: '2025-07', ver: 'La malla nueva y el Acuerdo 463 de 2023' },
+    { programa: 'Tecnología en Gestión de Empresas y Organizaciones Solidarias', pagina: 'tecnologia-en-gestion-de-empresas-asociativas-y-organizaciones-comunitarias', antes: '12020 de 2013 (Empresas Asociativas y Organizaciones Comunitarias)', ahora: '005101 de abril de 2022', acuerdo: '013 de 2021', da: '2 años', vence: '2024-04' },
+    { programa: 'Tecnología en Gestión de Obras Civiles y Construcciones', pagina: 'tecnologia-en-gestion-de-obras-civiles-y-construcciones', antes: '095 de 2014', ahora: '006877 de abril de 2023' },
+    { programa: 'Tecnología en Gestión Industrial', pagina: 'tecnologia-en-gestion-industrial', hoy: '16616 de 2013', viene: { acuerdo: '039 de 2021', da: '2 años', pdf: 'consejoAcademico/acuerdos/2021/COAC_ACUE_039_04052021.pdf' } },
+    { programa: 'Tecnología en Gestión de Transportes', pagina: 'tecnologia-en-gestion-de-transportes', antes: '099 de 2014', ahora: '015495 de agosto de 2022', acuerdo: '750 de 2020', da: '2 años', vence: '2024-08', nota: 'el acuerdo deja que la escuela defina desde qué periodo se cuentan. Confírmalo.' }
+  ],
+  'Agro y ambiente (ECAPMA)': [
+    { programa: 'Agronomía', pagina: 'agronomia', antes: '16756 de 2012', ahora: '001902 de febrero de 2020', acuerdo: '331 de 2022', toca: SOLO_TABLA, nota: 'si te pasas, ves además Diseño de Proyectos Rurales (2 créditos) y haces el Servicio Social Unadista.', viene: { acuerdo: '001 de 2026', da: '1 año', pdf: 'consejoAcademico/acuerdos/2026/ACUE_COAC_001_16012026.pdf' } },
+    { programa: 'Ingeniería Agroforestal', pagina: 'ingenieria-agroforestal', antes: '017101 de 2019', ahora: '009418 de abril de 2026', acuerdo: '036 de 2025', da: '2 años', vence: '2028-04', desdeOferta: true, pdf: 'consejoAcademico/acuerdos/2025/ACUE_COAC_036_19112025.pdf' },
+    { programa: 'Ingeniería Ambiental', pagina: 'ingenieria-ambiental', antes: '09532 de 2010', ahora: '014443 de agosto de 2023', acuerdo: '142 de 2024', toca: SOLO_TABLA, nota: 'al pasarte te reconocen máximo 78 créditos y te quedan 85 por ver. El estudio no se paga.' },
+    { programa: 'Zootecnia', pagina: 'zootecnia', antes: 'la de 2017', ahora: 'la de julio de 2019. La resolución sigue siendo la 08086 de 2018', acuerdo: '069 de 2018', nota: 'los cursos sin equivalente se ofrecieron 2 años más. Revisa si los que te faltan siguen abiertos.' },
+    { programa: 'Tecnología en Manejo y Comercialización Agroforestal', pagina: 'tecnologia-en-manejo-y-comercializacion-agroforestal', hoy: '020461 de 2020', viene: { nombre: 'Tecnología en Manejo Agroforestal Geoespacial', acuerdo: '047 de 2026', da: '1 año', pdf: 'consejoAcademico/acuerdos/2026/ACUE_COAC_047_152092026.pdf' } },
+    { programa: 'Tecnología en Producción Agrícola', pagina: 'tecnologia-en-produccion-agricola', antes: '17194 de 2012', ahora: '020462 de octubre de 2020', acuerdo: '332 de 2022', toca: SOLO_TABLA, nota: 'si te pasas, ves además Bioquímica Vegetal (3 créditos) y haces el Servicio Social Unadista.' },
+    { programa: 'Tecnología en Producción Animal', pagina: 'tecnologia-en-produccion-animal', antes: '17682 de 2013', ahora: '005379 de abril de 2023' },
+    { programa: 'Tecnología en Saneamiento Ambiental', pagina: 'tecnologia-en-saneamiento-ambiental', antes: '9533 de 2010', ahora: '013396 de agosto de 2018', viene: { acuerdo: '013 de 2024', da: '2 años', pdf: 'consejoAcademico/acuerdos/2024/COAC_ACUE_013_13082024.pdf' } }
+  ],
+  'Ingeniería y tecnología (ECBTI)': [
+    { programa: 'Diseño Industrial', pagina: 'diseno-industrial', antes: '09010 de 2018', ahora: '024019 de diciembre de 2025', acuerdo: '005 de 2024', da: '4 años', vence: '2029-12' },
+    { programa: 'Ingeniería de Alimentos', pagina: 'ingenieria-de-alimentos', antes: '0575 de 2017', ahora: '14448 de agosto de 2023', acuerdo: '070 de 2022', da: '4 años y medio', vence: '2028-02', desdeOferta: true },
+    { programa: 'Ingeniería de Sistemas', pagina: 'ingenieria-de-sistemas', antes: '07897 de 2018', ahora: '011685 de noviembre de 2019 (hoy, 001032 de 2023)', acuerdo: '002 de 2022', vence: '2024-12', hasta: 'el segundo semestre de 2024' },
+    { programa: 'Ingeniería de Telecomunicaciones', pagina: 'ingenieria-de-telecomunicaciones', antes: '14518 de 2013', ahora: '015494 de agosto de 2022', acuerdo: '037 de 2026', vence: '2027-12', hasta: 'el segundo semestre de 2027', nota: 'en el primer semestre de 2027 solo se ofrecen los cursos del periodo 10. Si te faltan de otros, pregunta ya.', ver: 'Las dos mallas, el Acuerdo 011 de 2021 con las equivalencias y el 037 de 2026 con las fechas' },
+    { programa: 'Ingeniería Electrónica', pagina: 'ingenieria-electronica', antes: '13155 de 2013', ahora: '010431 de junio de 2022', acuerdo: '038 de 2026', vence: '2027-12', hasta: 'el segundo semestre de 2027', nota: 'en el primer semestre de 2027 solo se ofrecen los cursos del periodo 10. Si te faltan de otros, pregunta ya.', ver: 'Las dos mallas y el Acuerdo 010 de 2021 con las equivalencias', pdf: 'consejoAcademico/acuerdos/2026/ACUE_COAC_038_15072026.pdf' },
+    { programa: 'Ingeniería Industrial', pagina: 'ingenieria-industrial', antes: '05867 de 2015', ahora: '001985 de febrero de 2024', acuerdo: '018 de 2021', da: '4 años y medio', vence: '2028-08', desdeOferta: true, nota: 'el cronograma del acuerdo cierra en 2026, pero dice que se corre según cuándo empiece la nueva. Confirma la fecha.' },
+    { programa: 'Ingeniería Multimedia', pagina: 'ingenieria-multimedia', antes: '000310 de 2019', ahora: '023488 de noviembre de 2025', acuerdo: '045 de 2024', da: '4 años', vence: '2029-11', desdeOferta: true },
+    { programa: 'Tecnología en Automatización Electrónica Industrial', pagina: 'tecnologia-en-automatizacion-electronica-industrial', antes: '4342 de 2013', ahora: '020924 de noviembre de 2020', acuerdo: '003 de 2019', nota: 'las electivas sin equivalente se ofrecieron 2 años más. Revisa si las que te faltan siguen abiertas.', viene: { acuerdo: '059 de 2026', da: '2 años', pdf: 'consejoAcademico/acuerdos/2026/ACUE_COAC_059_06102026.pdf' } },
+    { programa: 'Tecnología en Calidad Alimentaria', pagina: 'tecnologia-en-calidad-alimentaria', antes: '1378 de 2010 (Tecnología de Alimentos)', ahora: '07749 de mayo de 2018', toca: 'La UNAD menciona un plan de equivalencias, el Acuerdo 2157 de 2018, pero no lo publica. Pídeselo al líder de tu escuela.' },
+    { programa: 'Tecnología en Desarrollo de Software', pagina: 'tecnologia-en-desarrollo-de-software', antes: '13156 de 2013, modificada por la 1239 de 2014', ahora: '025437 de diciembre de 2021', acuerdo: '012 de 2021', toca: 'Sí, si todavía te faltan cursos: los de la anterior se ofrecieron hasta el periodo 16-01 de 2026. Si solo te falta el grado, la opción de grado va hasta el segundo semestre de 2026 y el título hasta el primero de 2027.' },
+    { programa: 'Tecnología en Gestión de Redes Inalámbricas', pagina: 'tecnologia-en-gestion-de-redes-inalambricas', antes: '4341 de 2013 (Sistemas de Comunicaciones Inalámbricas)', ahora: '008431 de junio de 2020', acuerdo: '005 de 2019', nota: 'las electivas sin equivalente se ofrecieron 2 años más. Revisa si las que te faltan siguen abiertas.' },
+    { programa: 'Tecnología en Logística Industrial', pagina: 'tecnologia-en-logistica-industrial', antes: '4343 de 2013', ahora: '020463 de octubre de 2020', acuerdo: '004 de 2019', nota: 'los cursos sin equivalente se ofrecieron 3 años más. Revisa si los que te faltan siguen abiertos.' },
+    { programa: 'Tecnología en Producción de Audio', pagina: 'tecnologia-en-produccion-de-audio', antes: '05859 de 2015', ahora: '023926 de diciembre de 2023', acuerdo: '019 de 2021', da: '2 años y medio', vence: '2026-06' }
+  ],
+  'Educación (ECEDU)': [
+    { programa: 'Licenciatura en Educación Infantil', pagina: 'licenciatura-en-educacion-infantil', antes: '06633 de 2015 (Pedagogía Infantil)', ahora: '010239 de junio de 2024', acuerdo: '038 de 2021', vence: '2026-08', hasta: 'el periodo 8-03 de 2026' },
+    { programa: 'Licenciatura en Etnoeducación', pagina: 'licenciatura-en-etnoeducacion', antes: '11684 de 2019, modificada por la 007055 de 2020', ahora: '009109 de abril de 2026', acuerdo: '024 de 2025', da: '2 años', vence: '2028-04' },
+    { programa: 'Licenciatura en Filosofía', pagina: 'licenciatura-en-filosofia', antes: '11163 de 2010', ahora: '12423 de julio de 2018', acuerdo: '019 de 2017', nota: 'la anterior es de 2010. Pregunta si los cursos que te faltan todavía se ofrecen.', viene: { acuerdo: '010 de 2024', da: '2 años', nota: 'Si te pasas, necesitas inglés B2.', pdf: 'consejoAcademico/acuerdos/2024/COAC_ACUE_010_12062024.pdf' } },
+    { programa: 'Licenciatura en Lenguas Extranjeras con Énfasis en Inglés', pagina: 'licenciatura-en-lenguas-extranjeras-con-enfasis-en-ingles-nueva', antes: '09864 de 2018', ahora: '018456 de octubre de 2024', acuerdo: '006 de 2024', vence: '2027-12', hasta: 'el periodo 16-04 de 2027' },
+    { programa: 'Licenciatura en Matemáticas', pagina: 'licenciatura-en-matematicas', antes: '001049 de 2019', ahora: '011119 de julio de 2025', acuerdo: '046 de 2024', da: '2 años', vence: '2027-07', nota: 'si te pasas, necesitas inglés B1 para graduarte.' }
+  ],
+  'Salud (ECISA)': [
+    { programa: 'Administración en Salud', pagina: 'administracion-en-salud', antes: '17744 de 2014', ahora: '24218 de diciembre de 2021', toca: 'Depende de lo que te falte. Los cursos de la anterior y la Práctica Profesional I se ofrecieron hasta el periodo 16-04 de 2026. La Práctica II va hasta el 16-01 de 2027 y la III hasta el 16-04 de 2027.', nota: 'el programa pide no cambiarte sin consultar antes tu caso. Las fechas y el Acuerdo 010 de 2020 están en la <a href="https://academia.unad.edu.co/practicas-profesionales/administracion-en-salud" target="_blank" rel="noopener">página de sus prácticas</a>.' },
+    { programa: 'Tecnología en Regencia de Farmacia', pagina: 'tecnologia-en-regencia-de-farmacia', antes: '08200 de 2015', ahora: '1309 de febrero de 2023', acuerdo: '040 de 2021', da: '3 años', vence: '2026-02', pdf: 'consejoAcademico/acuerdos/2021/COAC_ACUE_040_04052021.pdf' },
+    { programa: 'Tecnología en Radiología e Imágenes Diagnósticas', pagina: 'tecnologia-en-radiologia-e-imagenes-diagnosticas', hoy: '16975 de 2016', viene: { acuerdo: '044 de 2022', da: '3 años', nota: 'Pero sus cursos dejan de ofrecerse antes: el cierre toma cerca de un año.', pdf: 'consejoAcademico/acuerdos/2022/COAC_ACUE_044_12072022.pdf' } },
+    { programa: 'Tecnología en Seguridad y Salud en el Trabajo', pagina: 'tecnologia-en-seguridad-y-salud-en-el-trabajo', antes: '14301 de 2015', ahora: '10456 de junio de 2023' }
+  ],
+  'Ciencias jurídicas y políticas (ECJP)': [
+    { programa: 'Ciencia Política', pagina: 'ciencia-politica', antes: '002133 de 2019', ahora: '008061 de marzo de 2026', acuerdo: '003 de 2025', toca: 'No, si entraste antes del periodo 16-04 de 2026: tu malla sigue igual y la puedes terminar hasta 2029. Si quieres, te puedes pasar.' },
+    { programa: 'Tecnología en Gestión Jurídica de la Información', pagina: 'tecnologia-en-gestion-juridica-de-la-informacion', hoy: '014542 de 2019', viene: { nombre: 'Tecnología en Gestión Jurídica Digital', acuerdo: '038 de 2025', da: '4 años', pdf: 'consejoAcademico/acuerdos/2025/ACUE_COAC_038_19112025.pdf' } }
+  ],
+  'Sociales, artes y humanidades (ECSAH)': [
+    { programa: 'Artes Visuales', pagina: 'artes-visuales', antes: '13946 de 2015', ahora: '020540 de octubre de 2022', acuerdo: '097 de 2021', da: '2 años', vence: '2024-10', nota: 'si aprobaste menos del 37 % del plan, el acuerdo te pasa a la nueva.', pdf: 'consejoAcademico/acuerdos/2021/COAC_ACUE_097_132072021.pdf' },
+    { programa: 'Comunicación Social', pagina: 'comunicacion-social', antes: '13179 de 2012 y 07896 de 2018', ahora: '019845 de octubre de 2020 (hoy, 001074 de 2023)', acuerdo: '073 de 2018', nota: 'las electivas sin equivalente se ofrecieron 2 años más. Revisa si las que te faltan siguen abiertas.', ver: 'Las dos mallas y las equivalencias (Acuerdo 081 de 2020)', pdf: 'consejoAcademico/acuerdos/2018/COAC_ACUE_073_20181217.pdf' },
+    { programa: 'Filosofía', pagina: 'filosofia', antes: '10583 de 2015', ahora: '014430 de agosto de 2023', acuerdo: '041 de 2021', da: '2 años', vence: '2025-08', nota: 'si ya habías aprobado los 18 créditos electivos disciplinares, te quedas con la de 2015. Si te pasas, ves Griego, 15 créditos electivos y haces el Servicio Social Unadista.' },
+    { programa: 'Gestión Deportiva', pagina: 'gestion-deportiva', antes: '1045 de 2019', ahora: '011562 de julio de 2025', acuerdo: '008 de 2026', da: '2 años', vence: '2027-07', nota: 'los 2 años se cuentan desde julio de 2025, cuando el Ministerio aprobó la nueva. Si ya aprobaste más de tres periodos, el acuerdo te deja en la de 2019.', pdf: 'consejoAcademico/acuerdos/2026/ACUE_COAC_008_10032026.pdf' },
+    { programa: 'Música', pagina: 'musica', antes: '07862 de 2017', ahora: '023939 de diciembre de 2023' },
+    { programa: 'Psicología', pagina: 'psicologia', antes: '3443 de 2014', ahora: '012986 de julio de 2022', acuerdo: '017 de 2023', toca: 'Depende de tus créditos. Con hasta 39 aprobados de la de 2014 puedes elegir. Con más de 39, el acuerdo ya no te deja pasar: sigues en la tuya.', nota: 'si te pasas, ves 28 créditos de cursos nuevos y haces el Servicio Social Unadista. Si vuelves por reingreso con más de 39, pide asesoría en el CEAD para saber en cuál sigues. La de 2014 ya se está cerrando: mira la charla del programa en los videos de esta cajita.', ver: 'La malla nueva y el enlace al <a href="https://estudios.unad.edu.co/plan-de-estudios-psicologia-antiguo" target="_blank" rel="noopener">plan antiguo</a>', pdf: 'consejoAcademico/acuerdos/2023/COAC_ACUE_017_11072023.pdf' }
+  ]
+};
+
+/* ── A QUIÉN SE LE ESCRIBE ── Los correos que usan las cajitas. Los nombres y las
+   extensiones están en las listas de más abajo y en el directorio del CEAD Yopal. */
 const CORREO = {
   registro: 'ryc.yopal@unad.edu.co',
   grados: 'grados.yopal@unad.edu.co',
@@ -415,17 +502,19 @@ const CORREO = {
   soporteCampus: 'soporte.campus@unad.edu.co'
 };
 
-/* Para qué, quién atiende, correo */
+const DIRECCION = 'Transversal 18 # 14-65';
+const HORARIO = 'lunes a viernes de 8:00 a. m. a 12:00 m. y de 2:00 a 6:00 p. m. Sábados de 8:00 a. m. a 12:00 m.'; /* atención general del centro */
+
+/* ── ENLACES de la UNAD que se repiten. Si la universidad cambia uno, se corrige solo aquí ── */
+/* ── CONTACTOS DE LA SECCIÓN "¿A QUIÉN LE ESCRIBO?" ── Salen del directorio de la UNAD. */
 const YOPAL = [
   ['Registro y Control: matrícula, recibos, reingreso y certificados', 'María Martha Molina Robles, ext. 3705<br>Ana María Quebrada Molina, ext. 3704', CORREO.registro],
   ['Grados', '', CORREO.grados],
   ['Dirección del centro: supletorios', 'María del Rosario Díaz Olaya, ext. 3701', CORREO.centro]
 ];
 
-const DIRECCION = 'Carrera 15 # 14-65, barrio La Corocora';
 const HORARIOS = [
-  ['Registro y Control', 'Lunes a viernes de 9:00 a. m. a 12:00 m. y de 2:00 a 7:00 p. m. Sábados de 8:00 a. m. a 1:00 p. m.'],
-  ['Docentes', 'Lunes a viernes de 2:00 a 8:00 p. m. Sábados de 8:00 a. m. a 12:00 m. y de 1:00 a 5:00 p. m.']
+  ['Atención general', 'Lunes a viernes de 8:00 a. m. a 12:00 m. y de 2:00 a 6:00 p. m. Sábados de 8:00 a. m. a 12:00 m.']
 ];
 
 const ZONA = [
@@ -469,7 +558,6 @@ const CENTROS = [
   ['San José del Guaviare', 'ryc.sanjosedelguaviare@unad.edu.co', 'grados.sanjosedelguaviare@unad.edu.co']
 ];
 
-/* ── ENLACES de la UNAD que se repiten. Si la universidad cambia uno, se corrige solo aquí ── */
 const IR = {
   matriculas: 'https://estudios.unad.edu.co/inscripciones-y-matriculas',
   simulador: 'https://sai.unad.edu.co/simulador-de-matricula',
@@ -482,7 +570,8 @@ const IR = {
   campus: 'https://campus0a.unad.edu.co/campus/index.php',
   sai: 'https://sai.unad.edu.co/',
   manuales: 'https://sai.unad.edu.co/images/2026/',
-  fus: 'https://sig.unad.edu.co/documentos/sgc/formatos/F-7-2-1.docx',
+  directorio: 'https://directorio.unad.edu.co/zona-amazonia-orinoquia/yopal',
+  fus: 'https://academia.unad.edu.co/pregrado-posgrado/atencion/formato-unico-de-solicitudes', /* la página, no el archivo: así siempre baja el vigente */
   requisitos: 'https://estudios.unad.edu.co/requisitos',
   gratuidad: 'https://estudios.unad.edu.co/politica-de-gratuidad-unad',
   programas: 'https://estudios.unad.edu.co/carreras',
@@ -492,7 +581,9 @@ const IR = {
   costos: 'https://estudios.unad.edu.co/costos',
   calendario: 'https://estudios.unad.edu.co/images/2026/calendario-2027.pdf',
   agendaGrados: 'https://agenda.unad.edu.co/index.php/calendarios/calendario-grados',
-  reglamento: 'https://sgeneral.unad.edu.co/images/documentos/consejoAcademico/acuerdos/2013/COAC_ACUE_029_20131213.pdf'
+  reglamento: 'https://sgeneral.unad.edu.co/images/documentos/consejoAcademico/acuerdos/2013/COAC_ACUE_029_20131213.pdf',
+  acuerdos: 'https://sgeneral.unad.edu.co/consejo-academico/acuerdos',
+  normas: 'https://sgeneral.unad.edu.co/images/documentos/'
 };
 
 /* id, título del estante, nombre corto para el menú */
@@ -543,6 +634,8 @@ const CREDITOS = [
   'En todo el año: máximo 51'
 ];
 const escribir = c => `<a href="mailto:${c}">${c}</a>`;
+/* El líder de cada escuela se busca en el directorio del CEAD Yopal */
+const lider = (texto = 'líder de tu escuela') => `<a href="#lideres">${texto}</a>`;
 const llamar = n => `<a href="tel:${n.replace(/\D/g, '')}">${n}</a>`;
 const RYC = `Registro y Control de Yopal (${escribir(CORREO.registro)})`;
 const SAI = 'En el <b>Campus Virtual</b> entra a Sistema de Atención Integral (SAI) → Formulario de atención virtual.';
@@ -628,7 +721,7 @@ const TRAMITES = [
     imagen: { src: 'img/fus-ejemplo.jpg', ancho: 619, alto: 800, alt: 'Formato Único de Solicitudes de ejemplo. Están resaltadas en rojo tres partes: los datos del estudiante, el tipo de solicitud con su justificación y la firma del estudiante.', pie: 'Ejemplo de la Monitoría de Acompañamiento Estudiantil 2026: las partes en rojo son las que se llenan siempre.' },
     pasos: {
       '': [
-        'Descarga el formato e imprímelo.',
+        `Abre la <a href="${IR.fus}" target="_blank" rel="noopener">página del FUS en la UNAD</a>, baja hasta el botón <b>FUS - Descargar formato</b> e imprímelo. Así siempre llenas el vigente.`,
         'Llena la fecha, el centro (Yopal) y tus datos (casillas 1 a 9): documento, nacimiento, nombres, programa, los dos correos y celular.',
         'En <b>Tipo de solicitud</b> marca con una X lo que vas a pedir.',
         'En <b>Justificación</b> explica qué pides y por qué, en dos o tres líneas.',
@@ -816,35 +909,6 @@ const TRAMITES = [
     buscar: 'examen de ingreso preseleccion admitidos seleccion cupos derecho psicologia radiologia imagenes diagnosticas proctoring aspirante elegibles entrar a la unad'
   },
   {
-    id: 'postular-gratuidad', estante: 'entrar', dibujo: 'cero',
-    titulo: 'Postularte a gratuidad',
-    detalle: 'Para nuevos y antiguos que aún no tienen el beneficio',
-    videos: [
-      { titulo: 'Postulación paso a paso', video: 'https://youtu.be/AXcTn9_3jzs', dura: '4:57', de: 'canal oficial de la UNAD' },
-      { titulo: 'Preguntas sobre la gratuidad', video: 'https://youtu.be/xSadHkoQ9tY', de: 'canal oficial de la UNAD, febrero de 2026' }
-    ],
-    pasos: {
-      '': [
-        'Confirma que cumples: no tener título profesional y estar en uno de los grupos (estrato 1, 2, 3 o sin estrato; Sisbén IV A, B o C; o población priorizada).',
-        'Entra al micrositio de gratuidad y busca el correo habilitado para tu centro, <b>Yopal</b>.',
-        'Descarga la plantilla de Excel y llénala sin cambiarle nada, ni el formato ni el nombre.',
-        'Prepara un PDF por documento, de máximo 350 KB, con estos nombres: <b>documento</b>, <b>acta</b>, <b>diploma</b>, <b>icfes</b> y <b>soporte</b>. La foto va en JPG o PNG.',
-        'Envía todo en un solo correo, con el asunto que pide el micrositio. Si eres aspirante, desde el correo que escribiste en la plantilla; si ya eres estudiante, desde tu <b>@unadvirtual.edu.co</b>.',
-        'Espera la respuesta con el estado. Si algo quedó mal, manda una postulación nueva y completa; no respondas el mismo correo.'
-      ]
-    },
-    lleva: 'Documento, acta y diploma de bachiller, resultado del Saber 11 (ICFES), foto y el soporte de tu grupo: Sisbén, estrato, víctimas, indígenas o campesinos.',
-    ojo: [
-      'Solo abre por convocatoria, con cupos limitados y por orden de llegada. La de 16-04 de 2026 fue del 17 de junio al 1 de julio: mira en el micrositio si ya salió la que sigue.',
-      'Mándala a un solo centro y para un solo programa. Si la envías a varios, la anulan.',
-      'Hay programas que no reciben nuevos con gratuidad. La lista está en el micrositio.',
-      'Si llevas más de un año sin matricularte, adjunta también el FUS de <a href="#reingreso">reingreso</a>.',
-      '¿Ya estudiaste con gratuidad? El beneficio sigue activo y no te postulas otra vez. Mira <a href="#que-cubre-gratuidad">qué cubre y cuándo se pierde</a>.'
-    ],
-    enlaces: [['Micrositio de gratuidad', IR.gratuidad]],
-    buscar: 'puedo estudiar gratis matricula cero beneficio gobierno convocatoria sisben estrato plantilla politica de gratuidad postulacion'
-  },
-  {
     id: 'homologacion', estante: 'entrar', dibujo: 'homologar',
     titulo: 'Homologar estudios',
     detalle: 'Para que te reconozcan cursos que ya aprobaste',
@@ -876,8 +940,8 @@ const TRAMITES = [
     ojo: [
       'El contenido de cada curso debe parecerse en un 85 % al de la UNAD. Te pueden reconocer hasta el 75 % de los créditos del programa.',
       'Para el convenio con el SENA ya debes tener el diploma y el acta cuando te inscribes.',
-      '¿Vienes de otro programa de la UNAD? Los cursos comunes se reconocen solos. Por los demás, pregúntale al <a href="#lideres">líder de tu escuela</a>.',
-      'Si te postulaste a <a href="#postular-gratuidad">gratuidad</a>, espera esa respuesta antes de pedir un convenio de homologación.',
+      `¿Vienes de otro programa de la UNAD? Los cursos comunes se reconocen solos. Por los demás, pregúntale al ${lider()}.`,
+      'Si te postulaste a gratuidad, espera esa respuesta antes de pedir un convenio de homologación.',
       'Si crees que faltó un curso, pide la revisión en los 3 meses siguientes al acuerdo. Solo miran los documentos que ya entregaste.'
     ],
     enlaces: [['Entrar al SIHO', 'https://homologacion.unad.edu.co/alumno/'], ['Preguntas frecuentes', 'https://sai.unad.edu.co/preguntas-frecuentes/homologacion'], ['Convenios de homologación', 'https://estudios.unad.edu.co/validaciones/convenios-homologaciones?types[0]=1']],
@@ -891,7 +955,7 @@ const TRAMITES = [
     pasos: {
       '': [
         'En el Formato Único de Solicitudes (FUS) marca <b>Solicitud de reingreso</b> y escribe por qué vuelves. ' + FUS_LISTO,
-        'Desde tu correo institucional, envíalo al <a href="#lideres">líder de tu escuela</a> para que lo revise y lo apruebe. Pon nombre completo, documento, programa, centro y teléfono.',
+        `Desde tu correo institucional, envíalo al ${lider()} para que lo revise y lo apruebe. Pon nombre completo, documento, programa, centro y teléfono.`,
         `Cuando te lo devuelvan firmado, envíalo a ${RYC}.`,
         'Con el reingreso aprobado, haz la inscripción, pide tus descuentos y <a href="#matricula">matricúlate</a>.'
       ]
@@ -899,7 +963,7 @@ const TRAMITES = [
     cuesta: 'No tiene costo.',
     tarda: 'La escuela responde en 3 a 5 días hábiles.',
     ojo: [
-      'Vuelves al plan de estudios más reciente de tu programa: pregúntale al líder qué cambió.',
+      'Vuelves a la malla más reciente de tu programa. En <a href="#cambio-malla">Cambio de malla</a> está cómo te reconocen lo que ya aprobaste.',
       'Si vuelves a otro programa, marca también el <a href="#cambio-programa">cambio de programa</a>: ese sí se paga.',
       'Matricúlate pronto: después de aprobado, tu plan de estudios queda activo solo por 30 o 60 días.',
       '¿No puedes entrar a tu correo institucional? <a href="#correo-institucional">Recupéralo primero</a>.'
@@ -1011,10 +1075,61 @@ const TRAMITES = [
     creditos: CREDITOS,
     ojo: [
       'Con gratuidad se cubren hasta 14 créditos. Si tu lista suma 15 o más, abre <a href="#credito-adicional">Crédito adicional con gratuidad</a>.',
-      '¿Dudas con un curso? Pregúntale al <a href="#lideres">líder de tu escuela</a> antes de matricularlo.'
+      '¿Tu programa cambió de malla? Mira si te toca en <a href="#cambio-malla">Cambio de malla</a>.',
+      `¿Dudas con un curso? Pregúntale al ${lider()} antes de matricularlo.`
     ],
     enlaces: [['Entrar al Campus', IR.campus], ['Ver la malla de mi programa', IR.programas]],
     buscar: 'malla mallar maya pei plan individual materias asignaturas electivas prerrequisitos cursos avance pensum profundizacion'
+  },
+  {
+    id: 'cambio-malla', estante: 'armar', dibujo: 'mallas',
+    titulo: 'Cambio de malla',
+    detalle: 'Si te toca la nueva y cómo te pasas',
+    videos: [
+      { titulo: 'Consultar tu plan individual', video: 'https://youtu.be/qkFZRcw_cdw', dura: '2:21', de: 'canal oficial de la UNAD' },
+      { titulo: 'La transición en Administración', video: 'https://youtu.be/ZPG3DWq-pGw', dura: '44:44', de: 'ogarciah1' },
+      { titulo: 'El cierre del plan antiguo de Psicología', video: 'https://youtu.be/RhikDAW2gYY', dura: '48:11', de: 'Programa Psicología, UNAD' }
+    ],
+    fichas: [
+      ['¿Te toca la malla nueva?', [
+        ['Puedes elegir', 'si sigues matriculado y no se ha vencido el plazo para terminar con la tuya.'],
+        ['Te toca', 'si vuelves por <a href="#reingreso">reingreso</a>, si pasaste más de un año sin matricularte o si el plazo ya se venció.'],
+        ['Entras directo a la nueva', 'si es tu primera matrícula en el programa.'],
+        ['Si ya vas terminando', 'puedes seguir en la tuya si completas el 100 % antes de que se venza el plazo de tu programa. Si no alcanzas, pasas a la nueva. En algunos, como Psicología y Gestión Deportiva, también cuenta cuánto llevas: mira la ficha de tu programa.']
+      ]]
+    ],
+    programas: MALLAS,
+    pasos: {
+      'Antes de decidir': [
+        'Abre tu <a href="#mallear-plan">plan de estudio individual</a> (PEI) y compáralo con las dos mallas que están en la página del programa. Así sabes cuál tienes y qué cursos ya aprobaste.',
+        'Abre el acuerdo de tu programa y busca tus cursos en la tabla de equivalencias: dice cuál te reconocen por cada uno. Si no lo encuentras, pídeselo al líder.',
+        'Cuenta los créditos que te faltarían en cada malla. Si puedes elegir, ese número te dice cuál te conviene.',
+        `Si tienes dudas, pídele al ${lider()} que te asesore sobre si es necesario que te cambies a la nueva resolución.`
+      ],
+      'Para pasarte a la nueva': [
+        `Descarga el <a href="${IR.fus}" target="_blank" rel="noopener">FUS</a> en la página de la UNAD.`,
+        'En <b>Tipo de solicitud</b> marca <b>Cambio de programa</b>.',
+        'En <b>Justificación</b> escribe que te vas a cambiar a la nueva resolución de la malla del programa que estás cursando. Pon el nombre del programa y aclara que es el mismo.',
+        `Fírmalo y envíalo desde tu correo institucional al ${lider('correo de tu escuela')}.`,
+        'El líder de escuela lo revisa y decide si lo aprueba. Si lo aprueba, lo firma y lo envía por correo a Registro y Control.',
+        'Registro y Control te avisa por correo que ya quedaste con la malla nueva.',
+        'Revisa que tu PEI muestre la malla nueva y haz la <a href="#matricula">matrícula</a> con esos cursos.'
+      ],
+      'Si vuelves por reingreso': [
+        'Haz el <a href="#reingreso">reingreso</a>. Por regla general entras a la malla más reciente: aquí no se elige.',
+        'El líder revisa tu registro, te aplica las equivalencias y te dice en el FUS o por correo a qué plan entras.',
+        'Mira tu PEI antes de matricular. Si falta un curso que sí tenía equivalente, avísale.'
+      ]
+    },
+    ojo: [
+      'Mientras haya plazo, tú decides: el artículo 119 del reglamento dice que los antiguos se acogen “de manera voluntaria”.',
+      'La malla anterior se cierra por partes, empezando por los primeros semestres. Si te faltan cursos de esos, pregunta ya si todavía se ofrecen.',
+      'Un curso que no está en la tabla no tiene equivalente. Y los cursos nuevos sin equivalente toca verlos.',
+      'Si pierdes un curso que sí tiene equivalente, lo repites con el curso nuevo.',
+      'No es una <a href="#homologacion">homologación</a>: si hay acuerdo de transición, ese trámite no se hace. Los acuerdos publicados no mencionan ningún cobro.'
+    ],
+    enlaces: [['Descargar el FUS', IR.fus], ['Entrar al Campus', IR.campus], ['Ver los líderes de escuela', '#lideres'], ['Acuerdos del Consejo Académico', IR.acuerdos], ['Reglamento estudiantil', IR.reglamento]],
+    buscar: 'malla nueva malla vieja antigua anterior plan nuevo plan antiguo cambiaron la malla cambio de plan de estudios plan de transicion acuerdo del consejo academico equivalencias acogerme acogerse obligatorio pensum maya renovacion curricular registro calificado resolucion pasarme'
   },
   {
     id: 'matricula-gratuidad', estante: 'armar', dibujo: 'lista',
@@ -1040,7 +1155,7 @@ const TRAMITES = [
       '¿Necesitas 15 créditos o más? Antes de elegir los cursos abre <a href="#credito-adicional">Crédito adicional con gratuidad</a>.'
     ],
     enlaces: [['Ir a matrículas', IR.matriculas], ['Manual con imágenes', IR.manuales + 'Manual-Matricula-estudiantes-con-PG.pdf']],
-    buscar: 'antiguo renovar politica puedo estudiar pg 14 creditos liquidacion matricularme'
+    buscar: 'matricula cero antiguo renovar politica puedo estudiar pg 14 creditos liquidacion matricularme'
   },
   {
     id: 'que-cubre-gratuidad', estante: 'armar', dibujo: 'paraguas', marca: 'Para consultar',
@@ -1066,11 +1181,10 @@ const TRAMITES = [
     ],
     ojo: [
       'Cubre un solo programa. Si estudias <a href="#dos-programas">dos a la vez</a>, el otro lo pagas tú.',
-      'Los tecnólogos sí pueden tenerla para seguir con la carrera profesional.',
-      '¿Todavía no la tienes? Mira <a href="#postular-gratuidad">Postularte a gratuidad</a>.'
+      'Los tecnólogos sí pueden tenerla para seguir con la carrera profesional.'
     ],
     enlaces: [['Micrositio de gratuidad', IR.gratuidad]],
-    buscar: 'politica de gratuidad beneficio condiciones perder pierdo renovar cuantos periodos creditos cubre no cubre aplazar cambio de programa puedo estudiar gratis'
+    buscar: 'matricula cero politica de gratuidad beneficio condiciones perder pierdo renovar cuantos periodos creditos cubre no cubre aplazar cambio de programa puedo estudiar gratis'
   },
   {
     id: 'credito-adicional', estante: 'armar', dibujo: 'masuno',
@@ -1111,7 +1225,7 @@ const TRAMITES = [
     videos: [{ titulo: 'Créditos permitidos', video: 'https://youtu.be/bMW8eDrqXCU', dura: '1:45', de: 'canal oficial de la UNAD' }],
     pasos: {
       '': [
-        'Escribe al <a href="#lideres">líder de escuela</a> del segundo programa. Pregunta qué cursos se comparten y si tu caso se puede.',
+        `Escribe al ${lider('líder de escuela')} del segundo programa. Pregunta qué cursos se comparten y si tu caso se puede.`,
         'Reparte los créditos: entre los dos programas puedes llevar máximo 21 por semestre y 51 al año.',
         `Pregunta cómo se genera el segundo recibo a ${RYC}.`,
         'Haz la <a href="#matricula">matrícula</a> de cada programa en las mismas fechas.'
@@ -1135,7 +1249,7 @@ const TRAMITES = [
         'Confirma que es tu caso: estás finalizando el programa y necesitas menos de 9 créditos en un periodo de 16 semanas, o menos de 2 en el de 8 semanas.',
         'En el FUS marca <b>Autorización máx. o mín. créditos</b> y explica por qué la necesitas.',
         'En la tabla escribe código, nombre y créditos de cada curso, y en Novedad pon <b>Matricular</b>. ' + FUS_LISTO,
-        'Envíalo al <a href="#lideres">líder de tu escuela</a> para que lo aprueben.',
+        `Envíalo al ${lider()} para que lo aprueben.`,
         'Si lo aprueban, le envían la autorización a Registro y Control, que te habilita en el Campus.',
         'Ahí ya puedes ver la oferta y matricular los créditos autorizados.'
       ]
@@ -1337,6 +1451,11 @@ const TRAMITES = [
         'Dale <b>Consultar acta de matrícula</b> y luego enviar o reenviar.',
         'Te llegan al correo el acta, el carné, la programación académica y el reglamento. La clave para abrirlos es tu número de documento.',
         'Si es tu primera matrícula, <a href="#legalizar-matricula">entrega los documentos</a> y agenda la <a href="#induccion">inducción</a>.'
+      ],
+      'Para terminar de legalizar tu matrícula': [
+        'Imprime el acta de matrícula y <b>fírmala</b>.',
+        'Llévala a Registro y Control con el <b>comprobante de pago</b>.',
+        `Si estás lejos, envía las dos cosas por mensajería certificada, por ejemplo Servientrega, a: Registro y Control, CEAD Yopal, ${DIRECCION}, Yopal (Casanare). El acta tiene que ir impresa y firmada, junto con el comprobante de pago.`
       ]
     },
     lleva: 'El recibo que pagaste y tu documento.',
@@ -1347,7 +1466,7 @@ const TRAMITES = [
       'Sin el acta generada no puedes pedir cambios, adiciones ni aplazamientos en las fechas de novedades.'
     ],
     enlaces: [['Generar mi acta', IR.acta], ['Entrar al Campus', IR.campus]],
-    buscar: 'confirmar pago legalizar carnet carne programacion academica reglamento activar cursos formalizar duplicado'
+    buscar: 'confirmar pago legalizar carnet carne programacion academica reglamento activar cursos formalizar duplicado acta firmada comprobante servientrega mensajeria enviar direccion'
   },
   {
     id: 'legalizar-matricula', estante: 'pagar', dibujo: 'carpeta',
@@ -1377,7 +1496,7 @@ const TRAMITES = [
       'Soporte de los descuentos, si te aplicaron alguno',
       'Diploma y acta del SENA, si entras por ese convenio'
     ],
-    fechas: `Horario de Registro y Control: ${HORARIOS[0][1].toLowerCase().replace('sábados', 'Sábados')}`,
+    fechas: `Horario de atención: ${HORARIO}`,
     ojo: [
       'Son en físico: el centro de Yopal no recibe documentos digitales.',
       'Mientras falten papeles quedas matriculado en cursos libres, no en el programa.',
@@ -1409,7 +1528,7 @@ const TRAMITES = [
       'Soportes: por ejemplo, los dos pagos o la incapacidad',
       'Copia del documento de identidad',
       'Certificación bancaria',
-      '<a href="https://sig.unad.edu.co/documentos/sgc/formatos/F-4-4-22.xlsx" target="_blank" rel="noopener">Formato de información de terceros</a>',
+      'Formato de información de terceros. Se descarga en la <a href="https://visae.unad.edu.co/estudiantes/devoluciones" target="_blank" rel="noopener">página de devoluciones</a>, en tu motivo',
       'Si la cuenta es de otra persona: carta que la autorice, su documento, su certificación bancaria y otro formato con sus datos'
     ],
     fechas: porPeriodo({ 'Por fuerza mayor': 'devolucion' }),
@@ -1434,7 +1553,7 @@ const TRAMITES = [
     pasos: {
       '': [
         'Confirma que estás en las fechas de novedades de tu periodo y que ya tienes el <a href="#acta-matricula">acta de matrícula</a>.',
-        'Descarga el Formato Único de Solicitudes (FUS), marca la novedad, explica el motivo y llena la tabla con el nombre, código y créditos de cada curso. Fírmalo.',
+        'Descarga el <a href="#fus">Formato Único de Solicitudes (FUS)</a>, marca la novedad, explica el motivo y llena la tabla con el nombre, código y créditos de cada curso. Fírmalo.',
         SAI,
         'En tema elige el trámite: cambio, adición, aplazamiento o cancelación de cursos.',
         'Dale Guardar borrador, adjunta el FUS y dale <b>Radicar</b>.'
@@ -1526,7 +1645,7 @@ const TRAMITES = [
       '¿No te aparece la opción? Pídelo con el FUS, como explica <a href="#novedades">Novedades de cursos</a>.'
     ],
     enlaces: [['Entrar al Campus', IR.campus], ['Página de aplazamientos', 'https://estudios.unad.edu.co/estudia-en-la-unad/aplazamientos']],
-    buscar: 'aplazamiento congelar semestre pausar guardar creditos no puedo seguir retirarme'
+    buscar: 'aplazamiento congelar suspender semestre periodo pausar guardar creditos no puedo seguir retirarme'
   },
   {
     id: 'aplazamiento-extemporaneo', estante: 'cursos', dibujo: 'urgencia',
@@ -1637,7 +1756,7 @@ const TRAMITES = [
     pasos: {
       '': [
         'En el FUS marca <b>Cambio de programa</b> y escribe en qué programa estás, a cuál quieres pasar y por qué. ' + FUS_LISTO,
-        'Desde tu correo institucional, envíalo al <a href="#lideres">líder</a> del programa nuevo y espera su aprobación.',
+        `Desde tu correo institucional, envíalo al ${lider('líder')} del programa nuevo y espera su aprobación.`,
         SAI,
         'Elige el tema <b>Recibo de pago – cambio de programa</b>, escribe de cuál a cuál te cambias, adjunta el FUS autorizado y radica.',
         'Descarga el recibo en el botón Respuesta y págalo.',
@@ -1647,6 +1766,7 @@ const TRAMITES = [
     cuesta: `${COSTOS.cambioPrograma}.${VIGENTES}`,
     tarda: 'El recibo, 3 a 5 días hábiles.',
     ojo: [
+      '¿Sigues en tu programa y lo que cambió fue la malla? Eso es un <a href="#cambio-malla">cambio de malla</a>.',
       'Pregunta cuáles de los cursos que ya aprobaste te sirven en el programa nuevo antes de pagar.',
       'Si llevas más de dos periodos sin estudiar, pide en el mismo FUS el <a href="#reingreso">reingreso</a>.',
       'Para pasar a Psicología también presentas la <a href="#admision">prueba de admisión</a>.',
@@ -1771,7 +1891,7 @@ const TRAMITES = [
       ['Administración en Salud', '288 horas de práctica.']
     ]]],
     ojo: [
-      `<b>A quién escribirle en la zona:</b> prácticas pedagógicas, ${escribir(CORREO.practicasPedagogicas)}; Psicología, ${escribir(CORREO.psicologia)}; los demás programas, al <a href="#lideres">líder de tu escuela</a>.`,
+      `<b>A quién escribirle en la zona:</b> prácticas pedagógicas, ${escribir(CORREO.practicasPedagogicas)}; Psicología, ${escribir(CORREO.psicologia)}; los demás programas, al ${lider()}.`,
       'Para que te afilien a la ARL debes tener EPS o Sisbén.',
       'En las licenciaturas solo tramitan un convenio nuevo si vives en zona rural a más de 2 horas, en otro país o tienes una discapacidad.'
     ],
@@ -1799,7 +1919,7 @@ const TRAMITES = [
     },
     cuesta: 'Se paga como 3 créditos, pero no suman a los créditos de tu programa.',
     ojo: [
-      'Si tu plan de estudios es antiguo, pregúntale al <a href="#lideres">líder de tu escuela</a> si te aplica.',
+      `Si tu plan de estudios es antiguo, pregúntale al ${lider()} si te aplica.`,
       'Dudas del servicio social: <a href="mailto:sissu@unad.edu.co">sissu@unad.edu.co</a>.'
     ],
     enlaces: [['Página del SISSU', 'https://vider.unad.edu.co/index.php/servicio-sissu'], ['Entrar al Campus', IR.campus]],
@@ -1978,7 +2098,7 @@ const TRAMITES = [
         'Cuando lo apruebes, pide que te lo homologuen: cada nivel equivale a 3 créditos.'
       ],
       'Si tu escuela te lo pide para graduarte': [
-        'Pregúntale al <a href="#lideres">líder de tu escuela</a> si tu programa lo exige y qué nivel pide.',
+        `Pregúntale al ${lider()} si tu programa lo exige y qué nivel pide.`,
         'En la misma página inscríbete al <b>English Proficiency Test</b>, la prueba de salida, y paga el recibo.'
       ]
     },
@@ -2152,7 +2272,7 @@ const TRAMITES = [
     pasos: {
       '': [
         'Mira la lista de semilleros y elige un tema que te guste. No tiene que ser de tu mismo centro.',
-        `Escribe a ${escribir(CORREO.investigacion)} o al <a href="#lideres">líder de tu escuela</a>. Pon tu nombre completo, escuela, programa y centro.`,
+        `Escribe a ${escribir(CORREO.investigacion)} o al ${lider()}. Pon tu nombre completo, escuela, programa y centro.`,
         'Crea tu hoja de vida de investigador en CvLAC y tu código ORCID. Son gratis y te los van a pedir.',
         'Ve a las reuniones y apoya un proyecto. Así puedes llegar a encuentros y estancias.'
       ]
@@ -2243,7 +2363,7 @@ const TRAMITES = [
       'Si es de un curso': [
         'Escribe a tu tutor por el correo interno del curso. Si no te atreves o no sabes cómo, pide ayuda en <a href="#consejeria">consejería</a>.',
         'Si no se resuelve, escribe al director del curso.',
-        'Después, al <a href="#lideres">líder de tu escuela</a> en la zona.',
+        `Después, al ${lider()} en la zona.`,
         'Si nadie lo resuelve, radica una <a href="#pqrs">PQRS</a>.'
       ]
     },
@@ -2259,8 +2379,8 @@ const TRAMITES = [
       'Escribe siempre y guarda las respuestas: en el paso siguiente te van a pedir lo que ya te dijeron.',
       'Para reclamar una nota hay muy pocos días: mira <a href="#revision-nota">Pedir revisión de una nota</a>.'
     ],
-    enlaces: [['Entrar al Campus', IR.campus], ['Preguntas frecuentes', 'https://sai.unad.edu.co/preguntas-frecuentes/procesos-academicos']],
-    buscar: 'problema queja tutor docente no responde a quien acudir director de curso lider zonal instancia reclamo ayuda'
+    enlaces: [['Directorio del CEAD Yopal', IR.directorio], ['Entrar al Campus', IR.campus], ['Preguntas frecuentes', 'https://sai.unad.edu.co/preguntas-frecuentes/procesos-academicos']],
+    buscar: 'problema queja tutor docente no responde a quien acudir director de curso lider zonal instancia reclamo ayuda contactos directorio correos telefonos extensiones'
   },
   {
     id: 'pqrs', estante: 'apoyos', dibujo: 'megafono',
@@ -2328,7 +2448,7 @@ const TRAMITES = [
         'En tema elige <b>Recibo de pago – Certificados y/o constancias</b>. Escribe que es para contenidos analíticos y cuántos cursos son.',
         'Radica, descarga el recibo en la respuesta y págalo.',
         'Descarga tu <a href="#ver-notas">registro académico</a> y resalta los cursos que necesitas.',
-        'Escríbele al <a href="#lideres">líder de tu escuela</a>, con copia al líder nacional del programa y el asunto <b>Solicitud de Contenidos Analíticos</b>. Adjunta el recibo pagado y el registro, y di si los quieres en físico o en digital.'
+        `Escríbele al ${lider()}, con copia al líder nacional del programa y el asunto <b>Solicitud de Contenidos Analíticos</b>. Adjunta el recibo pagado y el registro, y di si los quieres en físico o en digital.`
       ]
     },
     cuesta: `${COSTOS.certificado} por cada curso.${VIGENTES}`,
@@ -2389,7 +2509,7 @@ const TRAMITES = [
       ['Obra artística', [['Para quién', 'Solo Música y Artes Visuales, y es la que les corresponde'], ['Créditos aprobados', '90 %'], ['Se aprueba con', '3.0'], ['En qué consiste', 'Se matricula al cursar Taller Integral I.']]]
     ],
     ojo: [
-      'No todos los programas ofrecen todas las opciones: confírmalo con el <a href="#lideres">líder de tu escuela</a>.',
+      `No todos los programas ofrecen todas las opciones: confírmalo con el ${lider()}.`,
       'Desde que terminas las materias tienes 12 meses para acabar la opción de grado. Si no alcanzas, mira <a href="#continuidad-academica">Continuidad académica</a>.',
       'Cuando la tengas clara, <a href="#opcion-grado">regístrala</a>.',
       '¿Es de una especialización o una maestría? Mira <a href="#opcion-grado-posgrado">Opción de grado en posgrado</a>.'
@@ -2415,7 +2535,7 @@ const TRAMITES = [
       ],
       'Diplomado o créditos de posgrado': [
         'En el FUS marca la opción y justifica cuál quieres cursar. ' + FUS_LISTO,
-        'Envíalo al <a href="#lideres">líder de tu escuela</a> para que dé el visto bueno.',
+        `Envíalo al ${lider()} para que dé el visto bueno.`,
         `Con el visto bueno, envíalo a ${RYC}.`,
         'Cuando te envíen el recibo, págalo en las fechas de matrícula.'
       ],
@@ -2441,7 +2561,7 @@ const TRAMITES = [
       '': [
         'Cuenta el tiempo: tienes 12 meses calendario desde que terminas el plan de estudios.',
         'Si no alcanzaste, marca en el FUS <b>Continuidad académica</b> y explica en qué va tu opción de grado. ' + FUS_LISTO,
-        'Envíalo al <a href="#lideres">líder de tu escuela</a> para que dé el visto bueno.',
+        `Envíalo al ${lider()} para que dé el visto bueno.`,
         `Con el visto bueno, envíalo a ${RYC}.`,
         'Paga el recibo y sigue con tu trabajo.'
       ]
@@ -2473,7 +2593,7 @@ const TRAMITES = [
     lleva: [
       'Documento de identidad por las dos caras',
       'Registro Académico Individual (RAI)',
-      '<a href="https://sig.unad.edu.co/documentos/sgc/formatos/F-7-9-8.docx" target="_blank" rel="noopener">Acta de sustentación</a> y calificación de la opción de grado. Si fueron créditos de posgrado, sirve el RAI',
+      'Acta de sustentación y calificación de la opción de grado. El formato se descarga en la <a href="https://academia.unad.edu.co/pregrado-posgrado/proximos-a-graduarse/grados" target="_blank" rel="noopener">página de grados</a>. Si fueron créditos de posgrado, sirve el RAI',
       'Diploma y acta de bachiller: son dos documentos',
       'Resultado de Saber Pro o Saber TyT',
       'Foto 3 × 4 con fondo azul',
@@ -2813,7 +2933,7 @@ const TRAMITES = [
       'Soporte de los descuentos, si te aplicaron alguno',
       'Para doctorado, también diploma y acta de maestría'
     ],
-    fechas: `Horario de Registro y Control: ${HORARIOS[0][1].toLowerCase().replace('sábados', 'Sábados')}`,
+    fechas: `Horario de atención: ${HORARIO}`,
     ojo: [
       'Son en físico: el centro de Yopal no recibe documentos digitales.',
       'Se hace una sola vez, con la primera matrícula del posgrado.',
@@ -2878,7 +2998,7 @@ const TRAMITES = [
       'Documento de identidad por las dos caras',
       'Diploma y acta de tu título profesional: son dos documentos',
       'Registro Académico Individual (RAI)',
-      '<a href="https://sig.unad.edu.co/documentos/sgc/formatos/F-7-9-8.docx" target="_blank" rel="noopener">Acta de sustentación</a> y calificación de la opción de grado. Si fue seminario o créditos de maestría, sirve el Plan de Estudios Individual (PEI)',
+      'Acta de sustentación y calificación de la opción de grado. El formato se descarga en la <a href="https://academia.unad.edu.co/pregrado-posgrado/proximos-a-graduarse/grados" target="_blank" rel="noopener">página de grados</a>. Si fue seminario o créditos de maestría, sirve el Plan de Estudios Individual (PEI)',
       'Foto 3 × 4 con fondo azul'
     ],
     cuesta: `Grado ordinario, ${COSTOS.gradoOrdinario}. Extraordinario o por ventanilla, ${COSTOS.gradoExtra}.${VIGENTES}`,
@@ -2913,7 +3033,6 @@ const DIBUJOS = {
   calendario: '<rect class="p" x="42" y="12" width="116" height="88" rx="3"/><path class="i" d="M42 15a3 3 0 0 1 3-3h110a3 3 0 0 1 3 3v19H42zM64 4h7v14h-7zM129 4h7v14h-7z"/><g class="c">' + Array.from({ length: 15 }, (_, i) => i === 7 ? '' : `<rect x="${54 + (i % 5) * 19}" y="${43 + Math.floor(i / 5) * 18}" width="12" height="11"/>`).join('') + '</g><rect class="a" x="89" y="57" width="18" height="18" rx="2"/>',
   /* Inscribirte */
   sobre: '<rect class="p" x="30" y="14" width="116" height="76" rx="3"/><path class="r" d="M34 20l54 42 54-42"/><g transform="rotate(-30 150 74)"><rect class="ra" x="112" y="64" width="40" height="21" rx="10.5"/><rect class="ra" x="139" y="64" width="40" height="21" rx="10.5"/></g>',
-  cero: '<path class="p" d="M80 8h98v90l-12.2-9-12.3 9-12.2-9-12.3 9-12.2-9-12.3 9-12.2-9L80 98z"/><text x="131" y="68" font-size="48">$0</text><path class="i" d="M8 30l38-16 38 16-38 16z"/><path class="i" d="M24 41v14c10 9 34 9 44 0V41l-22 9z"/><path class="ra" style="stroke-width:4" d="M80 33v27"/>',
   admision: '<rect class="p" x="16" y="10" width="76" height="84" rx="4"/><path class="r" style="stroke-width:6" d="M34 30v12c0 14 9 20 20 20s20-6 20-20V30M54 24v54"/><rect class="p" x="108" y="10" width="76" height="84" rx="4"/><path class="r" d="M146 24v54M122 34h48M134 80h24"/><path class="a" d="M110.500 58L122 34l11.500 24a11.500 8 0 0 1-23 0zM158.500 58L170 34l11.500 24a11.500 8 0 0 1-23 0z"/><path class="c" d="M110.500 58L122 34l11.500 24zM158.500 58L170 34l11.500 24z"/>',
   homologar: '<rect class="p" x="14" y="12" width="62" height="80" rx="3"/><path class="r" d="M27 30h36M27 46h36M27 62h20"/><path class="r" style="stroke-width:7" d="M89 44h22M89 60h22"/><rect class="p" x="124" y="12" width="62" height="80" rx="3"/><path class="r" d="M137 30h36M137 46h20"/><circle class="a" cx="168" cy="76" r="18"/><path class="r" d="M160 76l6 6 10-12"/>',
   puerta: '<path class="i" d="M98 6h58v92H98z"/><path class="p" d="M156 6l28 9v89l-28-6z"/><circle class="i" cx="164" cy="56" r="3.5"/><path class="ra" d="M18 26c0 28 18 34 42 34h58m-18-18l18 18-18 18"/>',
@@ -2921,6 +3040,7 @@ const DIBUJOS = {
   camino: '<path class="r" stroke-dasharray="1 10" d="M34 82c34 18 40-26 68-24s22 32 46 26"/><circle class="i" cx="30" cy="76" r="11"/><circle class="p" cx="30" cy="76" r="4"/><path class="a" d="M150 6c16 0 28 12 28 27 0 19-28 45-28 45s-28-26-28-45c0-15 12-27 28-27z"/><circle class="p" cx="150" cy="33" r="11"/>',
   /* Armar tu matrícula */
   pasos: '<path class="r" d="M36 52h128"/><circle class="p" cx="34" cy="52" r="23"/><circle class="p" cx="98" cy="52" r="23"/><circle class="a" cx="164" cy="52" r="27"/><text x="34" y="64" font-size="32">1</text><text x="98" y="64" font-size="32">2</text><path class="r" style="stroke-width:6" d="M152 53l9 9 16-19"/>',
+  mallas: [0, 1, 2, 3, 4, 5].map(i => cel(8 + i % 2 * 36, 11 + (i >> 1) * 31, G)).join('') + '<path class="ra" d="M85 52h30m-13-13l13 13-13 13"/>' + [V, V, A, P, P, P].map((k, i) => cel(127 + i % 2 * 36, 11 + (i >> 1) * 31, k)).join(''),
   malla: '<path class="c" d="M35 21h11M75 21h11M115 21h11M155 21h11M35 52h11M75 52h11M115 52h11M155 52h11M35 83h11M75 83l11-31M115 83h11M155 83l11-31"/>' + [[V, V, A, P, G], [V, V, A, P, P], [V, G, V, A, P]].map((f, j) => f.map((k, i) => cel(6 + i * 40, 11 + j * 31, k)).join('')).join(''),
   lista: '<rect class="p" x="32" y="5" width="94" height="94" rx="3"/><g class="r"><path d="M46 26l6 6 11-12M46 52l6 6 11-12M46 78l6 6 11-12"/><path d="M76 27h34M76 53h26M76 79h20"/></g><circle class="a" cx="146" cy="60" r="34"/><text x="146" y="74" font-size="40">14</text>',
   masuno: '<g class="p">' + Array.from({ length: 14 }, (_, i) => `<rect x="${8 + (i % 5) * 21}" y="${22 + Math.floor(i / 5) * 21}" width="17" height="17"/>`).join('') + '</g><path class="r" style="stroke-width:7" d="M126 52h20M136 42v20"/><rect class="a" x="158" y="33" width="38" height="38"/><text x="177" y="63" font-size="32">1</text>',
@@ -3050,13 +3170,18 @@ const PISTAS = { cuesta: 'cuanto cuesta costo precio valor pagar', lleva: 'docum
 const fichero = new Map(TRAMITES.map(t => [t.id, {
   titulo: limpio(t.titulo),
   corto: limpio([t.titulo, t.detalle, t.buscar, ...Object.keys(PISTAS).filter(k => t[k]).map(k => PISTAS[k])].join(' ')) + ' ',
-  largo: limpio(JSON.stringify([t.pasos, t.lleva, t.ojo, t.cuesta, t.fechas, t.creditos, t.fichas]).replace(/\\n/g, ' '))
+  largo: limpio(JSON.stringify([t.pasos, t.lleva, t.ojo, t.cuesta, t.fechas, t.creditos, t.fichas, Object.values(t.programas || {}).flat().map(m => Object.values(m))]).replace(/\\n/g, ' '))
 }]));
+/* "homologación", "homologaciones" y "homologarme" buscan lo mismo que "homologar" */
+const raizDe = p => {
+  const corta = p.replace(/(aciones|acion|[aei]r[mst]e)$/, '');
+  return corta !== p && corta.length > 4 ? corta : p.length > 5 && !/\d/.test(p) ? p.slice(0, Math.max(5, p.length - 2)) : p;
+};
 /* "51" no debe encontrar "512 KB" */
 const esta = (texto, raiz) => /^ \d+$/.test(raiz) ? new RegExp(raiz + '(?!\\d)').test(texto) : texto.includes(raiz);
 const buscar = q => {
   const todas = limpio(q).split(' ').filter(p => /[a-z0-9]/.test(p)), utiles = todas.filter(p => !RELLENO.has(p));
-  const palabras = (utiles.length ? utiles : todas).map(p => [` ${p} `, ' ' + (p.length > 5 && !/\d/.test(p) ? p.slice(0, Math.max(5, p.length - 2)) : p)]);
+  const palabras = (utiles.length ? utiles : todas).map(p => [` ${p} `, ' ' + raizDe(p)]);
   const notas = TRAMITES.map(t => {
     const f = fichero.get(t.id), notas = palabras.map(([entera, raiz]) => (esta(f.titulo, raiz) ? 6 : esta(f.corto, raiz) ? 3 : esta(f.largo, raiz) ? 1 : 0) + (f.corto.includes(entera) ? 2 : 0));
     return { id: t.id, corto: notas.every(n => n > 2), hay: notas.filter(Boolean).length, total: notas.reduce((a, b) => a + b, 0) };
@@ -3110,11 +3235,46 @@ document.addEventListener('securitypolicyviolation', e => {
   if (actual && /^(frame|child|default)-src/.test(e.effectiveDirective)) sinVideo(actual, 'Esta vista previa no deja ver videos. En la página publicada sí se ven en este recuadro.');
 });
 
-/* ── Abrir y cerrar la cajita. La dirección #id abre cada una directamente ── */
+/* ── Cambio de malla: la ficha del programa que se elige en la lista ── */
+const mallas = Object.values(MALLAS).flat();
+const elegida = () => mallas[$('programa')?.value];
+const siToca = m => {
+  if (m.hoy) return `Todavía no: en ${REVISADO} la nueva no había empezado. Para saber si ya empezó, mira si la página del programa muestra otra resolución.`;
+  if (m.toca) return m.toca;
+  if (!m.acuerdo) return 'El acuerdo de este cambio no aparece en la página del programa ni en la lista del Consejo Académico. Pregúntale al líder de tu escuela hasta cuándo puedes terminar con la anterior.';
+  if (!m.vence) return 'Puedes elegir: el acuerdo no dice hasta cuándo se puede terminar con la anterior.';
+  const mes = m.hasta || `${MESES[m.vence.slice(5) - 1]} de ${m.vence.slice(0, 4)}`, da = `El acuerdo da ${m.da} para terminar con la anterior`;
+  if (m.desdeOferta) return m.vence < HOY.slice(0, 7) ? `${da} desde que se empezó a ofrecer la nueva, y ya pudieron cumplirse. Pregúntale al líder de tu escuela.` : `Puedes elegir. ${da} desde que se empezó a ofrecer la nueva: por lo menos hasta ${mes}. Después te toca.`;
+  return m.vence < HOY.slice(0, 7) ? `Sí, si no has terminado. ${m.da ? `${da}, y ya se cumplieron.` : `La anterior se podía terminar hasta ${mes}.`}` : `Puedes elegir. ${m.da ? da + ':' : 'La anterior se puede terminar'} hasta ${mes}. Después te toca.`;
+};
+const fichaMalla = m => {
+  const sigla = Object.keys(MALLAS).find(g => MALLAS[g].includes(m)).match(/\((\w+)\)/)[1], [, quien, correo] = LIDERES.find(([area]) => area.startsWith(sigla));
+  const afuera = (u, n) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`, norma = a => afuera(IR.normas + a.pdf, `Acuerdo ${a.acuerdo}`);
+  const pagina = afuera(`https://estudios.unad.edu.co/plan-de-estudios-${m.pagina}`, 'página del programa'), res = r => (/^\d/.test(r) ? 'Resolución ' : '') + r;
+  const v = m.viene, plazo = v && `${v.nombre ? `Se va a llamar ${v.nombre}. ` : ''}Cuando empiece, el ${norma(v)} te da ${v.da} para terminar con la de ${m.hoy ? 'hoy' : m.ahora.match(/\d{4}$/)?.[0] || 'hoy'}. Después te toca.${v.nota ? ' ' + v.nota : ''}`;
+  return [m.programa, [
+    ['¿Te toca la nueva?', siToca(m)],
+    ...(m.hoy ? [['Malla de hoy:', res(m.hoy) + '.'], ['La que viene:', plazo], ['Dónde verlo:', `La malla de hoy está en la ${pagina}.`]] : [
+      ['Malla anterior:', res(m.antes) + '.'],
+      ['Malla nueva:', res(m.ahora) + '.'],
+      ...(m.nota ? [['Ten en cuenta:', m.nota]] : []),
+      ...(v ? [['Viene otra malla:', `En ${REVISADO} no había empezado. ${plazo}`]] : []),
+      ['Dónde verlo:', `${m.ver || 'Las dos mallas' + (m.acuerdo && !m.pdf ? ` y el Acuerdo ${m.acuerdo}` : '')} están en la ${pagina}${m.pdf ? ` y las reglas, en el ${norma(m)}` : ''}.`]
+    ]),
+    [`Líder de tu escuela (${sigla}):`, `${quien}. ${escribir(correo)}`]
+  ]];
+};
+
+/* ── Abrir y cerrar la cajita. La dirección #id abre cada una directamente.
+   Al saltar de una cajita a otra o a los contactos se guarda dónde iba, para volver ahí con "atrás" ── */
+const verMalla = () => { $('malla').innerHTML = elegida() ? junto(fichas([fichaMalla(elegida())])) : ''; };
+const recordar = () => { try { history.replaceState({ y: dlg.scrollTop, programa: $('programa')?.value }, ''); } catch { } };
 const DATOS = [['lleva', 'Ten a la mano'], ['cuesta', 'Cuánto cuesta'], ['fechas', 'Fechas'], ['creditos', 'Cuántos créditos puedes matricular'], ['tarda', 'Cuánto tarda']];
 const puntos = l => `<ul>${l.map(x => `<li>${x}</li>`).join('')}</ul>`;
 const cuadro = ([cab, ...filas]) => `<table><thead><tr>${cab.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${filas.map(([a, ...r]) => `<tr><th scope="row">${a}</th>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 const valor = d => !Array.isArray(d) ? d : Array.isArray(d[0]) ? cuadro(d) : puntos(d);
+const fichas = l => l.map(([n, f]) => `<section><h3>${n}</h3><dl>${f.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></section>`).join('');
+const lista = grupos => `<div class="elegir"><label for="programa">Cómo va en tu programa</label><select id="programa"><option value="">Elige el programa</option>${Object.entries(grupos).map(([g, l]) => `<optgroup label="${g}">${l.map(m => `<option value="${mallas.indexOf(m)}">${m.programa}</option>`).join('')}</optgroup>`).join('')}</select><p>Están los pregrados que ya cambiaron de malla o que tienen un cambio en camino. Si el tuyo no está o es un posgrado, busca su plan de transición en los <a href="${IR.acuerdos}" target="_blank" rel="noopener">acuerdos del Consejo Académico</a> o pregúntale al ${lider()}. Las fechas salen del plazo de cada acuerdo: confírmalas antes de decidir.</p></div><div class="fichas" id="malla" aria-live="polite"></div>`;
 const abrir = t => {
   abierta = t;
   const datos = DATOS.filter(([k]) => t[k]).map(([k, n]) => `<div><dt>${n}</dt><dd>${valor(t[k])}</dd></div>`).join('');
@@ -3123,10 +3283,11 @@ const abrir = t => {
   $('dlg-d').textContent = t.detalle;
   $('pantalla').innerHTML = $('credito').innerHTML = '';
   $('cintas').innerHTML = t.videos?.length > 1 ? t.videos.map(v => `<button type="button">${v.titulo}${v.dura ? ` (${v.dura})` : ''}</button>`).join('') : '';
-  $('pasos').innerHTML = junto(Object.entries(t.pasos || {}).map(([si, p]) => `<h3>${si || 'Paso a paso'}</h3><ol>${p.map(x => `<li><div>${x}</div></li>`).join('')}</ol>`).join('') +
-    (t.fichas ? `<div class="fichas">${t.fichas.map(([n, f]) => `<section><h3>${n}</h3><dl>${f.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></section>`).join('')}</div>` : '') +
+  const pasos = Object.entries(t.pasos || {}).map(([si, p]) => `<h3>${si || 'Paso a paso'}</h3><ol>${p.map(x => `<li><div>${x}</div></li>`).join('')}</ol>`).join('');
+  const cuadros = t.fichas ? `<div class="fichas">${fichas(t.fichas)}</div>` : '';
+  $('pasos').innerHTML = junto((t.programas ? cuadros + lista(t.programas) + pasos : pasos + cuadros) +
     (datos ? `<dl class="datos">${datos}</dl>` : '') +
-    `<div class="enlaces">${t.enlaces.map(([n, u]) => `<a href="${u}"${u.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener"'}>${n}</a>`).join('')}</div>`);
+    `<div class="enlaces">${t.enlaces.map(([n, u]) => `<a href="${u}"${/^(mailto:|#)/.test(u) ? '' : ' target="_blank" rel="noopener"'}>${n}</a>`).join('')}</div>`);
   $('ojo').innerHTML = junto(t.ojo ? `<h3>${t.tituloOjo || 'Ten en cuenta'}</h3>${puntos(t.ojo)}` : '') +
     `<div class="copiar"><button type="button" id="copiar-pasos">Copiar ${t.pasos ? 'los pasos' : 'la información'}</button>${enLinea ? '<button type="button" id="copiar-enlace">Copiar el enlace</button>' : ''}</div>`;
   if (t.imagen) {
@@ -3134,8 +3295,10 @@ const abrir = t => {
     $('pantalla').innerHTML = `<a href="${i.src}" target="_blank" rel="noopener"><img src="${i.src}" width="${i.ancho}" height="${i.alto}" alt="${i.alt}"></a>`;
     $('credito').textContent = i.pie;
   } else if (t.videos) ponerVideo(t.videos[0]);
+  const iba = history.state;
+  if (iba?.programa) { $('programa').value = iba.programa; verMalla(); }
   if (!dlg.open) dlg.showModal();
-  dlg.scrollTop = 0;
+  dlg.scrollTop = iba?.y || 0;
   $('dlg-t').focus({ preventScroll: true });
 };
 const ruta = () => {
@@ -3155,23 +3318,28 @@ dlg.addEventListener('close', () => {
 $('cerrar').addEventListener('click', () => dlg.close());
 
 /* ── Copiar: los pasos como mensaje para enviar por correo o WhatsApp, o solo el enlace ── */
+const completo = u => u[0] !== '#' ? u : enLinea ? location.href.split('#')[0] + u : IR.directorio;
 const plano = h => {
   const d = new DOMParser().parseFromString(h.replace(/<br>/g, ' '), 'text/html').body;
-  d.querySelectorAll('a[href^="http"]').forEach(a => a.append(` (${a.href})`));
+  d.querySelectorAll('a[href^="http"], a[href="#lideres"]').forEach(a => a.append(` (${completo(a.getAttribute('href'))})`));
   d.querySelectorAll('.colores span').forEach(s => s.append(s.nextElementSibling ? '; ' : '.'));
   d.querySelectorAll('.colores').forEach(s => s.prepend(' '));
   return d.textContent.replace(/\s+/g, ' ').trim();
 };
 const guiones = l => !Array.isArray(l[0]) ? l.map(x => '- ' + plano(x)).join('\n')
   : l.slice(1).map(([a, ...r]) => `- ${plano(a)}: ${r.map((c, i) => (r.length > 1 ? l[0][i + 1].toLowerCase() + ' ' : '') + plano(c)).join('; ')}`).join('\n');
+/* En cambio de malla, el mensaje lleva la ficha del programa elegido */
+const enFichas = t => [...(t.fichas || []), ...(t.programas && elegida() ? [fichaMalla(elegida())] : [])]
+  .map(([n, f]) => n.replace(/([^?])$/, '$1:') + '\n' + f.map(([a, b]) => `- ${a.replace(/([^?:])$/, '$1:')} ${plano(b)}`).join('\n'));
 const mensaje = t => [
   t.titulo.toUpperCase(),
+  ...(t.programas ? enFichas(t) : []),
   ...Object.entries(t.pasos || {}).map(([si, p]) => (si ? si + ':\n' : '') + p.map((x, i) => `${i + 1}. ${plano(x)}`).join('\n')),
-  ...(t.fichas || []).map(([n, f]) => n + ':\n' + f.map(([a, b]) => `- ${a}: ${plano(b)}`).join('\n')),
+  ...(t.programas ? [] : enFichas(t)),
   ...DATOS.filter(([k]) => t[k]).map(([k, n]) => Array.isArray(t[k]) ? `${n}:\n${guiones(t[k])}` : `${n}: ${plano(t[k])}`),
   t.ojo && `${t.tituloOjo || 'Ten en cuenta'}:\n${guiones(t.ojo)}`,
   t.videos && t.videos.map(v => `Video, ${v.titulo.toLowerCase()}: ${v.video}`).join('\n'),
-  t.enlaces.map(([n, u]) => `${n}: ${u.replace('mailto:', '').replace('?cc=', ', con copia a ')}`).join('\n'),
+  t.enlaces.map(([n, u]) => `${n}: ${completo(u).replace('mailto:', '').replace('?cc=', ', con copia a ')}`).join('\n'),
   enLinea && `Esta cajita: ${location.href}`
 ].filter(Boolean).join('\n\n');
 const copiar = async (boton, texto) => {
@@ -3184,8 +3352,10 @@ const copiar = async (boton, texto) => {
   boton.textContent = listo ? 'Copiado' : 'No se pudo copiar';
   setTimeout(() => { boton.textContent = antes; }, 2500);
 };
+dlg.addEventListener('change', e => { if (e.target.id === 'programa') verMalla(); });
 dlg.addEventListener('click', e => {
   if (e.target === dlg) return dlg.close();
+  if (e.target.closest('a[href^="#"]')) recordar();
   const b = e.target.closest('button');
   if (b?.parentElement === $('cintas')) ponerVideo(abierta.videos[[...$('cintas').children].indexOf(b)]);
   if (b?.id === 'copiar-pasos') copiar(b, mensaje(abierta));
@@ -3194,6 +3364,11 @@ dlg.addEventListener('click', e => {
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && !dlg.contains(a)) ultimo = a; });
 addEventListener('hashchange', ruta);
 ruta();
+/* El desplazamiento suave se activa cuando ya cargó todo: así un enlace directo a los contactos cae justo en su título */
+addEventListener('load', () => document.fonts.ready.then(() => {
+  if (location.hash && !dlg.open) $(location.hash.slice(1))?.scrollIntoView();
+  document.documentElement.classList.add('lista');
+}));
 marcar();
 }
 </script>
