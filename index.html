@@ -384,37 +384,44 @@ const COSTOS = {
    vence: último mes para terminar con la anterior. Cuando pasa, la ficha cambia sola a "te toca la nueva".
    da: el tiempo que da el acuerdo. desdeOferta: ese tiempo arranca cuando se empieza a ofrecer la nueva.
    hasta: si la UNAD da el plazo por periodo y no por mes.
-   toca, nota y ver: lo que solo pasa en ese programa. */
+   pdf: el acuerdo en la Secretaría General, cuando la página del programa no lo trae.
+   viene: el próximo cambio, que ya tiene acuerdo y no ha empezado. Cuando empiece, pasa esos datos al renglón.
+   hoy: la resolución de los programas que solo tienen una malla y les viene otra.
+   toca, nota y ver: lo que solo pasa en ese programa.
+   Los acuerdos nuevos salen en IR.acuerdos. */
+const REVISADO = 'diciembre de 2026'; // última vez que se miró si ya empezaron las mallas que vienen
 const SOLO_TABLA = 'Por regla general puedes elegir, pero el acuerdo publicado solo trae las equivalencias. Pregúntale al líder de tu escuela hasta cuándo se ofrece la anterior.';
 const MALLAS = {
   'Administración y negocios (ECACEN)': [
     { programa: 'Administración de Empresas', pagina: 'administracion-de-empresas', antes: '12929 de 2012, renovada por la 09260 de 2018', ahora: '008579 de mayo de 2023', acuerdo: '141 de 2020', da: '2 años', vence: '2025-05' },
     { programa: 'Contaduría Pública', pagina: 'contaduria-publica-nueva', antes: '12424 de 2018', ahora: '016341 de septiembre de 2024', acuerdo: '397 de 2025', da: '2 años', vence: '2027-07', nota: 'el tiempo se cuenta desde julio de 2025, cuando salió el acuerdo.' },
     { programa: 'Economía', pagina: 'economia', antes: '10440 de 2015', ahora: '017737 de septiembre de 2023', acuerdo: '094 de 2021', da: '2 años', vence: '2025-09' },
-    { programa: 'Tecnología en Gestión Comercial y de Negocios', pagina: 'tecnologia-en-gestion-comercial-y-de-negocios', antes: '6544 de 2015', ahora: '014429 de agosto de 2023' },
+    { programa: 'Tecnología en Gestión Comercial y de Negocios', pagina: 'tecnologia-en-gestion-comercial-y-de-negocios', antes: '6544 de 2015', ahora: '014429 de agosto de 2023', acuerdo: '015 de 2021', da: '2 años', vence: '2025-08', pdf: 'consejoSuperior/acuerdos/2021/COSU_ACUE_015_20210309.pdf' },
     { programa: 'Tecnología en Gestión de Agronegocios', pagina: 'tecnologia-en-gestion-de-agronegocios', antes: '12019 de 2013 (Gestión Agropecuaria)', ahora: '07578 de mayo de 2022', acuerdo: '463 de 2023', da: '2 años', vence: '2025-07', ver: 'La malla nueva y el Acuerdo 463 de 2023' },
     { programa: 'Tecnología en Gestión de Empresas y Organizaciones Solidarias', pagina: 'tecnologia-en-gestion-de-empresas-asociativas-y-organizaciones-comunitarias', antes: '12020 de 2013 (Empresas Asociativas y Organizaciones Comunitarias)', ahora: '005101 de abril de 2022', acuerdo: '013 de 2021', da: '2 años', vence: '2024-04' },
     { programa: 'Tecnología en Gestión de Obras Civiles y Construcciones', pagina: 'tecnologia-en-gestion-de-obras-civiles-y-construcciones', antes: '095 de 2014', ahora: '006877 de abril de 2023' },
+    { programa: 'Tecnología en Gestión Industrial', pagina: 'tecnologia-en-gestion-industrial', hoy: '16616 de 2013', viene: { acuerdo: '039 de 2021', da: '2 años', pdf: 'consejoAcademico/acuerdos/2021/COAC_ACUE_039_04052021.pdf' } },
     { programa: 'Tecnología en Gestión de Transportes', pagina: 'tecnologia-en-gestion-de-transportes', antes: '099 de 2014', ahora: '015495 de agosto de 2022', acuerdo: '750 de 2020', da: '2 años', vence: '2024-08', nota: 'el acuerdo deja que la escuela defina desde qué periodo se cuentan. Confírmalo.' }
   ],
   'Agro y ambiente (ECAPMA)': [
-    { programa: 'Agronomía', pagina: 'agronomia', antes: '16756 de 2012', ahora: '001902 de febrero de 2020', acuerdo: '331 de 2022', toca: SOLO_TABLA, nota: 'si te pasas, ves además Diseño de Proyectos Rurales (2 créditos) y haces el Servicio Social Unadista.' },
-    { programa: 'Ingeniería Agroforestal', pagina: 'ingenieria-agroforestal', antes: '017101 de 2019', ahora: '009418 de abril de 2026' },
+    { programa: 'Agronomía', pagina: 'agronomia', antes: '16756 de 2012', ahora: '001902 de febrero de 2020', acuerdo: '331 de 2022', toca: SOLO_TABLA, nota: 'si te pasas, ves además Diseño de Proyectos Rurales (2 créditos) y haces el Servicio Social Unadista.', viene: { acuerdo: '001 de 2026', da: '1 año', pdf: 'consejoAcademico/acuerdos/2026/ACUE_COAC_001_16012026.pdf' } },
+    { programa: 'Ingeniería Agroforestal', pagina: 'ingenieria-agroforestal', antes: '017101 de 2019', ahora: '009418 de abril de 2026', acuerdo: '036 de 2025', da: '2 años', vence: '2028-04', desdeOferta: true, pdf: 'consejoAcademico/acuerdos/2025/ACUE_COAC_036_19112025.pdf' },
     { programa: 'Ingeniería Ambiental', pagina: 'ingenieria-ambiental', antes: '09532 de 2010', ahora: '014443 de agosto de 2023', acuerdo: '142 de 2024', toca: SOLO_TABLA, nota: 'al pasarte te reconocen máximo 78 créditos y te quedan 85 por ver. El estudio no se paga.' },
     { programa: 'Zootecnia', pagina: 'zootecnia', antes: 'la de 2017', ahora: 'la de julio de 2019. La resolución sigue siendo la 08086 de 2018', acuerdo: '069 de 2018', nota: 'los cursos sin equivalente se ofrecieron 2 años más. Revisa si los que te faltan siguen abiertos.' },
+    { programa: 'Tecnología en Manejo y Comercialización Agroforestal', pagina: 'tecnologia-en-manejo-y-comercializacion-agroforestal', hoy: '020461 de 2020', viene: { nombre: 'Tecnología en Manejo Agroforestal Geoespacial', acuerdo: '047 de 2026', da: '1 año', pdf: 'consejoAcademico/acuerdos/2026/ACUE_COAC_047_152092026.pdf' } },
     { programa: 'Tecnología en Producción Agrícola', pagina: 'tecnologia-en-produccion-agricola', antes: '17194 de 2012', ahora: '020462 de octubre de 2020', acuerdo: '332 de 2022', toca: SOLO_TABLA, nota: 'si te pasas, ves además Bioquímica Vegetal (3 créditos) y haces el Servicio Social Unadista.' },
     { programa: 'Tecnología en Producción Animal', pagina: 'tecnologia-en-produccion-animal', antes: '17682 de 2013', ahora: '005379 de abril de 2023' },
-    { programa: 'Tecnología en Saneamiento Ambiental', pagina: 'tecnologia-en-saneamiento-ambiental', antes: '9533 de 2010', ahora: '013396 de agosto de 2018' }
+    { programa: 'Tecnología en Saneamiento Ambiental', pagina: 'tecnologia-en-saneamiento-ambiental', antes: '9533 de 2010', ahora: '013396 de agosto de 2018', viene: { acuerdo: '013 de 2024', da: '2 años', pdf: 'consejoAcademico/acuerdos/2024/COAC_ACUE_013_13082024.pdf' } }
   ],
   'Ingeniería y tecnología (ECBTI)': [
     { programa: 'Diseño Industrial', pagina: 'diseno-industrial', antes: '09010 de 2018', ahora: '024019 de diciembre de 2025', acuerdo: '005 de 2024', da: '4 años', vence: '2029-12' },
     { programa: 'Ingeniería de Alimentos', pagina: 'ingenieria-de-alimentos', antes: '0575 de 2017', ahora: '14448 de agosto de 2023', acuerdo: '070 de 2022', da: '4 años y medio', vence: '2028-02', desdeOferta: true },
     { programa: 'Ingeniería de Sistemas', pagina: 'ingenieria-de-sistemas', antes: '07897 de 2018', ahora: '011685 de noviembre de 2019 (hoy, 001032 de 2023)', acuerdo: '002 de 2022', vence: '2024-12', hasta: 'el segundo semestre de 2024' },
-    { programa: 'Ingeniería de Telecomunicaciones', pagina: 'ingenieria-de-telecomunicaciones', antes: '14518 de 2013', ahora: '015494 de agosto de 2022', acuerdo: '037 de 2026', vence: '2027-12', hasta: 'el segundo semestre de 2027', nota: 'los últimos cursos se ofrecen en el primer semestre de 2027.' },
-    { programa: 'Ingeniería Electrónica', pagina: 'ingenieria-electronica', antes: '13155 de 2013', ahora: '010431 de junio de 2022', acuerdo: '010 de 2021', da: '4 años y medio', vence: '2026-12', nota: 'confirma la fecha. A Telecomunicaciones, que cerraba al mismo tiempo, le dieron un año más.' },
+    { programa: 'Ingeniería de Telecomunicaciones', pagina: 'ingenieria-de-telecomunicaciones', antes: '14518 de 2013', ahora: '015494 de agosto de 2022', acuerdo: '037 de 2026', vence: '2027-12', hasta: 'el segundo semestre de 2027', nota: 'en el primer semestre de 2027 solo se ofrecen los cursos del periodo 10. Si te faltan de otros, pregunta ya.', ver: 'Las dos mallas, el Acuerdo 011 de 2021 con las equivalencias y el 037 de 2026 con las fechas' },
+    { programa: 'Ingeniería Electrónica', pagina: 'ingenieria-electronica', antes: '13155 de 2013', ahora: '010431 de junio de 2022', acuerdo: '038 de 2026', vence: '2027-12', hasta: 'el segundo semestre de 2027', nota: 'en el primer semestre de 2027 solo se ofrecen los cursos del periodo 10. Si te faltan de otros, pregunta ya.', ver: 'Las dos mallas y el Acuerdo 010 de 2021 con las equivalencias', pdf: 'consejoAcademico/acuerdos/2026/ACUE_COAC_038_15072026.pdf' },
     { programa: 'Ingeniería Industrial', pagina: 'ingenieria-industrial', antes: '05867 de 2015', ahora: '001985 de febrero de 2024', acuerdo: '018 de 2021', da: '4 años y medio', vence: '2028-08', desdeOferta: true, nota: 'el cronograma del acuerdo cierra en 2026, pero dice que se corre según cuándo empiece la nueva. Confirma la fecha.' },
     { programa: 'Ingeniería Multimedia', pagina: 'ingenieria-multimedia', antes: '000310 de 2019', ahora: '023488 de noviembre de 2025', acuerdo: '045 de 2024', da: '4 años', vence: '2029-11', desdeOferta: true },
-    { programa: 'Tecnología en Automatización Electrónica Industrial', pagina: 'tecnologia-en-automatizacion-electronica-industrial', antes: '4342 de 2013', ahora: '020924 de noviembre de 2020', acuerdo: '003 de 2019', nota: 'las electivas sin equivalente se ofrecieron 2 años más. Revisa si las que te faltan siguen abiertas.' },
+    { programa: 'Tecnología en Automatización Electrónica Industrial', pagina: 'tecnologia-en-automatizacion-electronica-industrial', antes: '4342 de 2013', ahora: '020924 de noviembre de 2020', acuerdo: '003 de 2019', nota: 'las electivas sin equivalente se ofrecieron 2 años más. Revisa si las que te faltan siguen abiertas.', viene: { acuerdo: '059 de 2026', da: '2 años', pdf: 'consejoAcademico/acuerdos/2026/ACUE_COAC_059_06102026.pdf' } },
     { programa: 'Tecnología en Calidad Alimentaria', pagina: 'tecnologia-en-calidad-alimentaria', antes: '1378 de 2010 (Tecnología de Alimentos)', ahora: '07749 de mayo de 2018', toca: 'La UNAD menciona un plan de equivalencias, el Acuerdo 2157 de 2018, pero no lo publica. Pídeselo al líder de tu escuela.' },
     { programa: 'Tecnología en Desarrollo de Software', pagina: 'tecnologia-en-desarrollo-de-software', antes: '13156 de 2013, modificada por la 1239 de 2014', ahora: '025437 de diciembre de 2021', acuerdo: '012 de 2021', toca: 'Sí, si todavía te faltan cursos: los de la anterior se ofrecieron hasta el periodo 16-01 de 2026. Si solo te falta el grado, la opción de grado va hasta el segundo semestre de 2026 y el título hasta el primero de 2027.' },
     { programa: 'Tecnología en Gestión de Redes Inalámbricas', pagina: 'tecnologia-en-gestion-de-redes-inalambricas', antes: '4341 de 2013 (Sistemas de Comunicaciones Inalámbricas)', ahora: '008431 de junio de 2020', acuerdo: '005 de 2019', nota: 'las electivas sin equivalente se ofrecieron 2 años más. Revisa si las que te faltan siguen abiertas.' },
@@ -424,25 +431,27 @@ const MALLAS = {
   'Educación (ECEDU)': [
     { programa: 'Licenciatura en Educación Infantil', pagina: 'licenciatura-en-educacion-infantil', antes: '06633 de 2015 (Pedagogía Infantil)', ahora: '010239 de junio de 2024', acuerdo: '038 de 2021', vence: '2026-08', hasta: 'el periodo 8-03 de 2026' },
     { programa: 'Licenciatura en Etnoeducación', pagina: 'licenciatura-en-etnoeducacion', antes: '11684 de 2019, modificada por la 007055 de 2020', ahora: '009109 de abril de 2026', acuerdo: '024 de 2025', da: '2 años', vence: '2028-04' },
-    { programa: 'Licenciatura en Filosofía', pagina: 'licenciatura-en-filosofia', antes: '11163 de 2010', ahora: '12423 de julio de 2018', acuerdo: '019 de 2017', nota: 'la anterior es de 2010. Pregunta si los cursos que te faltan todavía se ofrecen.' },
+    { programa: 'Licenciatura en Filosofía', pagina: 'licenciatura-en-filosofia', antes: '11163 de 2010', ahora: '12423 de julio de 2018', acuerdo: '019 de 2017', nota: 'la anterior es de 2010. Pregunta si los cursos que te faltan todavía se ofrecen.', viene: { acuerdo: '010 de 2024', da: '2 años', nota: 'Si te pasas, necesitas inglés B2.', pdf: 'consejoAcademico/acuerdos/2024/COAC_ACUE_010_12062024.pdf' } },
     { programa: 'Licenciatura en Lenguas Extranjeras con Énfasis en Inglés', pagina: 'licenciatura-en-lenguas-extranjeras-con-enfasis-en-ingles-nueva', antes: '09864 de 2018', ahora: '018456 de octubre de 2024', acuerdo: '006 de 2024', vence: '2027-12', hasta: 'el periodo 16-04 de 2027' },
     { programa: 'Licenciatura en Matemáticas', pagina: 'licenciatura-en-matematicas', antes: '001049 de 2019', ahora: '011119 de julio de 2025', acuerdo: '046 de 2024', da: '2 años', vence: '2027-07', nota: 'si te pasas, necesitas inglés B1 para graduarte.' }
   ],
   'Salud (ECISA)': [
     { programa: 'Administración en Salud', pagina: 'administracion-en-salud', antes: '17744 de 2014', ahora: '24218 de diciembre de 2021', toca: 'Depende de lo que te falte. Los cursos de la anterior y la Práctica Profesional I se ofrecieron hasta el periodo 16-04 de 2026. La Práctica II va hasta el 16-01 de 2027 y la III hasta el 16-04 de 2027.', nota: 'el programa pide no cambiarte sin consultar antes tu caso. Las fechas y el Acuerdo 010 de 2020 están en la <a href="https://academia.unad.edu.co/practicas-profesionales/administracion-en-salud" target="_blank" rel="noopener">página de sus prácticas</a>.' },
-    { programa: 'Tecnología en Regencia de Farmacia', pagina: 'tecnologia-en-regencia-de-farmacia', antes: '08200 de 2015', ahora: '1309 de febrero de 2023' },
+    { programa: 'Tecnología en Regencia de Farmacia', pagina: 'tecnologia-en-regencia-de-farmacia', antes: '08200 de 2015', ahora: '1309 de febrero de 2023', acuerdo: '040 de 2021', da: '3 años', vence: '2026-02', pdf: 'consejoAcademico/acuerdos/2021/COAC_ACUE_040_04052021.pdf' },
+    { programa: 'Tecnología en Radiología e Imágenes Diagnósticas', pagina: 'tecnologia-en-radiologia-e-imagenes-diagnosticas', hoy: '16975 de 2016', viene: { acuerdo: '044 de 2022', da: '3 años', nota: 'Pero sus cursos dejan de ofrecerse antes: el cierre toma cerca de un año.', pdf: 'consejoAcademico/acuerdos/2022/COAC_ACUE_044_12072022.pdf' } },
     { programa: 'Tecnología en Seguridad y Salud en el Trabajo', pagina: 'tecnologia-en-seguridad-y-salud-en-el-trabajo', antes: '14301 de 2015', ahora: '10456 de junio de 2023' }
   ],
   'Ciencias jurídicas y políticas (ECJP)': [
-    { programa: 'Ciencia Política', pagina: 'ciencia-politica', antes: '002133 de 2019', ahora: '008061 de marzo de 2026', acuerdo: '003 de 2025', toca: 'No, si entraste antes del periodo 16-04 de 2026: tu malla sigue igual y la puedes terminar hasta 2029. Si quieres, te puedes pasar.' }
+    { programa: 'Ciencia Política', pagina: 'ciencia-politica', antes: '002133 de 2019', ahora: '008061 de marzo de 2026', acuerdo: '003 de 2025', toca: 'No, si entraste antes del periodo 16-04 de 2026: tu malla sigue igual y la puedes terminar hasta 2029. Si quieres, te puedes pasar.' },
+    { programa: 'Tecnología en Gestión Jurídica de la Información', pagina: 'tecnologia-en-gestion-juridica-de-la-informacion', hoy: '014542 de 2019', viene: { nombre: 'Tecnología en Gestión Jurídica Digital', acuerdo: '038 de 2025', da: '4 años', pdf: 'consejoAcademico/acuerdos/2025/ACUE_COAC_038_19112025.pdf' } }
   ],
   'Sociales, artes y humanidades (ECSAH)': [
-    { programa: 'Artes Visuales', pagina: 'artes-visuales', antes: '13946 de 2015', ahora: '020540 de octubre de 2022' },
-    { programa: 'Comunicación Social', pagina: 'comunicacion-social', antes: '13179 de 2012 y 07896 de 2018', ahora: '019845 de octubre de 2020 (hoy, 001074 de 2023)', acuerdo: '081 de 2020', toca: SOLO_TABLA },
+    { programa: 'Artes Visuales', pagina: 'artes-visuales', antes: '13946 de 2015', ahora: '020540 de octubre de 2022', acuerdo: '097 de 2021', da: '2 años', vence: '2024-10', pdf: 'consejoAcademico/acuerdos/2021/COAC_ACUE_097_132072021.pdf' },
+    { programa: 'Comunicación Social', pagina: 'comunicacion-social', antes: '13179 de 2012 y 07896 de 2018', ahora: '019845 de octubre de 2020 (hoy, 001074 de 2023)', acuerdo: '073 de 2018', nota: 'las electivas sin equivalente se ofrecieron 2 años más. Revisa si las que te faltan siguen abiertas.', ver: 'Las dos mallas y las equivalencias (Acuerdo 081 de 2020)', pdf: 'consejoAcademico/acuerdos/2018/COAC_ACUE_073_20181217.pdf' },
     { programa: 'Filosofía', pagina: 'filosofia', antes: '10583 de 2015', ahora: '014430 de agosto de 2023', acuerdo: '041 de 2021', da: '2 años', vence: '2025-08', nota: 'si ya habías aprobado los 18 créditos electivos disciplinares, te quedas con la de 2015. Si te pasas, ves Griego, 15 créditos electivos y haces el Servicio Social Unadista.' },
-    { programa: 'Gestión Deportiva', pagina: 'gestion-deportiva', antes: '1045 de 2019', ahora: '011562 de julio de 2025', toca: 'Las reglas están en el <a href="https://sgeneral.unad.edu.co/images/documentos/consejoAcademico/acuerdos/2024/ACUE_COAC_048_03122024.pdf" target="_blank" rel="noopener">Acuerdo 048 de 2024</a>. Revisa tu caso con el líder de tu escuela.' },
+    { programa: 'Gestión Deportiva', pagina: 'gestion-deportiva', antes: '1045 de 2019', ahora: '011562 de julio de 2025', acuerdo: '008 de 2026', da: '2 años', vence: '2027-07', nota: 'los 2 años se cuentan desde julio de 2025, cuando el Ministerio aprobó la nueva. Si ya aprobaste más de tres periodos, el acuerdo te deja en la de 2019.', pdf: 'consejoAcademico/acuerdos/2026/ACUE_COAC_008_10032026.pdf' },
     { programa: 'Música', pagina: 'musica', antes: '07862 de 2017', ahora: '023939 de diciembre de 2023' },
-    { programa: 'Psicología', pagina: 'psicologia', antes: '3443 de 2014', ahora: '012986 de julio de 2022', toca: 'Las reglas están en el <a href="https://sgeneral.unad.edu.co/images/documentos/consejoAcademico/acuerdos/2023/COAC_ACUE_017_11072023.pdf" target="_blank" rel="noopener">Acuerdo 017 de 2023</a>. Revisa tu caso con el líder de tu escuela.', ver: 'La malla nueva y el enlace al <a href="https://estudios.unad.edu.co/plan-de-estudios-psicologia-antiguo" target="_blank" rel="noopener">plan antiguo</a>' }
+    { programa: 'Psicología', pagina: 'psicologia', antes: '3443 de 2014', ahora: '012986 de julio de 2022', acuerdo: '017 de 2023', toca: 'Depende de tus créditos. Con hasta 39 aprobados de la de 2014 puedes elegir. Con más de 39, el acuerdo ya no te deja pasar: sigues en la tuya.', nota: 'si te pasas, ves 28 créditos de cursos nuevos y haces el Servicio Social Unadista. Si vuelves por reingreso con más de 39, pide asesoría en el CEAD para saber en cuál sigues. La de 2014 ya se está cerrando: mira la charla del programa en los videos de esta cajita.', ver: 'La malla nueva y el enlace al <a href="https://estudios.unad.edu.co/plan-de-estudios-psicologia-antiguo" target="_blank" rel="noopener">plan antiguo</a>', pdf: 'consejoAcademico/acuerdos/2023/COAC_ACUE_017_11072023.pdf' }
   ]
 };
 
@@ -491,7 +500,9 @@ const IR = {
   costos: 'https://estudios.unad.edu.co/costos',
   calendario: 'https://estudios.unad.edu.co/images/2026/calendario-2027.pdf',
   agendaGrados: 'https://agenda.unad.edu.co/index.php/calendarios/calendario-grados',
-  reglamento: 'https://sgeneral.unad.edu.co/images/documentos/consejoAcademico/acuerdos/2013/COAC_ACUE_029_20131213.pdf'
+  reglamento: 'https://sgeneral.unad.edu.co/images/documentos/consejoAcademico/acuerdos/2013/COAC_ACUE_029_20131213.pdf',
+  acuerdos: 'https://sgeneral.unad.edu.co/consejo-academico/acuerdos',
+  normas: 'https://sgeneral.unad.edu.co/images/documentos/'
 };
 
 /* id, título del estante, nombre corto para el menú */
@@ -1038,7 +1049,7 @@ const TRAMITES = [
     pasos: {
       'Antes de decidir': [
         'Abre tu <a href="#mallear-plan">plan de estudio individual</a> (PEI) y compáralo con las dos mallas que están en la página del programa. Así sabes cuál tienes y qué cursos ya aprobaste.',
-        'En esa página abre el acuerdo y busca tus cursos en la tabla de equivalencias: dice cuál te reconocen por cada uno. Si no está publicado, pídeselo al líder.',
+        'Abre el acuerdo de tu programa y busca tus cursos en la tabla de equivalencias: dice cuál te reconocen por cada uno. Si no lo encuentras, pídeselo al líder.',
         'Cuenta los créditos que te faltarían en cada malla. Si puedes elegir, ese número te dice cuál te conviene.'
       ],
       'Para pasarte a la nueva': [
@@ -1047,21 +1058,21 @@ const TRAMITES = [
         'Haz la <a href="#matricula">matrícula</a> solo con cursos de la malla nueva.'
       ],
       'Si vuelves por reingreso': [
-        'Haz el <a href="#reingreso">reingreso</a>. Siempre entras a la malla más reciente: aquí no se elige.',
+        'Haz el <a href="#reingreso">reingreso</a>. Por regla general entras a la malla más reciente: aquí no se elige.',
         'El líder revisa tu registro, te aplica las equivalencias y te dice en el FUS o por correo a qué plan entras.',
         'Mira tu PEI antes de matricular. Si falta un curso que sí tenía equivalente, avísale.'
       ]
     },
     ojo: [
-      'Mientras haya plazo, nadie te puede obligar: el reglamento dice que los antiguos se acogen “de manera voluntaria”.',
+      'Mientras haya plazo, tú decides: el artículo 119 del reglamento dice que los antiguos se acogen “de manera voluntaria”.',
       'La malla anterior se cierra por partes, empezando por los primeros semestres. Si te faltan cursos de esos, pregunta ya si todavía se ofrecen.',
       'Un curso que no está en la tabla no tiene equivalente. Y los cursos nuevos sin equivalente toca verlos.',
       'Si pierdes un curso que sí tiene equivalente, lo repites con el curso nuevo.',
       'No es una <a href="#homologacion">homologación</a>: si hay acuerdo de transición, ese trámite no se hace. Los acuerdos publicados no mencionan ningún cobro.',
       'El FUS no trae casilla para esto. Pregunta en el correo si necesitan que lo envíes.'
     ],
-    enlaces: [['Entrar al Campus', IR.campus], ['Ver los líderes de escuela', IR.directorio], ['Reglamento estudiantil', IR.reglamento]],
-    buscar: 'malla nueva malla vieja antigua anterior plan nuevo plan antiguo cambiaron la malla cambio de plan de estudios plan de transicion equivalencias acogerme acogerse obligatorio pensum maya renovacion curricular registro calificado resolucion pasarme'
+    enlaces: [['Entrar al Campus', IR.campus], ['Ver los líderes de escuela', IR.directorio], ['Acuerdos del Consejo Académico', IR.acuerdos], ['Reglamento estudiantil', IR.reglamento]],
+    buscar: 'malla nueva malla vieja antigua anterior plan nuevo plan antiguo cambiaron la malla cambio de plan de estudios plan de transicion acuerdo del consejo academico equivalencias acogerme acogerse obligatorio pensum maya renovacion curricular registro calificado resolucion pasarme'
   },
   {
     id: 'matricula-gratuidad', estante: 'armar', dibujo: 'lista',
@@ -3160,21 +3171,27 @@ document.addEventListener('securitypolicyviolation', e => {
 const mallas = Object.values(MALLAS).flat();
 const elegida = () => mallas[$('programa')?.value];
 const siToca = m => {
+  if (m.hoy) return `Todavía no: en ${REVISADO} la nueva no había empezado. Para saber si ya empezó, mira si la página del programa muestra otra resolución.`;
   if (m.toca) return m.toca;
-  if (!m.acuerdo) return 'La página del programa no explica las reglas del cambio. Pregúntale al líder de tu escuela hasta cuándo puedes terminar con la anterior.';
+  if (!m.acuerdo) return 'El acuerdo de este cambio no aparece en la página del programa ni en la lista del Consejo Académico. Pregúntale al líder de tu escuela hasta cuándo puedes terminar con la anterior.';
   if (!m.vence) return 'Puedes elegir: el acuerdo no dice hasta cuándo se puede terminar con la anterior.';
   const mes = m.hasta || `${MESES[m.vence.slice(5) - 1]} de ${m.vence.slice(0, 4)}`, da = `El acuerdo da ${m.da} para terminar con la anterior`;
   if (m.desdeOferta) return m.vence < HOY.slice(0, 7) ? `${da} desde que se empezó a ofrecer la nueva, y ya pudieron cumplirse. Pregúntale al líder de tu escuela.` : `Puedes elegir. ${da} desde que se empezó a ofrecer la nueva: por lo menos hasta ${mes}. Después te toca.`;
   return m.vence < HOY.slice(0, 7) ? `Sí, si no has terminado. ${m.da ? `${da}, y ya se cumplieron.` : `La anterior se podía terminar hasta ${mes}.`}` : `Puedes elegir. ${m.da ? da + ':' : 'La anterior se puede terminar'} hasta ${mes}. Después te toca.`;
 };
 const fichaMalla = m => {
-  const pagina = `<a href="https://estudios.unad.edu.co/plan-de-estudios-${m.pagina}" target="_blank" rel="noopener">página del programa</a>`, res = r => (/^\d/.test(r) ? 'Resolución ' : '') + r;
+  const afuera = (u, n) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`, norma = a => afuera(IR.normas + a.pdf, `Acuerdo ${a.acuerdo}`);
+  const pagina = afuera(`https://estudios.unad.edu.co/plan-de-estudios-${m.pagina}`, 'página del programa'), res = r => (/^\d/.test(r) ? 'Resolución ' : '') + r;
+  const v = m.viene, plazo = v && `${v.nombre ? `Se va a llamar ${v.nombre}. ` : ''}Cuando empiece, el ${norma(v)} te da ${v.da} para terminar con la de ${m.hoy ? 'hoy' : m.ahora.match(/\d{4}$/)?.[0] || 'hoy'}. Después te toca.${v.nota ? ' ' + v.nota : ''}`;
   return [m.programa, [
     ['¿Te toca la nueva?', siToca(m).replace('líder de tu escuela', lider())],
-    ['Malla anterior:', res(m.antes) + '.'],
-    ['Malla nueva:', res(m.ahora) + '.'],
-    ...(m.nota ? [['Ten en cuenta:', m.nota]] : []),
-    ['Dónde verlo:', `${m.ver || 'Las dos mallas' + (m.acuerdo ? ` y el Acuerdo ${m.acuerdo}` : '')} están en la ${pagina}.${m.acuerdo || m.toca ? '' : ' El acuerdo no está publicado.'}`]
+    ...(m.hoy ? [['Malla de hoy:', res(m.hoy) + '.'], ['La que viene:', plazo], ['Dónde verlo:', `La malla de hoy está en la ${pagina}.`]] : [
+      ['Malla anterior:', res(m.antes) + '.'],
+      ['Malla nueva:', res(m.ahora) + '.'],
+      ...(m.nota ? [['Ten en cuenta:', m.nota]] : []),
+      ...(v ? [['Viene otra malla:', `En ${REVISADO} no había empezado. ${plazo}`]] : []),
+      ['Dónde verlo:', `${m.ver || 'Las dos mallas' + (m.acuerdo && !m.pdf ? ` y el Acuerdo ${m.acuerdo}` : '')} están en la ${pagina}${m.pdf ? ` y las reglas, en el ${norma(m)}` : ''}.`]
+    ])
   ]];
 };
 
@@ -3184,7 +3201,7 @@ const puntos = l => `<ul>${l.map(x => `<li>${x}</li>`).join('')}</ul>`;
 const cuadro = ([cab, ...filas]) => `<table><thead><tr>${cab.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${filas.map(([a, ...r]) => `<tr><th scope="row">${a}</th>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 const valor = d => !Array.isArray(d) ? d : Array.isArray(d[0]) ? cuadro(d) : puntos(d);
 const fichas = l => l.map(([n, f]) => `<section><h3>${n}</h3><dl>${f.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></section>`).join('');
-const lista = grupos => `<div class="elegir"><label for="programa">Cómo va en tu programa</label><select id="programa"><option value="">Elige el programa</option>${Object.entries(grupos).map(([g, l]) => `<optgroup label="${g}">${l.map(m => `<option value="${mallas.indexOf(m)}">${m.programa}</option>`).join('')}</optgroup>`).join('')}</select><p>Están los pregrados con dos mallas publicadas. Si el tuyo no está o es un posgrado, pregúntale al ${lider()}. Las fechas salen del plazo de cada acuerdo: confírmalas antes de decidir.</p></div><div class="fichas" id="malla" aria-live="polite"></div>`;
+const lista = grupos => `<div class="elegir"><label for="programa">Cómo va en tu programa</label><select id="programa"><option value="">Elige el programa</option>${Object.entries(grupos).map(([g, l]) => `<optgroup label="${g}">${l.map(m => `<option value="${mallas.indexOf(m)}">${m.programa}</option>`).join('')}</optgroup>`).join('')}</select><p>Están los pregrados que ya cambiaron de malla o que tienen un cambio en camino. Si el tuyo no está o es un posgrado, busca su plan de transición en los <a href="${IR.acuerdos}" target="_blank" rel="noopener">acuerdos del Consejo Académico</a> o pregúntale al ${lider()}. Las fechas salen del plazo de cada acuerdo: confírmalas antes de decidir.</p></div><div class="fichas" id="malla" aria-live="polite"></div>`;
 const abrir = t => {
   abierta = t;
   const datos = DATOS.filter(([k]) => t[k]).map(([k, n]) => `<div><dt>${n}</dt><dd>${valor(t[k])}</dd></div>`).join('');
