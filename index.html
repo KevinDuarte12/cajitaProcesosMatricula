@@ -502,7 +502,7 @@ const CORREO = {
   soporteCampus: 'soporte.campus@unad.edu.co'
 };
 
-const DIRECCION = 'Carrera 15 # 14-65, barrio La Corocora';
+const DIRECCION = 'Transversal 18 # 14-65';
 const HORARIO = 'lunes a viernes de 8:00 a. m. a 12:00 m. y de 2:00 a 6:00 p. m. Sábados de 8:00 a. m. a 12:00 m.'; /* atención general del centro */
 
 /* ── ENLACES de la UNAD que se repiten. Si la universidad cambia uno, se corrige solo aquí ── */
@@ -1481,6 +1481,11 @@ const TRAMITES = [
         'Dale <b>Consultar acta de matrícula</b> y luego enviar o reenviar.',
         'Te llegan al correo el acta, el carné, la programación académica y el reglamento. La clave para abrirlos es tu número de documento.',
         'Si es tu primera matrícula, <a href="#legalizar-matricula">entrega los documentos</a> y agenda la <a href="#induccion">inducción</a>.'
+      ],
+      'Para terminar de legalizar tu matrícula': [
+        'Imprime el acta de matrícula y <b>fírmala</b>.',
+        'Llévala a Registro y Control con el <b>comprobante de pago</b>.',
+        `Si estás lejos, envía las dos cosas por mensajería certificada, por ejemplo Servientrega, a: Registro y Control, CEAD Yopal, ${DIRECCION}, Yopal (Casanare). El acta tiene que ir impresa y firmada, junto con el comprobante de pago.`
       ]
     },
     lleva: 'El recibo que pagaste y tu documento.',
@@ -1491,7 +1496,7 @@ const TRAMITES = [
       'Sin el acta generada no puedes pedir cambios, adiciones ni aplazamientos en las fechas de novedades.'
     ],
     enlaces: [['Generar mi acta', IR.acta], ['Entrar al Campus', IR.campus]],
-    buscar: 'confirmar pago legalizar carnet carne programacion academica reglamento activar cursos formalizar duplicado'
+    buscar: 'confirmar pago legalizar carnet carne programacion academica reglamento activar cursos formalizar duplicado acta firmada comprobante servientrega mensajeria enviar direccion'
   },
   {
     id: 'legalizar-matricula', estante: 'pagar', dibujo: 'carpeta',
