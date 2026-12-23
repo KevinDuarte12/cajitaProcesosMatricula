@@ -20,14 +20,14 @@
 .armar,.estudiar{--c:#f58634;--sc:var(--tinta);--t:#fddfc9;--a:#fdb913}
 .pagar,.apoyos{--c:#004669;--sc:#fff;--t:#cfe2eb;--a:#f58634}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-padding-top:72px}html.lista{scroll-behavior:smooth}
 html:has(dialog[open]){overflow:hidden}
 body{margin:0;background:var(--fondo);color:var(--texto);font:16px/1.5 Archivo,"Segoe UI",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ol,ul{margin:0}h1,h2{font-stretch:112%;font-weight:800;line-height:1.05;text-wrap:balance;color:var(--titulo)}
 a{color:inherit;text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--boton);outline-offset:3px}
 .ancho{max-width:1240px;margin-inline:auto;padding-inline:max(24px,3vw)}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html.lista{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -137,7 +137,7 @@ button{font:700 16px Archivo,"Segoe UI",Arial,sans-serif;min-height:44px;padding
     <div><h3>WhatsApp del CEAD Yopal</h3><a class="wa" href="https://wa.me/573118044764">311 804 4764</a><p>Empieza a responder el 4 de enero de 2027. Lunes a viernes de 8:00&nbsp;a.&nbsp;m. a 12:00&nbsp;m. y de 2:00 a 6:00&nbsp;p.&nbsp;m. Sábados de 8:00&nbsp;a.&nbsp;m. a 12:00&nbsp;m.</p>
       <h3>WhatsApp a nivel nacional</h3><a class="wa" href="https://wa.me/573232641617">323 264 1617</a>
       <h3>Soporte y otros correos</h3><p>Adjunta siempre una captura de pantalla del error.</p><ul id="soporte"></ul></div>
-    <div id="lideres"><h3>Líderes de escuela en la zona</h3><p>Reingreso, cambio de programa, créditos mínimos y opción de grado.</p><ul class="doble" id="escuelas"></ul>
+    <div id="lideres"><h3>Líderes de escuela en la zona</h3><p>Reingreso, cambio de programa o de malla, créditos mínimos y opción de grado.</p><ul class="doble" id="escuelas"></ul>
       <h3>Zona Amazonía Orinoquía</h3><p>Atienden a todos los centros de la zona, también a Yopal.</p><ul class="doble" id="zona"></ul></div>
     <div id="centros"><h3>Otros centros de la zona</h3><p>Registro y Control, y grados. Si tu centro es de otra zona, búscalo en el <a href="https://directorio.unad.edu.co/registro-y-control">directorio de la UNAD</a>.</p><ul id="otros"></ul></div>
   </div>
@@ -635,7 +635,7 @@ const CREDITOS = [
 ];
 const escribir = c => `<a href="mailto:${c}">${c}</a>`;
 /* El líder de cada escuela se busca en el directorio del CEAD Yopal */
-const lider = (texto = 'líder de tu escuela') => `<a href="${IR.directorio}" target="_blank" rel="noopener">${texto}</a>`;
+const lider = (texto = 'líder de tu escuela') => `<a href="#lideres">${texto}</a>`;
 const llamar = n => `<a href="tel:${n.replace(/\D/g, '')}">${n}</a>`;
 const RYC = `Registro y Control de Yopal (${escribir(CORREO.registro)})`;
 const SAI = 'En el <b>Campus Virtual</b> entra a Sistema de Atención Integral (SAI) → Formulario de atención virtual.';
@@ -1110,7 +1110,7 @@ const TRAMITES = [
         `Descarga el <a href="${IR.fus}" target="_blank" rel="noopener">FUS</a> en la página de la UNAD.`,
         'En <b>Tipo de solicitud</b> marca <b>Cambio de programa</b>.',
         'En <b>Justificación</b> escribe que te vas a cambiar a la nueva resolución de la malla del programa que estás cursando. Pon el nombre del programa y aclara que es el mismo.',
-        `Fírmalo y envíalo desde tu correo institucional al correo de tu escuela, que está en el ${lider('directorio del CEAD Yopal')}.`,
+        `Fírmalo y envíalo desde tu correo institucional al ${lider('correo de tu escuela')}.`,
         'El líder de escuela lo revisa y decide si lo aprueba. Si lo aprueba, lo firma y lo envía por correo a Registro y Control.',
         'Registro y Control te avisa por correo que ya quedaste con la malla nueva.',
         'Revisa que tu PEI muestre la malla nueva y haz la <a href="#matricula">matrícula</a> con esos cursos.'
@@ -1128,7 +1128,7 @@ const TRAMITES = [
       'Si pierdes un curso que sí tiene equivalente, lo repites con el curso nuevo.',
       'No es una <a href="#homologacion">homologación</a>: si hay acuerdo de transición, ese trámite no se hace. Los acuerdos publicados no mencionan ningún cobro.'
     ],
-    enlaces: [['Descargar el FUS', IR.fus], ['Entrar al Campus', IR.campus], ['Ver los líderes de escuela', IR.directorio], ['Acuerdos del Consejo Académico', IR.acuerdos], ['Reglamento estudiantil', IR.reglamento]],
+    enlaces: [['Descargar el FUS', IR.fus], ['Entrar al Campus', IR.campus], ['Ver los líderes de escuela', '#lideres'], ['Acuerdos del Consejo Académico', IR.acuerdos], ['Reglamento estudiantil', IR.reglamento]],
     buscar: 'malla nueva malla vieja antigua anterior plan nuevo plan antiguo cambiaron la malla cambio de plan de estudios plan de transicion acuerdo del consejo academico equivalencias acogerme acogerse obligatorio pensum maya renovacion curricular registro calificado resolucion pasarme'
   },
   {
@@ -3248,22 +3248,27 @@ const siToca = m => {
   return m.vence < HOY.slice(0, 7) ? `Sí, si no has terminado. ${m.da ? `${da}, y ya se cumplieron.` : `La anterior se podía terminar hasta ${mes}.`}` : `Puedes elegir. ${m.da ? da + ':' : 'La anterior se puede terminar'} hasta ${mes}. Después te toca.`;
 };
 const fichaMalla = m => {
+  const sigla = Object.keys(MALLAS).find(g => MALLAS[g].includes(m)).match(/\((\w+)\)/)[1], [, quien, correo] = LIDERES.find(([area]) => area.startsWith(sigla));
   const afuera = (u, n) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`, norma = a => afuera(IR.normas + a.pdf, `Acuerdo ${a.acuerdo}`);
   const pagina = afuera(`https://estudios.unad.edu.co/plan-de-estudios-${m.pagina}`, 'página del programa'), res = r => (/^\d/.test(r) ? 'Resolución ' : '') + r;
   const v = m.viene, plazo = v && `${v.nombre ? `Se va a llamar ${v.nombre}. ` : ''}Cuando empiece, el ${norma(v)} te da ${v.da} para terminar con la de ${m.hoy ? 'hoy' : m.ahora.match(/\d{4}$/)?.[0] || 'hoy'}. Después te toca.${v.nota ? ' ' + v.nota : ''}`;
   return [m.programa, [
-    ['¿Te toca la nueva?', siToca(m).replace('líder de tu escuela', lider())],
+    ['¿Te toca la nueva?', siToca(m)],
     ...(m.hoy ? [['Malla de hoy:', res(m.hoy) + '.'], ['La que viene:', plazo], ['Dónde verlo:', `La malla de hoy está en la ${pagina}.`]] : [
       ['Malla anterior:', res(m.antes) + '.'],
       ['Malla nueva:', res(m.ahora) + '.'],
       ...(m.nota ? [['Ten en cuenta:', m.nota]] : []),
       ...(v ? [['Viene otra malla:', `En ${REVISADO} no había empezado. ${plazo}`]] : []),
       ['Dónde verlo:', `${m.ver || 'Las dos mallas' + (m.acuerdo && !m.pdf ? ` y el Acuerdo ${m.acuerdo}` : '')} están en la ${pagina}${m.pdf ? ` y las reglas, en el ${norma(m)}` : ''}.`]
-    ])
+    ]),
+    [`Líder de tu escuela (${sigla}):`, `${quien}. ${escribir(correo)}`]
   ]];
 };
 
-/* ── Abrir y cerrar la cajita. La dirección #id abre cada una directamente ── */
+/* ── Abrir y cerrar la cajita. La dirección #id abre cada una directamente.
+   Al saltar de una cajita a otra o a los contactos se guarda dónde iba, para volver ahí con "atrás" ── */
+const verMalla = () => { $('malla').innerHTML = elegida() ? junto(fichas([fichaMalla(elegida())])) : ''; };
+const recordar = () => { try { history.replaceState({ y: dlg.scrollTop, programa: $('programa')?.value }, ''); } catch { } };
 const DATOS = [['lleva', 'Ten a la mano'], ['cuesta', 'Cuánto cuesta'], ['fechas', 'Fechas'], ['creditos', 'Cuántos créditos puedes matricular'], ['tarda', 'Cuánto tarda']];
 const puntos = l => `<ul>${l.map(x => `<li>${x}</li>`).join('')}</ul>`;
 const cuadro = ([cab, ...filas]) => `<table><thead><tr>${cab.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${filas.map(([a, ...r]) => `<tr><th scope="row">${a}</th>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
@@ -3282,7 +3287,7 @@ const abrir = t => {
   const cuadros = t.fichas ? `<div class="fichas">${fichas(t.fichas)}</div>` : '';
   $('pasos').innerHTML = junto((t.programas ? cuadros + lista(t.programas) + pasos : pasos + cuadros) +
     (datos ? `<dl class="datos">${datos}</dl>` : '') +
-    `<div class="enlaces">${t.enlaces.map(([n, u]) => `<a href="${u}"${u.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener"'}>${n}</a>`).join('')}</div>`);
+    `<div class="enlaces">${t.enlaces.map(([n, u]) => `<a href="${u}"${/^(mailto:|#)/.test(u) ? '' : ' target="_blank" rel="noopener"'}>${n}</a>`).join('')}</div>`);
   $('ojo').innerHTML = junto(t.ojo ? `<h3>${t.tituloOjo || 'Ten en cuenta'}</h3>${puntos(t.ojo)}` : '') +
     `<div class="copiar"><button type="button" id="copiar-pasos">Copiar ${t.pasos ? 'los pasos' : 'la información'}</button>${enLinea ? '<button type="button" id="copiar-enlace">Copiar el enlace</button>' : ''}</div>`;
   if (t.imagen) {
@@ -3290,8 +3295,10 @@ const abrir = t => {
     $('pantalla').innerHTML = `<a href="${i.src}" target="_blank" rel="noopener"><img src="${i.src}" width="${i.ancho}" height="${i.alto}" alt="${i.alt}"></a>`;
     $('credito').textContent = i.pie;
   } else if (t.videos) ponerVideo(t.videos[0]);
+  const iba = history.state;
+  if (iba?.programa) { $('programa').value = iba.programa; verMalla(); }
   if (!dlg.open) dlg.showModal();
-  dlg.scrollTop = 0;
+  dlg.scrollTop = iba?.y || 0;
   $('dlg-t').focus({ preventScroll: true });
 };
 const ruta = () => {
@@ -3311,9 +3318,10 @@ dlg.addEventListener('close', () => {
 $('cerrar').addEventListener('click', () => dlg.close());
 
 /* ── Copiar: los pasos como mensaje para enviar por correo o WhatsApp, o solo el enlace ── */
+const completo = u => u[0] !== '#' ? u : enLinea ? location.href.split('#')[0] + u : IR.directorio;
 const plano = h => {
   const d = new DOMParser().parseFromString(h.replace(/<br>/g, ' '), 'text/html').body;
-  d.querySelectorAll('a[href^="http"]').forEach(a => a.append(` (${a.href})`));
+  d.querySelectorAll('a[href^="http"], a[href="#lideres"]').forEach(a => a.append(` (${completo(a.getAttribute('href'))})`));
   d.querySelectorAll('.colores span').forEach(s => s.append(s.nextElementSibling ? '; ' : '.'));
   d.querySelectorAll('.colores').forEach(s => s.prepend(' '));
   return d.textContent.replace(/\s+/g, ' ').trim();
@@ -3331,7 +3339,7 @@ const mensaje = t => [
   ...DATOS.filter(([k]) => t[k]).map(([k, n]) => Array.isArray(t[k]) ? `${n}:\n${guiones(t[k])}` : `${n}: ${plano(t[k])}`),
   t.ojo && `${t.tituloOjo || 'Ten en cuenta'}:\n${guiones(t.ojo)}`,
   t.videos && t.videos.map(v => `Video, ${v.titulo.toLowerCase()}: ${v.video}`).join('\n'),
-  t.enlaces.map(([n, u]) => `${n}: ${u.replace('mailto:', '').replace('?cc=', ', con copia a ')}`).join('\n'),
+  t.enlaces.map(([n, u]) => `${n}: ${completo(u).replace('mailto:', '').replace('?cc=', ', con copia a ')}`).join('\n'),
   enLinea && `Esta cajita: ${location.href}`
 ].filter(Boolean).join('\n\n');
 const copiar = async (boton, texto) => {
@@ -3344,9 +3352,10 @@ const copiar = async (boton, texto) => {
   boton.textContent = listo ? 'Copiado' : 'No se pudo copiar';
   setTimeout(() => { boton.textContent = antes; }, 2500);
 };
-dlg.addEventListener('change', e => { if (e.target.id === 'programa') $('malla').innerHTML = elegida() ? junto(fichas([fichaMalla(elegida())])) : ''; });
+dlg.addEventListener('change', e => { if (e.target.id === 'programa') verMalla(); });
 dlg.addEventListener('click', e => {
   if (e.target === dlg) return dlg.close();
+  if (e.target.closest('a[href^="#"]')) recordar();
   const b = e.target.closest('button');
   if (b?.parentElement === $('cintas')) ponerVideo(abierta.videos[[...$('cintas').children].indexOf(b)]);
   if (b?.id === 'copiar-pasos') copiar(b, mensaje(abierta));
@@ -3355,6 +3364,11 @@ dlg.addEventListener('click', e => {
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && !dlg.contains(a)) ultimo = a; });
 addEventListener('hashchange', ruta);
 ruta();
+/* El desplazamiento suave se activa cuando ya cargó todo: así un enlace directo a los contactos cae justo en su título */
+addEventListener('load', () => document.fonts.ready.then(() => {
+  if (location.hash && !dlg.open) $(location.hash.slice(1))?.scrollIntoView();
+  document.documentElement.classList.add('lista');
+}));
 marcar();
 }
 </script>
