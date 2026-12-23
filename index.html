@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>La cajita del estudiante UNAD – CEAD Yopal</title>
-<meta name="description" content="Los trámites del estudiante de pregrado y posgrado de la UNAD en el CEAD Yopal y la Zona Amazonía Orinoquía: matrícula, pagos, novedades, laboratorios, prácticas, habilitaciones, certificados y grados, con pasos, enlaces y videos.">
+<meta name="description" content="Los trámites del estudiante de pregrado y posgrado de la UNAD en el CEAD Yopal y la Zona Amazonía Orinoquía: matrícula, pagos, novedades, laboratorios, prácticas, habilitaciones, certificados y grados, con pasos, contactos, enlaces y videos.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath fill='%23f58634' d='M1 5h26v6H1z'/%3E%3Cpath fill='%23fdb913' d='M3 11h22v14H3z'/%3E%3Cpath fill='%23fff' d='M9 15h10v5H9z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -107,13 +107,41 @@ button{font:700 16px Archivo,"Segoe UI",Arial,sans-serif;min-height:44px;padding
 <noscript><p class="ancho" style="padding-block:20px 60px;font-size:18px">Activa JavaScript para ver las cajitas, o entra a la <a href="https://www.youtube.com/playlist?list=PLnYwAuuEvka-6iYTdhhv4nPZTv-oTU_qt">lista de videos de trámites de la UNAD</a>.</p></noscript>
 
 <style>
+.correos{border-top:2px solid var(--linea);padding-block:clamp(36px,4.5vw,60px)}
+.correos h2{font-size:clamp(26px,3vw,36px)}
+.correos h3{font-size:20px;line-height:1.2;font-weight:750}
+.correos p{max-width:64ch}
+.correos h2+p{margin-top:12px}
+.correos a{overflow-wrap:anywhere}
+.grupos{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:44px 56px;margin-top:36px}
+.grupos p{margin-top:6px}
+.grupos ul{list-style:none;padding:0;margin-top:14px}
+.grupos .doble{columns:2;column-gap:40px}
+.grupos li{break-inside:avoid}
+.grupos *+h3{margin-top:36px}
+.grupos li{padding-block:9px;border-top:2px solid var(--linea)}
+.grupos li b{display:block;font-weight:700}
+.grupos li span,.grupos li a{display:block}
+.correos .wa{display:inline-block;margin-top:10px;font-size:30px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
 .pie{border-top:2px solid var(--linea);color:var(--suave);padding-block:30px 44px;font-size:15px}
 .pie p{max-width:92ch}.pie p+p{margin-top:10px}
-.pie .directorio{margin-bottom:26px;color:var(--texto);font-size:17px}
-.directorio a{display:block;width:fit-content;margin-bottom:4px;font-size:24px;line-height:1.2;font-weight:750}
+@media(max-width:820px){.grupos{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:680px){.grupos .doble{columns:1}}
 </style>
+<section class="correos" id="correos"><div class="ancho">
+  <h2>¿A quién le escribo?</h2>
+  <p>Escribe desde tu correo institucional y pon siempre tu nombre completo, documento, programa y centro.</p>
+  <div class="grupos">
+    <div><h3>CEAD Yopal</h3><p><span id="direccion"></span>. <a href="https://directorio.unad.edu.co/zona-amazonia-orinoquia/yopal">Ver el directorio completo del centro</a>.</p><ul id="yopal"></ul>
+      <h3>Horarios en Yopal</h3><ul class="doble" id="horarios"></ul></div>
+    <div><h3>WhatsApp y teléfono</h3><a class="wa" href="https://wa.me/573232641617">323 264 1617</a><p>Lunes a viernes de 7:00&nbsp;a.&nbsp;m. a 7:00&nbsp;p.&nbsp;m. y sábados de 8:00&nbsp;a.&nbsp;m. a 2:00&nbsp;p.&nbsp;m. Para llamar a alguien de esta lista, marca ese número y la extensión.</p>
+      <h3>Soporte y otros correos</h3><p>Adjunta siempre una captura de pantalla del error.</p><ul id="soporte"></ul></div>
+    <div id="lideres"><h3>Líderes de escuela en la zona</h3><p>Reingreso, cambio de programa, créditos mínimos y opción de grado.</p><ul class="doble" id="escuelas"></ul>
+      <h3>Zona Amazonía Orinoquía</h3><p>Atienden a todos los centros de la zona, también a Yopal.</p><ul class="doble" id="zona"></ul></div>
+    <div id="centros"><h3>Otros centros de la zona</h3><p>Registro y Control, y grados. Si tu centro es de otra zona, búscalo en el <a href="https://directorio.unad.edu.co/registro-y-control">directorio de la UNAD</a>.</p><ul id="otros"></ul></div>
+  </div>
+</div></section>
 <footer class="pie"><div class="ancho">
-  <p class="directorio"><a href="https://directorio.unad.edu.co/zona-amazonia-orinoquia/yopal" target="_blank" rel="noopener">Directorio del CEAD Yopal</a>Correos y extensiones de Registro y Control, líderes de escuela, consejería, laboratorios y grados.</p>
   <p>Guía de consulta. No es la página oficial de la UNAD: los trámites se hacen en <a href="https://www.unad.edu.co">unad.edu.co</a> y en el Campus Virtual, y las fechas, costos y formatos vigentes son los que publique la universidad.</p>
   <p>Los pasos salen de los videos de la lista <a href="https://www.youtube.com/playlist?list=PLnYwAuuEvka-6iYTdhhv4nPZTv-oTU_qt">UNAD Te Orienta: Trámites y Servicios</a>, de los mensajes de la Monitoría de Acompañamiento Estudiantil 2026, de las <a href="https://sai.unad.edu.co/preguntas-frecuentes/procesos-academicos">preguntas frecuentes del SAI</a> y de los procedimientos <a href="https://sig.unad.edu.co/documentos/sgc/procedimientos/P-7-1.pdf">P-7-1 Grados</a>, <a href="https://sig.unad.edu.co/documentos/sgc/procedimientos/P-7-2.pdf">P-7-2 Inscripción y matrícula</a>, <a href="https://sig.unad.edu.co/documentos/sgc/procedimientos/P-7-3.pdf">P-7-3 Homologaciones</a>, <a href="https://sig.unad.edu.co/documentos/sgc/procedimientos/P-7-4.pdf">P-7-4 Permanencia</a>, <a href="https://sig.unad.edu.co/documentos/sgc/procedimientos/P-7-5.pdf">P-7-5 Suficiencia</a>, <a href="https://sig.unad.edu.co/documentos/sgc/procedimientos/P-7-9.pdf">P-7-9 Opciones de grado</a> y <a href="https://sig.unad.edu.co/documentos/sgc/procedimientos/P-8-12.pdf">P-8-12 Modificación de programas</a>. Las reglas del cambio de malla salen de los acuerdos que publican la página de cada programa y el <a href="https://sgeneral.unad.edu.co/consejo-academico/acuerdos">Consejo Académico</a>. Revisado el 23 de diciembre de 2026.</p>
 </div></footer>
@@ -205,7 +233,7 @@ dialog::backdrop{background:#002b42b3}
    · Si un programa cambia de malla o se vence un plazo: agrega o corrige
      su renglón en MALLAS.
    · Si cambia un correo de los que salen en las cajitas: corrige CORREO.
-     Las personas no están aquí: se consultan en el directorio de la UNAD.
+     Las personas se corrigen en YOPAL, ZONA y LIDERES.
    ═══════════════════════════════════════════════════════════════════ */
 
 /* ── FECHAS ──
@@ -456,7 +484,7 @@ const MALLAS = {
 };
 
 /* ── A QUIÉN SE LE ESCRIBE ── Los correos que usan las cajitas. Los nombres y las
-   extensiones están en el directorio del CEAD Yopal, que se enlaza más abajo. */
+   extensiones están en las listas de más abajo y en el directorio del CEAD Yopal. */
 const CORREO = {
   registro: 'ryc.yopal@unad.edu.co',
   grados: 'grados.yopal@unad.edu.co',
@@ -477,6 +505,59 @@ const DIRECCION = 'Carrera 15 # 14-65, barrio La Corocora';
 const HORARIO = 'lunes a viernes de 9:00 a. m. a 12:00 m. y de 2:00 a 7:00 p. m. Sábados de 8:00 a. m. a 1:00 p. m.'; /* Registro y Control */
 
 /* ── ENLACES de la UNAD que se repiten. Si la universidad cambia uno, se corrige solo aquí ── */
+/* ── CONTACTOS DE LA SECCIÓN "¿A QUIÉN LE ESCRIBO?" ── Salen del directorio de la UNAD. */
+const YOPAL = [
+  ['Registro y Control: matrícula, recibos, reingreso y certificados', 'María Martha Molina Robles, ext. 3705<br>Ana María Quebrada Molina, ext. 3704', CORREO.registro],
+  ['Grados', '', CORREO.grados],
+  ['Dirección del centro: supletorios', 'María del Rosario Díaz Olaya, ext. 3701', CORREO.centro]
+];
+
+const HORARIOS = [
+  ['Registro y Control', 'Lunes a viernes de 9:00 a. m. a 12:00 m. y de 2:00 a 7:00 p. m. Sábados de 8:00 a. m. a 1:00 p. m.'],
+  ['Docentes', 'Lunes a viernes de 2:00 a 8:00 p. m. Sábados de 8:00 a. m. a 12:00 m. y de 1:00 a 5:00 p. m.']
+];
+
+const ZONA = [
+  ['Consejería académica', 'María del Rocío Pabón Jaramillo, ext. 3020', CORREO.consejeria],
+  ['Bienestar', 'Jessica Andrea Moreno Castro, ext. 3019', CORREO.bienestar],
+  ['Laboratorios y componente práctico', 'Diana Marcela Martínez Torres, ext. 3016', CORREO.laboratorios],
+  ['Prácticas pedagógicas', 'Sandra Liliana Miranda, ext. 3112', CORREO.practicasPedagogicas],
+  ['Prácticas de Psicología', 'Melissa Irene Cueto Prieto, ext. 3306', CORREO.psicologia],
+  ['Inglés e idiomas (INVIL)', 'Milton Andrés Rosero, ext. 3194', CORREO.ingles],
+  ['Semilleros e investigación', 'Arley Camelo Ciro, ext. 3028', CORREO.investigacion],
+  ['Servicio social y proyección comunitaria (VIDER)', 'Sonia Arévalo Vásquez, ext. 3029', 'sonia.arevalo@unad.edu.co'],
+  ['Biblioteca', 'Ángela Lizeth Barrera Herrera, ext. 3015', 'angela.barrera@unad.edu.co'],
+  ['Dirección de la zona', 'Blanca Dilia Parrado Clavijo, ext. 3000', 'zona.amazonia@unad.edu.co']
+];
+
+const LIDERES = [
+  ['ECACEN, administración y negocios', 'María Crisalia Gallo Araque, ext. 3033', 'ecacen.zao@unad.edu.co'],
+  ['ECAPMA, agrícolas, pecuarias y ambiente', 'Ángela Patricia Álvarez Rodríguez, ext. 3058', 'ecapma.zao@unad.edu.co'],
+  ['ECBTI, tecnología e ingeniería', 'Juan Alejandro Chica García, ext. 3079', 'ecbti.zao@unad.edu.co'],
+  ['ECEDU, educación', 'Elkin Eccehomo Delgado Delgado, ext. 3111', 'ecedu.zao@unad.edu.co'],
+  ['ECISA, salud', 'Marisol Villalobos Hernández, ext. 3133', 'ecisa.zao@unad.edu.co'],
+  ['ECJP, jurídicas y políticas', 'Saúl Eduardo Rojas Gutiérrez, ext. 3152', 'ecjp.zao@unad.edu.co'],
+  ['ECSAH, sociales, artes y humanidades', 'Norma Constanza Molina Bernal, ext. 3154', 'ecsah.zao@unad.edu.co']
+];
+
+const SOPORTE = [
+  ['Campus Virtual', '', CORREO.soporteCampus],
+  ['Correo institucional y Teams', '', CORREO.soporte],
+  ['Pruebas Saber', '', 'saberpro.tyt@unad.edu.co'],
+  ['Devoluciones de dinero', '', 'devoluciones@unad.edu.co'],
+  ['Título electrónico', '', 'titulo.electronico@unad.edu.co']
+];
+
+/* Centro, correo de Registro y Control, correo de grados */
+const CENTROS = [
+  ['Acacías', 'ryca.acacias@unad.edu.co', 'grados.acacias@unad.edu.co'],
+  ['Cumaral', 'ryc.cumaral@unad.edu.co', 'grados.cumaral@unad.edu.co'],
+  ['Leticia', 'ryc.leticia@unad.edu.co', 'grados.leticia@unad.edu.co'],
+  ['Puerto Carreño', 'ryc.puertocarreno@unad.edu.co', 'grados.puertocarreno@unad.edu.co'],
+  ['Puerto Inírida', 'ryc.puertoinirida@unad.edu.co', 'grados.guainia@unad.edu.co'],
+  ['San José del Guaviare', 'ryc.sanjosedelguaviare@unad.edu.co', 'grados.sanjosedelguaviare@unad.edu.co']
+];
+
 const IR = {
   matriculas: 'https://estudios.unad.edu.co/inscripciones-y-matriculas',
   simulador: 'https://sai.unad.edu.co/simulador-de-matricula',
@@ -1051,7 +1132,8 @@ const TRAMITES = [
       'Antes de decidir': [
         'Abre tu <a href="#mallear-plan">plan de estudio individual</a> (PEI) y compáralo con las dos mallas que están en la página del programa. Así sabes cuál tienes y qué cursos ya aprobaste.',
         'Abre el acuerdo de tu programa y busca tus cursos en la tabla de equivalencias: dice cuál te reconocen por cada uno. Si no lo encuentras, pídeselo al líder.',
-        'Cuenta los créditos que te faltarían en cada malla. Si puedes elegir, ese número te dice cuál te conviene.'
+        'Cuenta los créditos que te faltarían en cada malla. Si puedes elegir, ese número te dice cuál te conviene.',
+        `Si tienes dudas, pídele al ${lider()} que te asesore sobre si es necesario que te cambies a la nueva resolución.`
       ],
       'Para pasarte a la nueva': [
         `Descarga el <a href="${IR.fus}" target="_blank" rel="noopener">FUS</a> en la página de la UNAD.`,
@@ -1738,7 +1820,7 @@ const TRAMITES = [
     ojo: [
       'Debes estar a paz y salvo con el centro de donde sales.',
       'Si tienes laboratorios, espera el cambio antes de <a href="#laboratorios">inscribirlos</a>, para que te salgan en la sede nueva.',
-      'Los correos de los otros centros están en el <a href="https://directorio.unad.edu.co/zona-amazonia-orinoquia" target="_blank" rel="noopener">directorio de la zona</a>.'
+      'Los correos de los otros centros de la zona están en <a href="#centros">¿A quién le escribo?</a>'
     ],
     enlaces: [['Entrar al Campus', IR.campus], ['Descargar el FUS', IR.fus]],
     buscar: 'traslado sede cead ccav udr ciudad mudarme cambiar de centro acacias cumaral leticia'
@@ -3075,9 +3157,17 @@ $('q-t').textContent = `Busca entre ${TRAMITES.length} trámites`;
 /* Para que "3:00 p. m." o "25 %" no queden partidos en dos renglones */
 const junto = h => h.replace(/(\d) (%|[ap]\. m\.|m\.)/g, (_, n, u) => `${n}&nbsp;${u.replace(' ', '&nbsp;')}`);
 
+/* ── Directorio ── */
+const ficha = (a, ...resto) => `<li><b>${a}</b>${resto.join('')}</li>`;
+const personas = l => l.map(([area, quien, c]) => ficha(area, quien && `<span>${quien}</span>`, escribir(c))).join('');
+$('direccion').textContent = DIRECCION;
+$('horarios').innerHTML = HORARIOS.map(([quien, h]) => ficha(quien, `<span>${junto(h)}</span>`)).join('');
+$('otros').innerHTML = CENTROS.map(([centro, registro, grados]) => ficha(centro, escribir(registro), escribir(grados))).join('');
+for (const [id, l] of Object.entries({ yopal: YOPAL, zona: ZONA, escuelas: LIDERES, soporte: SOPORTE })) $(id).innerHTML = personas(l);
+
 /* ── Menú de secciones: marca la que se está viendo ── */
 const indice = $('indice');
-indice.innerHTML = ESTANTES.map(([id, , corto]) => `<a href="#${id}">${corto}</a>`).join('');
+indice.innerHTML = [...ESTANTES.map(([id, , corto]) => [id, corto]), ['correos', 'Contactos']].map(([id, n]) => `<a href="#${id}">${n}</a>`).join('');
 let vista = null;
 const marcar = () => {
   let a = null;
