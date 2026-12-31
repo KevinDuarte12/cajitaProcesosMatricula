@@ -172,6 +172,7 @@ dialog::backdrop{background:#002b42b3}
 .credito{margin-top:10px;font-size:14.5px;color:var(--suave)}
 .zp h3{font-size:19px;line-height:1.2;font-weight:750;margin-bottom:12px}
 .zp ol+h3{margin-top:24px}
+.antes{margin-bottom:20px;padding:12px 14px;background:var(--nota)}
 .zp ol{list-style:none;padding:0;counter-reset:n;display:grid;gap:12px}
 .zp ol>li{counter-increment:n;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px}
 .zp ol>li::before{content:counter(n);height:30px;display:grid;place-items:center;background:var(--c);color:var(--sc);font-weight:800;font-size:16px;line-height:1}
@@ -230,6 +231,8 @@ dialog::backdrop{background:#002b42b3}
      por ejemplo  index.html#credito-adicional
    · ¿Un trámite no tiene video? No escribas "videos" y la cajita sale
      con la marca "Paso a paso". Cuando lo consigas, agrégalo.
+   · ¿Una cajita se confunde con otra? Pon en "antes" el enlace a la otra:
+     sale resaltado encima de los pasos.
    · Cada año: cambia PERIODOS, ADMISION, DOCTORADO, GRADOS, SABER y COSTOS.
    · Si un programa cambia de malla o se vence un plazo: agrega o corrige
      su renglón en MALLAS.
@@ -642,6 +645,7 @@ const SAI = 'En el <b>Campus Virtual</b> entra a Sistema de Atención Integral (
 const GESTION = 'En el <b>Campus Virtual</b> entra a Sistema de Atención Integral (SAI) → Gestión académica.';
 const RADICAR = 'Dale <b>Guardar borrador</b> y luego <b>Radicar</b>. Si no la radicas, la solicitud no arranca.';
 const FUS_LISTO = 'Fírmalo y escanea en PDF solo la primera página. <a href="#fus">Mira cómo se llena</a>.';
+const RECIBO_DICIEMBRE = 'Si generas el recibo en diciembre, págalo antes del 31: desde el 1 de enero se actualiza a los precios del año nuevo.';
 const VIGENTES = `<br>Es el valor de ${COSTOS.anio} y sube cada enero: <a href="${IR.costos}" target="_blank" rel="noopener">confirma el vigente</a>.`;
 const CONFIRMA = VIGENTES.replace(' y sube cada enero', ''); /* los posgrados no siempre suben */
 
@@ -1050,7 +1054,7 @@ const TRAMITES = [
       'En los programas de salud (ECISA) tienes que aceptar en línea las condiciones formativas particulares antes de sacar cada recibo.'
     ],
     enlaces: [['Ir a matrículas', IR.matriculas], ['Simular cuánto pagas', IR.simulador]],
-    buscar: 'matricularme inscribir cursos materias creditos semestre antiguo nuevo como me matriculo registrar simulador tope maximo 21 51 al ano semestre'
+    buscar: 'matricularme inscribir cursos materias creditos semestre antiguo nuevo como me matriculo registrar simulador generar recibo factura pagar tope maximo 21 51 al ano semestre'
   },
   {
     id: 'mallear-plan', estante: 'armar', dibujo: 'malla',
@@ -1074,7 +1078,7 @@ const TRAMITES = [
     },
     creditos: CREDITOS,
     ojo: [
-      'Con gratuidad se cubren hasta 14 créditos. Si tu lista suma 15 o más, abre <a href="#credito-adicional">Crédito adicional con gratuidad</a>.',
+      'Con gratuidad se cubren hasta 14 créditos. Si tu lista suma 15, abre <a href="#credito-adicional">Crédito adicional con gratuidad</a>. Si suma más, <a href="#creditos-recursos-propios">Créditos adicionales con recursos propios</a>.',
       '¿Tu programa cambió de malla? Mira si te toca en <a href="#cambio-malla">Cambio de malla</a>.',
       `¿Dudas con un curso? Pregúntale al ${lider()} antes de matricularlo.`
     ],
@@ -1152,10 +1156,10 @@ const TRAMITES = [
     ojo: [
       'No tienes que postularte otra vez: si ya estudiaste con gratuidad, el beneficio sigue activo.',
       'El recibo igual se paga, porque la gratuidad <a href="#que-cubre-gratuidad">no lo cubre todo</a>.',
-      '¿Necesitas 15 créditos o más? Antes de elegir los cursos abre <a href="#credito-adicional">Crédito adicional con gratuidad</a>.'
+      '¿Necesitas 15 créditos? Antes de elegir los cursos abre <a href="#credito-adicional">Crédito adicional con gratuidad</a>. Si necesitas más, mira <a href="#creditos-recursos-propios">Créditos adicionales con recursos propios</a>.'
     ],
     enlaces: [['Ir a matrículas', IR.matriculas], ['Manual con imágenes', IR.manuales + 'Manual-Matricula-estudiantes-con-PG.pdf']],
-    buscar: 'matricula cero antiguo renovar politica puedo estudiar pg 14 creditos liquidacion matricularme'
+    buscar: 'matricula cero antiguo renovar politica puedo estudiar pg 14 creditos liquidacion matricularme pagar generar recibo factura cursos materias'
   },
   {
     id: 'que-cubre-gratuidad', estante: 'armar', dibujo: 'paraguas', marca: 'Para consultar',
@@ -1165,7 +1169,7 @@ const TRAMITES = [
       ['Qué paga', [
         ['Sí cubre', 'la matrícula de hasta 14 créditos por periodo.'],
         ['No cubre', 'inscripción, seguro, estampillas, cursos intersemestrales, derechos de grado ni cobros extemporáneos.'],
-        ['Si quieres más créditos', 'puedes llegar a 21: los de más los pagas tú, con hasta 25 % de descuento.']
+        ['Si quieres más créditos', 'puedes llegar a 21: los de más <a href="#creditos-recursos-propios">los pagas tú</a>, con hasta 25 % de descuento. Si es uno solo, para completar 15, no aplica descuento.']
       ]],
       ['Cómo sigue', [
         ['Renovación', 'automática cada periodo. No envías documentos otra vez.'],
@@ -1189,34 +1193,56 @@ const TRAMITES = [
   {
     id: 'credito-adicional', estante: 'armar', dibujo: 'masuno',
     titulo: 'Crédito adicional con gratuidad',
-    detalle: 'Si necesitas matricular 15 créditos o más',
+    detalle: 'Si solo necesitas uno más: 15 créditos',
     videos: [
       { titulo: 'Matricular créditos adicionales', video: 'https://youtu.be/asp_jKzpAsw', dura: '1:08', de: 'canal oficial de la UNAD' },
-      { titulo: 'Con recursos propios', video: 'https://youtu.be/IvpQ0wvd5cA', de: 'Yeiliana Sanchez Ortiz' },
       { titulo: 'Otra explicación', video: 'https://youtu.be/EXmpLMGK9a4', de: 'Gloria Bibiana Quinones Perafan' }
     ],
+    antes: '¿Quieres más de uno? Puedes llegar a 21: abre <a href="#creditos-recursos-propios">Créditos adicionales con recursos propios</a>.',
     pasos: {
-      'Si solo te falta uno (15 créditos)': [
+      '': [
         'Antes de elegir los cursos, marca en el FUS <b>Autorización máx. o mín. créditos</b>. Justifícalo así: “Solicito la máxima de 15 créditos generando recibo de 1 crédito, toda vez que pertenezco a política de gratuidad”.',
         FUS_LISTO + ' El ejemplo es justo de este trámite.',
         `Envíalo a ${RYC} con tus datos personales y académicos.`,
         'Cuando te confirmen, vuelve al enlace de matrícula y elige tus cursos.',
-        'Paga el recibo inicial y pide a Registro y Control el del crédito adicional.'
-      ],
-      'Si quieres más, hasta 21 créditos': [
-        'Matricula primero los créditos que cubre la gratuidad, paga ese recibo y genera el <a href="#acta-matricula">acta</a>. Los cursos ya deben aparecer en tu Campus.',
-        'Entra a <b>Servicios de consultas en línea</b> y escribe tu documento. En Trámite, baja hasta el grupo Créditos adicionales y elige el de tu periodo. Para 16-01 de 2027 es <b>CREDITOS ADICIONALES 2027 I PERIODO 16-01 (RECURSOS PROPIOS)</b>.',
-        'Escribe tu documento y fecha de nacimiento, y actualiza tus datos. Te llega un correo con el enlace para seguir.',
-        'Elige los cursos, genera el recibo y págalo.'
+        'Paga el recibo inicial. El del crédito adicional lo generas en <b>Servicios de consultas en línea</b>: los pasos están en <a href="#creditos-recursos-propios">Créditos adicionales con recursos propios</a>. Si no te sale, pídeselo a Registro y Control.'
       ]
     },
     ojo: [
-      'La gratuidad cubre hasta 14 créditos por periodo. Los que pasen de ahí se pagan con recursos propios.',
-      'Los descuentos también sirven para estos créditos. <a href="#descuentos">Pídelos</a> antes de generar el recibo.',
+      'La gratuidad cubre hasta 14 créditos por periodo. El que pasa de ahí lo pagas tú.',
+      'A este crédito, el que completa 15, no se le aplican descuentos: ni el electoral ni los de convenio.',
+      RECIBO_DICIEMBRE
+    ],
+    enlaces: [['Descargar el FUS', IR.fus], ['Servicios en línea', IR.servicios]],
+    buscar: 'extra 15 un credito mas maximo politica mas materias matricular puedo estudiar pg pagar generar recibo factura'
+  },
+  {
+    id: 'creditos-recursos-propios', estante: 'armar', dibujo: 'billetera',
+    titulo: 'Créditos adicionales con recursos propios',
+    detalle: 'Si tienes gratuidad y quieres hasta 21 créditos',
+    videos: [
+      { titulo: 'Con recursos propios', video: 'https://youtu.be/IvpQ0wvd5cA', de: 'Yeiliana Sanchez Ortiz' },
+      { titulo: 'Matricular créditos adicionales', video: 'https://youtu.be/asp_jKzpAsw', dura: '1:08', de: 'canal oficial de la UNAD' }
+    ],
+    antes: '¿Es un solo crédito, para completar 15? Primero pide la autorización: está en <a href="#credito-adicional">Crédito adicional con gratuidad</a>.',
+    pasos: {
+      '': [
+        'Matricula primero los créditos que cubre la gratuidad, paga ese recibo y genera el <a href="#acta-matricula">acta</a>. Los cursos ya deben aparecer en tu Campus.',
+        'Entra a <b>Servicios de consultas en línea</b> y escribe tu documento. En Trámite, baja hasta el grupo Créditos adicionales y elige el de tu periodo. Para 16-01 de 2027 es <b>CREDITOS ADICIONALES 2027 I PERIODO 16-01 (RECURSOS PROPIOS)</b>.',
+        'Escribe tu documento y fecha de nacimiento, y actualiza tus datos. Te llega un correo con el enlace para seguir.',
+        'Elige los cursos, genera el recibo y págalo antes de que cierre la matrícula. ' + RECIBO_DICIEMBRE
+      ]
+    },
+    fechas: porPeriodo({ 'Matrícula': 'matricula' }),
+    creditos: CREDITOS,
+    ojo: [
+      'La gratuidad cubre hasta 14 créditos por periodo. Los que pasen de ahí los pagas tú: mira <a href="#costos">cuánto cuesta</a> cada uno.',
+      'Puedes tener hasta 25 % de descuento: 10 % electoral y 15 % por convenio. <a href="#descuentos">Pídelos</a> antes de generar el recibo.',
+      'Si es un solo crédito adicional, para completar 15, no aplican descuentos.',
       '¿Te dijeron que buscaras en “Generar Recibos Otros Conceptos”? Esa sección está oculta por ahora: la opción sale directo en la lista de Trámite.'
     ],
-    enlaces: [['Servicios en línea', IR.servicios], ['Descargar el FUS', IR.fus]],
-    buscar: 'creditos adicionales extra 15 21 maximo politica recursos propios mas materias puedo estudiar pg'
+    enlaces: [['Servicios en línea', IR.servicios]],
+    buscar: 'matricular extra 16 17 18 19 20 21 maximo politica de gratuidad pg pagar generar recibo factura mas materias puedo estudiar otros conceptos'
   },
   {
     id: 'dos-programas', estante: 'armar', dibujo: 'doble',
@@ -1339,6 +1365,7 @@ const TRAMITES = [
       'La mayoría de los convenios son del 15 %, como SENA o víctimas del conflicto. Para uniformados activos es del 40 %.',
       'Descuentan solo de los créditos, no de la inscripción ni del seguro.',
       'El convenio se pide en cada periodo. El electoral no, salvo que haya nuevas elecciones.',
+      '¿Tienes gratuidad? Sirven para los <a href="#creditos-recursos-propios">créditos adicionales con recursos propios</a>, pero no si es un solo crédito para completar 15.',
       '¿Es para un posgrado? Los porcentajes cambian: mira <a href="#descuentos-posgrado">Descuentos de posgrado</a>.'
     ],
     enlaces: [['Convenios en Casanare', IR.casanare], ['Buscar en todo el país', IR.descuentos], ['Entrar al Campus', IR.campus], ['Simular mi matrícula', IR.simulador]],
@@ -3045,6 +3072,7 @@ const DIBUJOS = {
   lista: '<rect class="p" x="32" y="5" width="94" height="94" rx="3"/><g class="r"><path d="M46 26l6 6 11-12M46 52l6 6 11-12M46 78l6 6 11-12"/><path d="M76 27h34M76 53h26M76 79h20"/></g><circle class="a" cx="146" cy="60" r="34"/><text x="146" y="74" font-size="40">14</text>',
   masuno: '<g class="p">' + Array.from({ length: 14 }, (_, i) => `<rect x="${8 + (i % 5) * 21}" y="${22 + Math.floor(i / 5) * 21}" width="17" height="17"/>`).join('') + '</g><path class="r" style="stroke-width:7" d="M126 52h20M136 42v20"/><rect class="a" x="158" y="33" width="38" height="38"/><text x="177" y="63" font-size="32">1</text>',
   paraguas: '<rect class="p" x="42" y="62" width="40" height="38" rx="2"/><rect class="p" x="122" y="62" width="40" height="38" rx="2"/><path class="r" d="M51 74h22M51 86h14M131 74h22M131 86h14"/><path class="a" d="M12 58C14 24 52 6 100 6s86 18 88 52c-9-9-22-9-30 0-8-9-21-9-29 0-8-9-21-9-29 0-8-9-21-9-29 0-8-9-21-9-29 0-8-9-21-9-30 0z"/><path class="c" d="M100 7C82 18 73 36 71 57M100 7c18 11 27 29 29 50"/><path class="r" d="M100 3v84c0 15 19 15 19 1"/>',
+  billetera: Array.from({ length: 21 }, (_, i) => `<rect class="${i < 14 ? 'p' : 'a'}" x="${10 + (i % 7) * 21}" y="${14 + Math.floor(i / 7) * 21}" width="17" height="17"/>`).join('') + '<path class="i" d="M137 50h53a6 6 0 0 1 6 6v32a6 6 0 0 1-6 6h-53a6 6 0 0 1-6-6V56a6 6 0 0 1 6-6z"/><path class="a" d="M174 64h22v16h-22a8 8 0 0 1 0-16z"/><circle class="i" cx="177" cy="72" r="3"/>',
   doble: '<g><path class="p" d="M24 52v18c12 15 44 15 56 0V52L52 63z"/><path class="p" d="M52 20l48 21-48 21L4 41z"/><path class="c" d="M24 52v18c12 15 44 15 56 0V52M52 20l48 21-48 21L4 41z"/></g><path class="a" d="M120 52v18c12 15 44 15 56 0V52l-28 11z"/><path class="a" d="M148 20l48 21-48 21-48-21z"/><path class="c" d="M120 52v18c12 15 44 15 56 0V52M148 20l48 21-48 21-48-21z"/>',
   minimo: '<g class="p">' + [0, 1, 2, 3].map(i => `<rect x="${16 + (i % 3) * 30}" y="${10 + Math.floor(i / 3) * 30}" width="24" height="24"/>`).join('') + '</g><g class="c" stroke-dasharray="5 4">' + [4, 5, 6, 7, 8].map(i => `<rect x="${17 + (i % 3) * 30}" y="${11 + Math.floor(i / 3) * 30}" width="22" height="22"/>`).join('') + '</g><text x="153" y="72" font-size="54">&lt;9</text>',
   /* Pagar y legalizar */
@@ -3164,7 +3192,7 @@ $('periodo').innerHTML = (!periodo ? 'Matrículas<b>Consulta las fechas nuevas</
 
 /* ── Buscador: no le importan las tildes, las palabras de relleno ni las terminaciones ──
    Primero mira títulos y palabras clave; si no hay nada, los pasos; y si tampoco, lo más parecido. */
-const RELLENO = new Set('a al como con cual cuando de del donde el en es esta este hacer hago hacen la las le lo los me mi mis necesito no o para pero por puedo que quien quiero se ser si sin son su sus tengo tu un una y ya'.split(' '));
+const RELLENO = new Set('a al como con cual cuando de del donde el en es esta este hacer hago hacen hasta la las le lo los me mi mis necesito no o para pero por puedo que quien quiero se ser si sin son su sus tengo tu un una y ya'.split(' '));
 const limpio = s => ' ' + s.replace(/<[^>]+>/g, ' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9.\-]+/g, ' ');
 const PISTAS = { cuesta: 'cuanto cuesta costo precio valor pagar', lleva: 'documentos papeles requisitos', fechas: 'fecha cuando plazo', tarda: 'cuanto tarda demora' };
 const fichero = new Map(TRAMITES.map(t => [t.id, {
@@ -3285,7 +3313,7 @@ const abrir = t => {
   $('cintas').innerHTML = t.videos?.length > 1 ? t.videos.map(v => `<button type="button">${v.titulo}${v.dura ? ` (${v.dura})` : ''}</button>`).join('') : '';
   const pasos = Object.entries(t.pasos || {}).map(([si, p]) => `<h3>${si || 'Paso a paso'}</h3><ol>${p.map(x => `<li><div>${x}</div></li>`).join('')}</ol>`).join('');
   const cuadros = t.fichas ? `<div class="fichas">${fichas(t.fichas)}</div>` : '';
-  $('pasos').innerHTML = junto((t.programas ? cuadros + lista(t.programas) + pasos : pasos + cuadros) +
+  $('pasos').innerHTML = junto((t.antes ? `<p class="antes">${t.antes}</p>` : '') + (t.programas ? cuadros + lista(t.programas) + pasos : pasos + cuadros) +
     (datos ? `<dl class="datos">${datos}</dl>` : '') +
     `<div class="enlaces">${t.enlaces.map(([n, u]) => `<a href="${u}"${/^(mailto:|#)/.test(u) ? '' : ' target="_blank" rel="noopener"'}>${n}</a>`).join('')}</div>`);
   $('ojo').innerHTML = junto(t.ojo ? `<h3>${t.tituloOjo || 'Ten en cuenta'}</h3>${puntos(t.ojo)}` : '') +
@@ -3333,6 +3361,7 @@ const enFichas = t => [...(t.fichas || []), ...(t.programas && elegida() ? [fich
   .map(([n, f]) => n.replace(/([^?])$/, '$1:') + '\n' + f.map(([a, b]) => `- ${a.replace(/([^?:])$/, '$1:')} ${plano(b)}`).join('\n'));
 const mensaje = t => [
   t.titulo.toUpperCase(),
+  t.antes && plano(t.antes),
   ...(t.programas ? enFichas(t) : []),
   ...Object.entries(t.pasos || {}).map(([si, p]) => (si ? si + ':\n' : '') + p.map((x, i) => `${i + 1}. ${plano(x)}`).join('\n')),
   ...(t.programas ? [] : enFichas(t)),
